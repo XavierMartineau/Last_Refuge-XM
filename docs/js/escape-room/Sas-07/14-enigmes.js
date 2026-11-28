@@ -44,36 +44,11 @@ R('gen_sas', async (o) => {
     say(M.genFuelIn, 4500);
     return setObjective(objectiveNow());
   }
-  if (State.cable && !State.genGround) {
-    State.genGround = true;
-    State.cable = false;
-    powerKit.groundMesh.visible = true;
-    renderInv();
-    SND.play('clank');
-    sparkBurst(P.x + 0.48, 0.2, P.z + 0.1);
-    hint();
-    say('Vous serrez la pince de masse sur le châssis : plus de risque d’électrocution.', 5000);
-    return setObjective(objectiveNow());
-  }
   if (!State.genBat || !State.genFuel) {
     SND.play('locked');
     return say(
       !State.genBat && !State.genFuel ? M.genNoBoth : !State.genBat ? M.genNoBat : M.genNoFuel,
       5000
-    );
-  }
-  if (!State.genGround) {
-    SND.play('locked');
-    return say(
-      'Pas de mise à la terre : le générateur crache des étincelles. Il faut un câble de masse.',
-      5000
-    );
-  }
-  if (!State.valve) {
-    SND.play('locked');
-    return say(
-      'La vanne de carburant est fermée : le moteur ne reçoit rien. Ouvrez la molette rouge sur le réservoir.',
-      5200
     );
   }
   u.tries = (u.tries || 0) + 1;
@@ -86,10 +61,6 @@ R('gen_sas', async (o) => {
     (k) => k
   );
   SND.play('lever');
-  if (u.tries < 2) {
-    gameTimeout(() => SND.play('sputter'), 250);
-    return say(M.genTry, 3000);
-  }
   State.gen1 = true;
   u.hint = 'Générateur en marche';
   gameTimeout(() => SND.play('genstart'), 250);
