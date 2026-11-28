@@ -320,6 +320,37 @@ input:focus-visible {
 
 .home-header__status span { color: var(--hazard); }
 
+/* Sélecteur de langue (FR / EN) — menu principal ; voir js/commun/langue.js */
+.home-header__side {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  background: rgba(14, 14, 13, .6);
+}
+
+.lang-switch button {
+  min-width: 42px;
+  padding: 7px 10px;
+  border: 0;
+  color: var(--text-muted);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+  cursor: pointer;
+  transition: color .15s, background .15s;
+}
+
+.lang-switch button + button { border-left: 1px solid var(--line-strong); }
+.lang-switch button:hover,
+.lang-switch button:focus-visible { color: var(--text); background: rgba(242, 183, 5, .12); outline: none; }
+.lang-switch button[aria-pressed="true"] { color: var(--hazard-ink); background: var(--hazard); }
+
 /* --------------------------------------------------------------------------
    Typographie
    -------------------------------------------------------------------------- */

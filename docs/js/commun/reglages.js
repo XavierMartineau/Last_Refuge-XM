@@ -53,6 +53,8 @@
   const TABS = [
     { id: "affichage", label: "Affichage", sections: [
       { title: "Affichage", rows: [
+        { id: "lang", label: "Langue / Language", type: "choice", def: "fr", options: [["fr", "Français"], ["en", "English"]], scope: "site",
+          desc: "Langue des menus et des pages du site. · Language of the site menus and pages." },
         { id: "motion", label: "Animations", type: "choice", def: "full",
           options: [["full", "Fluides"], ["reduced", "Réduites"], ["off", "Désactivées"]],
           desc: "Intensité des animations de l’interface (gyrophares, radars, transitions). La préférence « réduire les animations » du système reste prioritaire." },

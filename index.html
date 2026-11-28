@@ -9,6 +9,7 @@
     <link rel="icon" type="image/svg+xml" href="docs/assets/svg/identite/favicon.svg">
     <link rel="stylesheet" href="docs/css/commun/site.css">
     <link rel="stylesheet" href="docs/css/accueil/accueil.css">
+    <script src="docs/js/commun/langue.js?v=20261128a"></script>
     <script src="docs/js/commun/preferences.js" defer></script>
     <script src="docs/js/commun/reglages.js?v=20261128b" defer></script>
     <script src="docs/js/commun/ambiance-menu.js" defer></script>
@@ -29,7 +30,13 @@
           <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 42 10v13c0 11-7 18-18 22C13 41 6 34 6 23V10Z"/><path class="brand__bars" d="M17 15v20M24 12v26M31 15v20M12 22h24"/><circle class="brand__light" cx="24" cy="7.5" r="2.2"/></svg>
           <span class="brand__word">LAST<span> REFUGE</span><small class="brand__tag">PÉNITENCIER MILITAIRE · XM</small></span>
         </a>
-        <div class="home-header__status"><i></i> CONFINEMENT TOTAL <span>/ BLOC C</span></div>
+        <div class="home-header__side">
+          <div class="lang-switch" role="group" aria-label="Langue / Language">
+            <button type="button" data-lang-set="fr" lang="fr" aria-pressed="true">FR</button>
+            <button type="button" data-lang-set="en" lang="en" aria-pressed="false">EN</button>
+          </div>
+          <div class="home-header__status"><i></i> CONFINEMENT TOTAL <span>/ BLOC C</span></div>
+        </div>
       </header>
 
       <section class="home-hero" aria-labelledby="hero-title">
