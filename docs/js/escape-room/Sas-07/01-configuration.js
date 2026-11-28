@@ -52,12 +52,12 @@ const CONFIG = {
   interactReach: 0.5, // distance max (m, au sol) entre le corps du joueur et un objet pour pouvoir l’activer ou le prendre
   doorCode: '482915', // code à 6 chiffres de la porte du sas (révélé par le terminal quand l’énigme de la pièce 1 est résolue)
   code: '4719', // code du terminal (47 sur le panneau + 19 dans la note)
-  sequence: ['green', 'red', 'blue'], // ordre des boutons de la salle 2
+  sequence: ['green', 'red'], // ordre des boutons de la salle 2 (le bleu est un leurre)
   roomZ: [0, -8, -17, -27, -52, -87], // centre (z) de chacune des 6 salles
   quitUrl: '../../../../index.html', // retour à l'accueil depuis la page du jeu
-  wareCode: ['3', '0', '7', '1'], // entrepôt : un chiffre sur chacune des 4 affiches (allées 1 à 4) = code du digicode
+  wareCode: ['3', '0', '7', '1'], // entrepôt : 2 chiffres sur chacune des 2 affiches (allées 1 et 2) = code du digicode
   safeCode: '5294', // coffre de la pièce 3 = numéros des lits de la rangée EST (de l’entrée vers le fond)
-  breakers: [1, 0, 1, 1], // pièce 4 : position des 4 disjoncteurs (1 = ON) — même motif peint sur le mur
+  breakers: [1, 0, 0, 1], // pièce 4 : position des 4 disjoncteurs (1 = ON) — même motif peint sur le mur
   light: {
     ambient: 0.05, // lumière ambiante (très faible : on est dans le noir)
     neonPower: 2.3
@@ -182,10 +182,10 @@ const TEXTS = {
     room4: 'Rétablissez le générateur : les disjoncteurs doivent suivre le motif peint sur le mur.',
     exitFinal: 'Le courant est rétabli. Sortez par la porte du fond.',
     room5:
-      'Hangar : trouvez les 3 fusibles et placez-les dans la boîte à fusibles, près de la porte du fond.',
+      'Hangar : trouvez les 2 fusibles et placez-les dans la boîte à fusibles, près de la porte du fond.',
     openHangar: 'Le courant revient dans le hangar. Ouvrez la porte du fond.',
     room6:
-      'Entrepôt : lisez les 4 affiches des allées (1 à 4) et composez le code au digicode, près de la porte du fond.',
+      'Entrepôt : lisez les 2 affiches des allées (1 et 2) et composez le code au digicode, près de la porte du fond.',
     openWare: 'Le digicode est validé. Ouvrez la porte du fond pour vous échapper.'
   },
   hints: {
@@ -237,8 +237,6 @@ const TEXTS = {
     door_ware_unlocked: 'Sortir du bunker',
     poster_1: 'Lire l’affiche de l’allée 1',
     poster_2: 'Lire l’affiche de l’allée 2',
-    poster_3: 'Lire l’affiche de l’allée 3',
-    poster_4: 'Lire l’affiche de l’allée 4',
     keypad_ware: 'Utiliser le digicode'
   },
   msg: {
@@ -264,7 +262,7 @@ const TEXTS = {
     ], // casiers 1, 2 et 4
     door1Locked: 'Verrouillée. Un terminal est relié à la porte.',
     door1Open: 'Les gonds hurlent. La salle de contrôle s’ouvre devant vous.',
-    panel2: 'Trois pastilles de couleur numérotées au sang : 1 vert, 2 rouge, 3 bleu.',
+    panel2: 'Deux pastilles de couleur numérotées au sang : 1 vert, 2 rouge.',
     valve: 'La vanne est grippée par la rouille. Elle ne bougera plus.',
     tank: 'Quelque chose flotte dans le liquide vert, immobile. Mieux vaut ne pas s’approcher.',
     seqWrong: 'Bzzzt ! Mauvaise séquence : la console se réinitialise.',
@@ -279,16 +277,16 @@ const TEXTS = {
     noteSafe: '« Coffre : les numéros des lits de la rangée EST, de l’entrée vers le fond. »',
     radio:
       'Un grésillement, puis une voix hachée : « …ne restez pas dans le noir… le courant du fond… générateur… »',
-    safeOpen: 'Le coffre s’ouvre. Une carte d’accès est posée au fond.',
+    safeOpen: 'Le coffre s’ouvre. Un relais claque : le verrou de la porte du fond se désengage.',
     safeDone: 'Le coffre est ouvert.',
     safeBad: 'Le coffre reste fermé.',
     cardTaken: 'Vous prenez la carte d’accès.',
     readerNoCard: 'Le lecteur clignote : « CARTE REQUISE ».',
     readerOk: 'Bip. Le verrou de la porte du fond se désengage.',
     readerDone: 'Le lecteur est au vert.',
-    vaultLocked: 'Verrouillée. Un lecteur de carte est fixé au mur à côté.',
+    vaultLocked: 'Verrouillée. Le verrou est relié au coffre de la salle.',
     vaultOpen: 'La porte du fond s’ouvre sur une salle des machines.',
-    panel3: 'Quatre disques peints dans le sang : plein, vide, plein, plein.',
+    panel3: 'Quatre disques peints dans le sang : plein, vide, vide, plein.',
     brkToggle: 'Disjoncteur {n} : {s}.',
     brkOk:
       'Le générateur démarre dans un grondement. Les néons s’allument et la porte de sortie se déverrouille.',
@@ -318,15 +316,15 @@ const TEXTS = {
       'La porte s’ouvre sur un hangar gigantesque, englouti dans le noir. Le courant est coupé ici aussi.',
     viewTP: 'Vue 3e personne.',
     viewFP: 'Vue 1re personne.',
-    fuseTaken: 'Vous ramassez un fusible. ({n}/3)',
-    fuseboxNone: 'Trois emplacements vides. Il manque des fusibles : cherchez dans le hangar.',
-    fuseboxIn: 'Vous placez {k} fusible(s). ({n}/3)',
+    fuseTaken: 'Vous ramassez un fusible. ({n}/2)',
+    fuseboxNone: 'Deux emplacements vides. Il manque des fusibles : cherchez dans le hangar.',
+    fuseboxIn: 'Vous placez {k} fusible(s). ({n}/2)',
     fuseboxOk:
-      'Les trois fusibles sont en place. Un grondement, puis les néons du hangar se rallument. La porte du fond se déverrouille.',
+      'Les deux fusibles sont en place. Un grondement, puis les néons du hangar se rallument. La porte du fond se déverrouille.',
     fuseboxDone: 'La boîte à fusibles est complète.',
     hangarLocked: 'Verrouillée. Le courant du hangar est coupé : la boîte à fusibles est vide.',
     hangarOpen: 'La porte s’ouvre sur un entrepôt aux rayonnages interminables.',
-    poster: 'Affiche « ALLÉE {n} » : un chiffre a été tracé au sang… « {d} ».',
+    poster: 'Affiche « ALLÉE {n} » : deux chiffres ont été tracés au sang… « {d} ».',
     wareTitle: 'CODE DE L’ENTREPÔT',
     wareOk: 'Bip. Le verrou de la porte de sortie se désengage.',
     wareBad: 'Code incorrect.',

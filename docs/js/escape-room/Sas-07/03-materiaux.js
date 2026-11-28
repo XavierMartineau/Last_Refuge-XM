@@ -148,9 +148,8 @@ function clue1() {
 function clue2() {
   const s = new Surface().base('#4b504a', 0.6, 0.5).grain(20).brush(60).rust(10).rivets(64, 14);
   [
-    ['#2fa94f', 110],
-    ['#c93a2c', 256],
-    ['#3562c9', 402]
+    ['#2fa94f', 170],
+    ['#c93a2c', 342]
   ].forEach(([c, x], i) => {
     s.stamp(
       (g) => {

@@ -33,26 +33,20 @@ function subGoals0(rr) {
         ? []
         : [
             [
-              'Cliquer sur le générateur (mur ouest, au fond) : batterie, essence, câble de masse, vanne',
+              'Cliquer sur le générateur (mur ouest, au fond) : batterie et essence',
               false
             ]
           ]),
-      ['Fusibles dans le tableau : ' + (State.fzIn || 0) + '/2 (caisse à outils · lit de camp)', State.brkOk],
-      ['Réarmer le disjoncteur (tableau, mur ouest)', State.brkOk],
       ['Actionner le levier', State.power]
     ];
   if (!State.termOk)
     return [
-      ['Récupérer le tournevis (casier cadenassé)', State.screwdriver || State.panelOpen],
-      ['Trouver la perceuse (cachée dans un casier cadenassé)', State.drill || State.bloodOpen],
-      ['Ouvrir le panneau taché : 2 vis au tournevis, 2 à la perceuse (sous les néons)', State.bloodOpen],
+      ['Récupérer le tournevis (casier cadenassé)', State.screwdriver || State.bloodOpen],
+      ['Dévisser le panneau taché (sous les néons)', State.bloodOpen],
       ['Lire la note du casier', State.noteLocker],
-      ['Récupérer le badge d’accès (casier cadenassé)', State.badge],
       ['Entrer le code au terminal', State.termOk]
     ];
   return [
-    ['Récupérer le tournevis (casier cadenassé)', State.screwdriver || State.panelOpen],
-    ['Dévisser le panneau du digicode', State.panelOpen],
     ['Entrer le code à 6 chiffres', State.unlocked],
     ['Ouvrir la porte du sas', State.door1]
   ];

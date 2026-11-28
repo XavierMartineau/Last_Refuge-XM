@@ -211,9 +211,7 @@ function objectiveNow() {
       : State.power
         ? O.needCode
         : State.gen1
-          ? State.brkOk
-            ? O.lever
-            : 'Réarmez le disjoncteur (2 fusibles) puis actionnez le levier.'
+          ? O.lever
           : O.start;
   if (r === 2) return State.solved ? O.exit : O.room2;
   if (r === 3) return State.vaultUnlocked ? O.openVault : State.card ? O.needCard : O.room3;

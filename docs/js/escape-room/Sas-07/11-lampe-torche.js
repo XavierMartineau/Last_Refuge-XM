@@ -80,12 +80,8 @@ function renderInv() {
       State.fuel && 'Bidon d’essence',
       State.noteLocker && 'Note du casier (« … 1 9 »)',
       State.cutters && 'Pince coupante',
-      State.badge && 'Badge d’accès',
       State.screwdriver && 'Tournevis',
-      State.drill && 'Perceuse',
-      State.cable && 'Câble de masse',
       State.book && 'Carnet de mission',
-      State.fz > 0 && 'Fusible 30 A ×' + State.fz,
       ...qInvList(),
       ...Z17W.invList()
     ].filter(Boolean);
