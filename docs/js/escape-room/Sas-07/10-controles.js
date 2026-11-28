@@ -214,7 +214,7 @@ function objectiveNow() {
           ? O.lever
           : O.start;
   if (r === 2) return State.solved ? O.exit : O.room2;
-  if (r === 3) return State.vaultUnlocked ? O.openVault : State.card ? O.needCard : O.room3;
+  if (r === 3) return State.vaultUnlocked ? O.openVault : O.room3;
   if (r === 4) return State.power4 ? O.exitFinal : O.room4;
   if (r === 5) return State.power5 ? O.openHangar : O.room5;
   return State.wareCode ? O.openWare : O.room6;

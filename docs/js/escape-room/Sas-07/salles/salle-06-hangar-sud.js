@@ -37,11 +37,9 @@ function shelf(x0, x1, z) {
 });
 [
   [1, -19.93, -80, Math.PI / 2],
-  [2, 19.93, -90, -Math.PI / 2],
-  [3, -19.93, -98, Math.PI / 2],
-  [4, 19.93, -76, -Math.PI / 2]
+  [2, 19.93, -90, -Math.PI / 2]
 ].forEach(([n, x, z, ry]) => {
-  const p = plane(1, 1.3, posterTex(n, CONFIG.wareCode[n - 1]), x, 1.7, z, scene, ry);
+  const p = plane(1, 1.3, posterTex(n, CONFIG.wareCode.slice(n * 2 - 2, n * 2).join('')), x, 1.7, z, scene, ry);
   interactive(p, 'poster_' + n, 'Lire l’affiche', 'inspect', { focusDist: 1.5 });
 });
 {

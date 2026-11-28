@@ -87,11 +87,6 @@ box(0.8, 0.8, 0.05, mats.steel, 0.4, 0, 0, sdp);
 cyl(0.11, 0.04, mats.dark, 0.4, 0.05, 0.04, sdp, 20).rotation.x = Math.PI / 2;
 box(0.05, 0.22, 0.04, mats.dark, 0.65, -0.15, 0.04, sdp);
 decal(bloodDecal(1), 0.7, 0.7, 0.4, 0, 0.03, sdp);
-const card = box(0.2, 0.012, 0.13, glow(0x30ff70, 1.2), 0, -0.2, 0.2, safe);
-card.rotation.x = 0.35;
-card.visible = false;
-card.raycast = () => {};
-interactive(card, 'keycard', 'Prendre la carte d’accès', 'pickup', { focusDist: 0.6 });
 interactive(safe, 'safe_01', 'Examiner le coffre', 'keypad', { pivot: sdp, focusDist: 1.3 });
 {
   const pk = plane(

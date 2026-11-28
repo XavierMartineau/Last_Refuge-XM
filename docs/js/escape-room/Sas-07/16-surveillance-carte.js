@@ -96,7 +96,7 @@ R('panel_blood_01', async (o) => {
     });
     bloodCover.visible = false;
     SND.play('paper');
-    say('Vous dévissez la plaque : derrière, des chiffres tracés dans le sang. ' + M.panel1, 7000);
+    say('Vous dévissez la plaque. ' + M.panel1, 7000);
     State.panelRead = true;
     return setObjective(objectiveNow());
   }
@@ -454,37 +454,19 @@ R('safe_01', async (o) => {
     tween(0.9, (k) => {
       o.userData.pivot.rotation.y = -1.9 * k;
     });
-    card.visible = true;
-    delete card.raycast;
-    say(M.safeOpen);
+    State.vaultUnlocked = true; // le coffre commande directement le verrou de la porte du fond
+    reader.userData.led.material = glow(0x30ff70, 3);
+    doorVault.userData.led.material = glow(0x30ff70, 3);
+    doorVault.userData.hint = Hn.door_vault_unlocked;
+    say(M.safeOpen, 6000);
+    setObjective(TEXTS.objectives.openVault);
   } else say(M.safeBad);
   release();
 });
-R('keycard', (o) => {
-  State.card = true;
-  o.visible = false;
-  o.raycast = () => {};
-  SND.play('paper');
-  renderInv();
-  say(M.cardTaken);
-  setObjective(TEXTS.objectives.needCard);
-});
-R('reader_01', (o) => {
+R('reader_01', () => {
   if (State.vaultUnlocked) return say(M.readerDone);
-  if (!State.card) {
-    SND.play('error');
-    return say(M.readerNoCard);
-  }
-  State.vaultUnlocked = true;
-  State.card = false;
-  renderInv();
-  SND.play('success');
-  gameTimeout(() => SND.play('unlock'), 400);
-  o.userData.led.material = glow(0x30ff70, 3);
-  doorVault.userData.led.material = glow(0x30ff70, 3);
-  doorVault.userData.hint = Hn.door_vault_unlocked;
-  say(M.readerOk);
-  setObjective(TEXTS.objectives.openVault);
+  SND.play('error');
+  say(M.readerNoCard);
 });
 
 // ── Pièce 4 ──
@@ -521,7 +503,7 @@ for (let i = 1; i <= 4; i++)
     } else say(fmt(M.brkToggle, { n: j + 1, s: State.brk[j] ? 'ON' : 'OFF' }), 2000);
   });
 // ── Pièces 5 à 7 ──
-['fuse_1', 'fuse_2', 'fuse_3'].forEach((id) =>
+['fuse_1', 'fuse_2'].forEach((id) =>
   R(id, (o) => {
     State.fuses++;
     hideObj(o);
@@ -544,7 +526,7 @@ R('fusebox_01', (o) => {
   o.userData.leds.forEach((l, i) => {
     if (i < State.fusesIn) l.material = glow(0x30ff70, 3);
   });
-  if (State.fusesIn >= 3) {
+  if (State.fusesIn >= 2) {
     State.power5 = true;
     gameTimeout(() => {
       SND.play('success');
@@ -556,11 +538,11 @@ R('fusebox_01', (o) => {
     setObjective(TEXTS.objectives.openHangar);
   } else say(fmt(M.fuseboxIn, { k, n: State.fusesIn }));
 });
-[1, 2, 3, 4].forEach((n) =>
+[1, 2].forEach((n) =>
   R('poster_' + n, async (o) => {
     SND.play('paper');
     await focusOn(o);
-    say(fmt(M.poster, { n, d: CONFIG.wareCode[n - 1] }), 7000);
+    say(fmt(M.poster, { n, d: CONFIG.wareCode.slice(n * 2 - 2, n * 2).join(' ') }), 7000);
   })
 );
 R('keypad_ware', async (o) => {

@@ -17,14 +17,9 @@ const DEV = (function () {
       book: true,
       cutters: true,
       screwdriver: true,
-      badge: true,
       battery: true,
-      fuel: true,
-      drill: true,
-      cable: true,
-      fz: 2
+      fuel: true
     },
-    3: { card: true },
     5: { fuses: 2 }
   };
   const MECH = {
@@ -33,18 +28,11 @@ const DEV = (function () {
         gen1: true,
         genBat: true,
         genFuel: true,
-        genGround: true,
-        valve: true,
-        brkOk: true,
-        fzIn: 2,
-        fz: 0,
-        cable: false,
         battery: false,
         fuel: false,
         termOk: true,
-        badge: true,
         screwdriver: true,
-        panelOpen: true,
+        bloodOpen: true,
         unlocked: true
       });
       const sw = scene.getObjectByName('switch_power');
@@ -52,8 +40,8 @@ const DEV = (function () {
       else State.power = true;
     },
     2: { solved: true },
-    3: { vaultUnlocked: true, safe: true, card: true },
-    4: { power4: true, brk: [1, 1, 1, 1] },
+    3: { vaultUnlocked: true, safe: true },
+    4: { power4: true, brk: CONFIG.breakers.slice() },
     5: { power5: true, fuses: 2, fusesIn: 2 },
     6: { wareCode: true },
     7: () => Z17W.devUnlockAll() // complexe Z-17 : tous les boîtiers alimentés, tous les verrous ouverts

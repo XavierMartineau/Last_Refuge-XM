@@ -74,7 +74,6 @@ function updateFlash(dt, t) {
 function renderInv() {
   /* inventaire */ const e = document.getElementById('inv'),
     it = [
-      State.card && TEXTS.ui.items.card,
       State.fuses > 0 && TEXTS.ui.items.fuse + ' ×' + State.fuses,
       State.battery && 'Batterie',
       State.fuel && 'Bidon d’essence',

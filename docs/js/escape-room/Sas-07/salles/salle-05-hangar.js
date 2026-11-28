@@ -155,9 +155,9 @@ function makeSlotBox() {
   box(0.8, 0.9, 0.14, mats.dark, 0, 0, 0, g);
   box(0.7, 0.8, 0.02, mats.steel, 0, 0, 0.08, g);
   const leds = [];
-  for (let i = 0; i < 3; i++) {
-    cyl(0.045, 0.12, mats.dark, -0.22 + i * 0.22, 0.1, 0.1, g, 12).rotation.x = Math.PI / 2;
-    leds.push(box(0.05, 0.05, 0.02, glow(0xff2a1a, 3), -0.22 + i * 0.22, -0.22, 0.1, g));
+  for (let i = 0; i < 2; i++) {
+    cyl(0.045, 0.12, mats.dark, -0.11 + i * 0.22, 0.1, 0.1, g, 12).rotation.x = Math.PI / 2;
+    leds.push(box(0.05, 0.05, 0.02, glow(0xff2a1a, 3), -0.11 + i * 0.22, -0.22, 0.1, g));
   }
   decal(bloodDecal(2), 0.7, 0.8, 0, 0, 0.092, g);
   interactive(g, 'fusebox_01', 'Utiliser la boîte à fusibles', 'use', { leds, focusDist: 1.3 });
@@ -202,7 +202,6 @@ box(2.2, 0.08, 0.9, mats.wood, 16, 0.9, -64);
 pushC(16, -64, 1.2, 0.6); // établi (fusible 3)
 makeFuse('fuse_1', 14, 2.67, -39.75, false); // au bord de la caisse du haut : atteignable depuis l’allée
 makeFuse('fuse_2', -9, 0.06, -50.9, true);
-makeFuse('fuse_3', 15.5, 0.99, -64, true);
 const fuseBox = makeSlotBox();
 [-12, 12].forEach((x) =>
   [-42, -52, -62].forEach((z) => {
