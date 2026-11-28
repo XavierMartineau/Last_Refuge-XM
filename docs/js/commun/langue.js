@@ -850,7 +850,7 @@
     "Standard": "Standard",
     "Doux": "Soft",
     "Bas": "Bottom",
-    "Ouverture": "Opening",
+    "Ouverture": "Access",
     "Ouverte": "Open",
     "Choix": "Option",
     "Bouton": "Button",
@@ -861,6 +861,7 @@
     "Armurerie": "Armoury",
     "Fenêtre": "Window",
     "Minimum": "Minimum",
+    "Initiation": "Beginner",
     "supplémentaire": "extra"
   };
   // la langue de mutant du créateur (« Langue ») est une option de visage, pas le réglage de langue
@@ -869,7 +870,8 @@
     [/^(\d+) DOSSIERS? · (\d+) JOUABLES?$/, "$1 FILES · $2 PLAYABLE"],
     [/^ÉTAPE (\d+) \/ (\d+)$/, "STEP $1 / $2"],
     [/^FICHE D’ÉCROU · ÉTAPE (\d+)$/, "INMATE RECORD · STEP $1"],
-    [/^(\d+) ÉLÉMENTS?$/, "$1 ITEMS"],
+    [/^(\d+) ÉLÉMENTS$/, "$1 ITEMS"],
+    [/^(\d+) ÉLÉMENT$/, "$1 ITEM"],
     [/^Difficulté (\d)\/5$/, "Difficulty $1/5"],
     [/^Choix (\d+)$/, "Option $1"],
     [/^Pavé (.+)$/, "Numpad $1"],
@@ -898,18 +900,35 @@
   api.t = (s) => tr(s) ?? s;
 
   const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA", "CODE", "PRE"]);
+  const DONE = new WeakMap(); // nœud → texte anglais posé par ce script (jamais retraduit : « Grande » → « Large », pas « Wide »)
+  const DONE_ATTR = new WeakMap(); // élément → { attribut: valeur posée }
+  // titres découpés en plusieurs morceaux (une traduction mot à mot n’aurait pas de sens)
+  const SPLIT = [["#dev-title", { "Poste": "Guard", "de": "", "garde.": "post." }]];
   function text(n) {
     const p = n.parentNode;
     if (!p || SKIP.has(p.nodeName) || (p.isContentEditable)) return;
-    const v = n.nodeValue, t = tr(v);
+    const v = n.nodeValue;
+    if (DONE.get(n) === v) return;
+    let t = null;
+    if (p.closest) for (const [sel, map] of SPLIT) if (p.closest(sel) && Object.prototype.hasOwnProperty.call(map, norm(v))) t = map[norm(v)];
+    if (t == null) t = tr(v);
     if (t == null || t === norm(v)) return;
-    n.nodeValue = v.match(/^\s*/)[0] + t + v.match(/\s*$/)[0];
+    const out = t ? v.match(/^\s*/)[0] + t + v.match(/\s*$/)[0] : "";
+    DONE.set(n, out);
+    n.nodeValue = out;
   }
   const ATTRS = ["placeholder", "aria-label", "title", "alt", "data-tip", "aria-description"];
   function attrs(el) {
+    let done = DONE_ATTR.get(el);
     for (const a of ATTRS) {
       const v = el.getAttribute(a);
-      if (v) { const t = tr(v); if (t != null && t !== v) el.setAttribute(a, t); }
+      if (!v || (done && done[a] === v)) continue;
+      const t = tr(v);
+      if (t != null && t !== v) {
+        if (!done) DONE_ATTR.set(el, (done = {}));
+        done[a] = t;
+        el.setAttribute(a, t);
+      }
     }
     if (el.nodeName === "INPUT" && /^(button|submit|reset)$/i.test(el.type) && el.value) { const t = tr(el.value); if (t != null) el.value = t; }
     if (el.nodeName === "META" && /^(description|og:description|og:title)$/.test(el.getAttribute("name") || el.getAttribute("property") || "")) {
