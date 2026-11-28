@@ -46,7 +46,8 @@ const Z17W = (() => {
     finished = false,
     prefetched = false;
   const feet = new THREE.Vector3(),
-    doorBoxes = [];
+    doorBoxes = [],
+    passages = [];
   let velY = 0,
     onGround = true,
     eyeY = EYE;
@@ -276,11 +277,32 @@ const Z17W = (() => {
       o.quaternion.copy(q);
       o.position.copy(p);
       o.updateMatrixWorld(true);
-      if (!b.isEmpty()) holes.push(b);
+      if (!b.isEmpty()) {
+        holes.push(b);
+        // passage de la porte : quand elle est ouverte, la géométrie fixe restée dans l’encadrement est ignorée
+        const p = b.clone(),
+          thinX = b.max.x - b.min.x < b.max.z - b.min.z;
+        if (thinX) {
+          p.min.x -= 1.0;
+          p.max.x += 1.0;
+          p.min.z += 0.03;
+          p.max.z -= 0.03;
+        } else {
+          p.min.z -= 1.0;
+          p.max.z += 1.0;
+          p.min.x += 0.03;
+          p.max.x -= 0.03;
+        }
+        p.min.y += 0.05; // le sol reste solide (seuils surélevés inclus)
+        passages.push({ e, p });
+      }
     });
     const pushBox = (x0, x1, y0, y1, z0, z1) => {
       if (x1 - x0 < 1e-3 || y1 - y0 < 1e-3 || z1 - z0 < 1e-3) return;
-      const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).toNonIndexed();
+      const box3 = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).toNonIndexed(),
+        g = new THREE.BufferGeometry(); // positions seules : même format que les autres géométries fusionnées
+      g.setAttribute('position', box3.attributes.position.clone());
+      box3.dispose();
       g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
       geos.push(g);
     };
@@ -346,17 +368,21 @@ const Z17W = (() => {
     tmpBox = new THREE.Box3(),
     tmpV = new THREE.Vector3();
   // pousse la capsule hors de la géométrie ; renvoie le déplacement appliqué
+  const _open = [];
   function collide(pos) {
     seg.start.set(pos.x, pos.y + RADIUS, pos.z);
     seg.end.set(pos.x, pos.y + HEIGHT - RADIUS, pos.z);
     tmpBox.makeEmpty().expandByPoint(seg.start).expandByPoint(seg.end);
     tmpBox.min.addScalar(-RADIUS);
     tmpBox.max.addScalar(RADIUS);
+    _open.length = 0;
+    for (const P of passages) if (P.e.state === 'open' && P.p.intersectsBox(tmpBox)) _open.push(P.p);
     bvh.shapecast({
       intersectsBounds: (box) => box.intersectsBox(tmpBox),
       intersectsTriangle: (tri) => {
         const d = tri.closestPointToSegment(seg, triPoint, capPoint);
         if (d < RADIUS) {
+          if (_open.length && _open.some((p) => p.containsPoint(triPoint))) return; // contact dans une porte ouverte
           const depth = RADIUS - d,
             dir = capPoint.sub(triPoint).normalize();
           seg.start.addScaledVector(dir, depth);
@@ -590,6 +616,6 @@ const Z17W = (() => {
     ['porte_entree_g', 'porte_entree_d'].forEach((id) => api.z17.im.activate(id));
   };
   // diagnostic (tests et console) : structure de collision et fonction de collision
-  api.debug = { get bvh() { return bvh; }, collide, get container() { return container; } };
+  api.debug = { get bvh() { return bvh; }, collide, get container() { return container; }, doorBoxes, passages };
   return api;
 })();

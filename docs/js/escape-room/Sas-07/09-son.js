@@ -392,7 +392,8 @@ const SND = (() => {
     mStep = 0,
     mMood = '',
     mBar = 0,
-    mAt = 0; // décalage de la note en cours de programmation (calage précis sur le tempo, indépendant des FPS)
+    mAt = 0,
+    mBus = null; // piste du thème en cours (fondu enchaîné entre les thèmes) ; mAt : décalage de la note en cours de programmation (calage précis sur le tempo, indépendant des FPS)
   const mf = (n) => 440 * Math.pow(2, (n - 69) / 12);
   function mtone(n, d, { type = 'sine', vol = 0.1, at = 0, lp = 0, send = 0, slide = 0, detune = 0 } = {}) {
     const t = now() + at + mAt,
@@ -414,7 +415,7 @@ const SND = (() => {
       x = l;
     }
     x.connect(g);
-    g.connect(musBus);
+    g.connect(mBus || musBus);
     if (send) {
       const s = ctx.createGain();
       s.gain.value = send;
@@ -434,7 +435,7 @@ const SND = (() => {
       g.gain.setValueAtTime(vol * 1.6, t);
       g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
       o.connect(g);
-      g.connect(musBus);
+      g.connect(mBus || musBus);
       o.start(t);
       o.stop(t + 0.25);
       return;
@@ -455,7 +456,7 @@ const SND = (() => {
     }
     src.connect(f);
     f.connect(g);
-    g.connect(musBus);
+    g.connect(mBus || musBus);
     src.start(t, Math.random());
     src.stop(t + 0.6);
   }
@@ -607,9 +608,126 @@ const SND = (() => {
       e(i, bar);
     };
   });
+  /* ── Un thème par salle (1 à 6). « ok » = énigme de la salle résolue : le thème s’enrichit ── */
+  const ROOM_OK = [
+    null,
+    () => State.power,
+    () => State.solved,
+    () => State.vaultUnlocked,
+    () => State.power4,
+    () => State.power5,
+    () => State.wareCode
+  ];
+  let mRoom = 1;
+  const okNow = () => !!(ROOM_OK[mRoom] && ROOM_OK[mRoom]());
+  const pick = (a) => a[(Math.random() * a.length) | 0];
+  // salle 1 · sas : nappe sombre en la mineur ; le courant revenu ajoute un pouls lent et une quinte chaude
+  MOODS.r1 = {
+    bpm: 56,
+    f(i, bar) {
+      MOODS.ambient.f(i, bar);
+      if (okNow()) {
+        if (i % 16 === 0) mdrum('kick', 0.05);
+        if (i % 32 === 0) mtone(33, 12, { type: 'sawtooth', vol: 0.025, lp: 240, send: 0.4 });
+        if (i % 16 === 8) mtone(64, 5, { type: 'triangle', vol: 0.025, lp: 1200, send: 0.7 });
+      }
+    }
+  };
+  // salle 2 · contrôle : électronique froide en mi mineur, arpège d’ordinateur ; erreurs bipées tant que la console n’est pas validée
+  const R2 = [
+    [40, 47, 52, 55],
+    [36, 43, 48, 52],
+    [38, 45, 50, 54],
+    [35, 42, 47, 50]
+  ];
+  MOODS.r2 = {
+    bpm: 84,
+    f(i, bar) {
+      const ch = R2[bar % 4],
+        ok = okNow();
+      if (i % 16 === 0) ch.forEach((n, j) => mtone(n, 5.6, { type: 'triangle', vol: 0.024 - j * 0.003, lp: 700, send: 0.6 }));
+      if (i % 16 === 0) mtone(ch[0] - 12, 5.4, { type: 'sine', vol: 0.06 });
+      mtone(ch[[0, 1, 2, 3, 2, 1][i % 6]] + 24, 0.18, { type: 'sine', vol: 0.026, lp: 2600, send: 0.35 });
+      if (i % 2 === 1) mdrum('hat', 0.005);
+      if (ok) {
+        if (i % 8 === 0) mdrum('kick', 0.08);
+        if (i % 8 === 4) mdrum('snare', 0.025);
+        if (i % 4 === 2) mtone(ch[3] + 12, 0.3, { type: 'square', vol: 0.014, lp: 1600, send: 0.3 });
+      } else if (i % 32 === 28) {
+        mtone(81, 0.09, { type: 'square', vol: 0.018, lp: 3000 });
+        mtone(81, 0.09, { type: 'square', vol: 0.018, lp: 3000, at: 0.16 });
+      }
+    }
+  };
+  // salle 3 · dortoir : boîte à musique désaccordée en do mineur, très réverbérée, sur un bourdon grave
+  const R3 = [72, 75, 79, 77, 75, 74, 72, 0, 79, 80, 79, 77, 75, 74, 75, 0, 72, 75, 79, 84, 82, 79, 77, 0, 75, 74, 72, 71, 72, 0, 0, 0];
+  MOODS.r3 = {
+    bpm: 62,
+    f(i, bar) {
+      const n = R3[(i + (bar % 2) * 16) % 32];
+      if (i % 2 === 0 && n) {
+        mtone(n, 2.2, { type: 'sine', vol: 0.034, send: 0.9, detune: (Math.random() - 0.5) * 30 });
+        mtone(n + 12, 1.1, { type: 'triangle', vol: 0.01, send: 0.9 });
+      }
+      if (i % 32 === 0) {
+        mtone(36, 15, { type: 'sawtooth', vol: 0.03, lp: 190, send: 0.3 });
+        mtone(43, 15, { type: 'triangle', vol: 0.018, lp: 300, send: 0.5 });
+      }
+      if (i % 64 === 40) mdrum('clang', 0.012);
+      if (okNow() && i % 16 === 0)
+        [48, 51, 55].forEach((m, j) => mtone(m, 6, { type: 'triangle', vol: 0.02, lp: 900, at: j * 0.08, send: 0.7 }));
+    }
+  };
+  // salle 4 · distribution : machinerie en ré mineur ; générateur éteint = pas de rythme, rallumé = moteur à plein régime
+  MOODS.r4 = {
+    bpm: 90,
+    f(i, bar) {
+      const ok = okNow(),
+        root = [38, 38, 41, 36][bar % 4];
+      const p = [0, null, 0, 12, null, 0, null, 10][i % 8];
+      if (p !== null && (ok || i % 4 === 0)) mtone(root - 12 + p, 0.3, { type: 'sawtooth', vol: 0.06, lp: ok ? 420 : 260 });
+      if (i % 8 === 6) mdrum('clang', ok ? 0.02 : 0.014);
+      if (i % 16 === 0) mtone(root - 24, 10.5, { type: 'sine', vol: 0.05 });
+      if (ok) {
+        if (i % 4 === 0) mdrum('kick', 0.1);
+        if (i % 8 === 4) mdrum('snare', 0.04);
+        if (i % 2 === 1) mdrum('hat', 0.007);
+        if (i % 2 === 0) mtone(root + 12 + [0, 3, 7, 10][(i / 2) % 4 | 0], 0.2, { type: 'square', vol: 0.016, lp: 1500, send: 0.3 });
+      } else if (i % 16 === 12) mdrum('kick', 0.05);
+    }
+  };
+  // salle 5 · hangar : pouls industriel immense ; une nappe large s’ouvre quand le courant revient
+  MOODS.r5 = {
+    bpm: 96,
+    f(i, bar) {
+      MOODS.industrial.f(i, bar);
+      if (okNow() && i % 32 === 0)
+        [45, 48, 52, 57].forEach((n) => mtone(n, 10, { type: 'sawtooth', vol: 0.012, lp: 1100, send: 0.8, detune: (Math.random() - 0.5) * 14 }));
+    }
+  };
+  // salle 6 · entrepôt : ostinato tendu en fa# mineur (course vers la sortie) ; digicode validé = accords majeurs
+  MOODS.r6 = {
+    bpm: 108,
+    f(i, bar) {
+      const ok = okNow(),
+        roots = ok ? [42, 38, 45, 40] : [42, 42, 38, 40],
+        r = roots[bar % 4];
+      mtone(r - 12 + [0, 0, 12, 0, 7, 0, 12, 3][i % 8], 0.16, { type: 'sawtooth', vol: 0.045, lp: 380 });
+      if ([0, 6, 10].includes(i % 16)) mdrum('kick', 0.1);
+      if (i % 8 === 4) mdrum('snare', 0.035);
+      if (i % 2 === 1) mdrum('hat', 0.006);
+      if (i % 16 === 0) {
+        const ch = ok ? [r + 12, r + 16, r + 19] : [r + 12, r + 15, r + 19];
+        ch.forEach((n) => mtone(n, 4.4, { type: 'sawtooth', vol: 0.012, lp: 1300, send: 0.6, detune: (Math.random() - 0.5) * 12 }));
+      }
+      if (i % 4 === 2 && Math.random() < 0.35) mtone(r + 24 + pick(ok ? [0, 4, 7, 11] : [0, 3, 7, 10]), 0.9, { type: 'triangle', vol: 0.024, send: 0.7 });
+    }
+  };
   function moodNow() {
     if (Z17W.active) return Z17W.musicMood();
-    return State.doorExit ? 'victory' : State.room >= 5 ? 'industrial' : 'ambient';
+    if (State.doorExit) return 'victory';
+    mRoom = Math.min(6, Math.max(1, roomOf(rig.pos.z) || 1));
+    return 'r' + mRoom;
   }
   function musicTick(t, n) {
     if (sfxBus) sfxBus.gain.setTargetAtTime(SOUND.sfx, n, 0.1);
@@ -617,10 +735,21 @@ const SND = (() => {
     if (!SOUND.musicOn || !musBus) return;
     const m = moodNow();
     if (m !== mMood) {
+      // fondu : l’ancien thème s’éteint, le nouveau démarre une fois le silence revenu
+      const first = !mMood,
+        old = mBus;
       mMood = m;
       mStep = 0;
       mBar = 0;
-      mNext = Math.max(mNext, n + 0.15);
+      if (old) {
+        old.gain.setTargetAtTime(0, n, 0.35);
+        setTimeout(() => old.disconnect(), 3000);
+      }
+      mBus = ctx.createGain();
+      mBus.gain.setValueAtTime(first ? 1 : 0, n);
+      if (!first) mBus.gain.setTargetAtTime(1, n + 0.5, 0.4);
+      mBus.connect(musBus);
+      mNext = Math.max(mNext, n + (first ? 0.15 : 0.5));
     }
     musBus.gain.setTargetAtTime(SOUND.music * SOUND.musicBoost, n, 0.3);
     const M = MOODS[m],
@@ -925,6 +1054,7 @@ const SND = (() => {
     pause,
     play,
     files,
+    mood: () => mMood, // thème musical en cours (tests)
     update,
     toggle,
     get on() {
