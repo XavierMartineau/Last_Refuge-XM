@@ -18,7 +18,7 @@ three.js est chargé depuis le CDN jsDelivr (connexion Internet requise).
    - **01 Fiche d’écrou** : créateur 3D intégré ; son dernier bouton « Trouver sa salle d’évasion » débloque l’étape 02 ;
    - **02 Salle d’évasion** : ouvre `docs/html/choix-salle/choix-salle.html` (catalogue classé par difficulté, nombre de salles et durée, avec description et rapport de situation) ;
    - **03 Lancement** : débloquée quand une salle est choisie, prépare le bunker avant de lancer le jeu dans toute la fenêtre du navigateur.
-4. `docs/html/escape-room/Sas-07/escape-room.html` — escape room 3D « Sas 07 » : 6 salles, puis le **complexe Z-17** (salle 7, chargé à la porte du fond de la salle 6 ; voir `docs/assets/z17/README.md`).
+4. `docs/html/escape-room/Sas-07/escape-room.html` — escape room 3D « Sas 07 » : 6 salles, puis le **complexe Z-17** (salle 7, chargé à la porte du fond de la salle 6 ; voir `docs/assets/z17/README.md`). Le complexe est un parcours de quêtes : chacun des 7 boîtiers électriques s’active après sa propre chaîne d’énigmes (générateur, disjoncteurs, leviers d’émission, batterie de la salle forte, parabole, badge médical, session de l’ordinateur central pour le code de l’armurerie, carte SILO) — logique dans `docs/js/escape-room/Sas-07/07b-quetes-z17.js`.
 
 Autres pages : `docs/html/createur-personnage/createur-personnage.html` (créateur seul), `docs/html/options/options.html` (réglages, bouton ✕ qui ramène à la page d’origine), `docs/html/dev/dev.html` (poste de garde / DEV), `404.html`.
 

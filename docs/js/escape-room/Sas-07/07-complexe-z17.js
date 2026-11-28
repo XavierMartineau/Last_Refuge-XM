@@ -107,7 +107,7 @@ const Z17W = (() => {
       setObjective(objectiveNow());
     }
   };
-  api.invList = () => (api.loaded ? api.items.map((i) => ITEM_NAMES[i] || prettify(i)) : []);
+  api.invList = () => (api.loaded ? api.items.map((i) => ITEM_NAMES[i] || Z17Q.ITEMS[i] || prettify(i)) : []);
   const prettify = (s) => String(s).replace(/_Objet$/, '').replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 
   /* ── chargement du complexe ── */
@@ -141,6 +141,7 @@ const Z17W = (() => {
     await frame();
     stripInert();
     setupObjects();
+    Z17Q.setup(api.z17.im, container);
     buildCollision();
     const t = container.getObjectByName('Declencheur_Arene');
     if (t) {
@@ -185,6 +186,15 @@ const Z17W = (() => {
     container.traverse((o) => {
       const u = o.userData;
       if (!u) return;
+      if (Z17Q.handles(o.name)) {
+        // objet du parcours de quêtes (07b-quetes-z17.js) : leviers, écrans, générateur…
+        u.z17 = true;
+        u.interactive = u.interactive || true;
+        u.actionType = 'use';
+        delete u.noPick;
+        Object.defineProperty(u, 'hint', { configurable: true, get: () => Z17Q.hint(o.name) });
+        return;
+      }
       if (triggerNames.has(o.name)) {
         const list = im.triggers.get(o.name),
           e = im.entries.get(list[0].id),
@@ -543,6 +553,7 @@ const Z17W = (() => {
   /* ── clic / touche E sur un objet du complexe ── */
   api.use = (o) => {
     if (o.userData.z17Level) return api.leave();
+    if (Z17Q.use(o)) return true;
     for (let p = o; p; p = p.parent) if (p.userData && p.userData.z17) return api.z17.useObject(p, 0);
     return false;
   };
@@ -555,6 +566,8 @@ const Z17W = (() => {
     }
     const im = api.z17 && api.z17.im;
     if (!im) return 'Entrez dans le complexe Z-17.';
+    const q = Z17Q.objective();
+    if (q) return q;
     for (const [id] of Object.entries(BOX_PLACES)) {
       const e = im.entries.get(id);
       if (e && e.state !== 'on') return 'Rétablissez le courant : ' + e.label.replace(/^Boîtier — /, '') + ' — ' + BOX_PLACES[id] + '.';
@@ -603,6 +616,7 @@ const Z17W = (() => {
   api.devUnlockAll = () => {
     if (!api.z17) return;
     const im = api.z17.im;
+    Z17Q.devSolve();
     ['fusible_30a', 'cle_archives'].forEach((i) => im.inventory.add(i));
     im.entries.forEach((e, id) => {
       if (e.type === 'lever' && e.state !== 'on') im.toggleLever(e);

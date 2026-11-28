@@ -63,6 +63,7 @@ export const FICHIERS = [
   '05-objets-interactifs.js',
   '06-niveau-structure.js',
   '07-complexe-z17.js', // salle 7 : complexe Z-17 (chargé à la demande)
+  '07b-quetes-z17.js', // salle 7 : parcours de quêtes du complexe
   'salles/salle-01-sas.js',
   'salles/salle-02-controle.js',
   'salles/salle-03-dortoir.js',
