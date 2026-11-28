@@ -702,7 +702,8 @@ const BOOK = (function () {
     'Dortoir / chambre forte',
     'Distribution électrique',
     'Hangar principal',
-    'Hangar sud'
+    'Hangar sud',
+    'Complexe Z-17'
   ];
   const S = { open: false, sec: {} };
   // objet 3D : petite table + carnet fermé qui brille légèrement
@@ -766,7 +767,7 @@ const BOOK = (function () {
   #book .bk{width:min(900px,96vw);max-height:92vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#26241a,#14130d);border:2px solid #4a4128;box-shadow:0 20px 60px #000d,inset 0 0 80px #0008;color:var(--bone);font-family:'Special Elite','Courier New',monospace;position:relative}
   #book .bk::before{content:'';position:absolute;left:0;right:0;top:0;height:8px;background:var(--hazard)}
   #book header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px}#book h3{margin:0;font:700 22px var(--stencil);letter-spacing:.18em}#book small{color:var(--bloodb);letter-spacing:.2em;font-family:var(--stencil)}
-  #book .map{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px 18px}
+  #book .map{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:6px 18px}
   #book .map button{padding:8px 0;font:600 14px var(--stencil);background:#0b0c09;color:#8d907f;border:1px solid #3a3326}
   #book .map button.cur{background:#3a2a0a;color:#ffd070;border-color:#b48a22}#book .map button.done{color:#3fdc72;border-color:#2a5a38}
   #book .tools{display:flex;gap:6px;padding:4px 18px}#book .tools button{padding:5px 12px;font:600 13px var(--stencil)}
@@ -794,7 +795,7 @@ const BOOK = (function () {
     const cur = State.room;
     let m = '',
       h = '';
-    for (let r = 1; r <= 6; r++) {
+    for (let r = 1; r <= 7; r++) {
       const st = r < cur ? 'done' : r === cur ? 'cur' : '';
       m += '<button data-r="' + r + '" class="' + st + '">' + String(r).padStart(2, '0') + '</button>';
       const open = S.sec[r] === undefined ? r === cur : S.sec[r];
@@ -846,10 +847,10 @@ const BOOK = (function () {
     if (!t) return;
     if (t.id === 'bkx') api.close();
     else if (t.id === 'bkall') {
-      for (let r = 1; r <= 6; r++) S.sec[r] = true;
+      for (let r = 1; r <= 7; r++) S.sec[r] = true;
       paint();
     } else if (t.id === 'bkno') {
-      for (let r = 1; r <= 6; r++) S.sec[r] = false;
+      for (let r = 1; r <= 7; r++) S.sec[r] = false;
       paint();
     } else if (t.dataset.r) toggle(+t.dataset.r);
   });

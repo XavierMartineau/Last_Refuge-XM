@@ -133,7 +133,9 @@ const roomOf = (z) =>
           ? 4
           : z > -72
             ? 5
-            : 6; // numéro de salle (1 à 6) selon la profondeur z
+            : z > -900
+              ? 6
+              : 7; // numéro de salle selon la profondeur z (7 = complexe Z-17, placé loin du bunker)
 async function passDoor(z) {
   // traverse une porte ouverte (dans un sens ou dans l’autre)
   const dir = rig.pos.z > z ? -1 : 1,

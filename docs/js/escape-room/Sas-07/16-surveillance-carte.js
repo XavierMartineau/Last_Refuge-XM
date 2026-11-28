@@ -392,23 +392,22 @@ DOORS.forEach((D) =>
     passDoor(D.z);
   })
 );
-// porte du fond de la salle 6 : c’est la sortie du bunker, elle termine la partie
+// porte du fond de la salle 6 : elle mène au complexe Z-17 (salle 7, chargé à la demande)
 R('door_ware', (o) => {
-  if (State.doorExit) return;
+  if (Z17W.loading) return;
   if (!State.wareCode) {
     SND.play('locked');
     return say(M.wareLocked);
   }
-  State.doorWare = true;
-  State.doorExit = true; // fige les contrôles et lance la musique de sortie
-  SND.play('door');
-  openDoorAnim(o, 1.6);
-  say(M.wareOpen, 4000);
-  gameTimeout(() => {
-    SND.play('success');
-    document.getElementById('end').classList.add('on');
-    modalOpen = true;
-  }, 1800);
+  if (!State.doorWare) {
+    State.doorWare = true;
+    SND.play('door');
+    openDoorAnim(o, 1.6);
+    say(M.wareOpen, 4000);
+    gameTimeout(() => Z17W.enter(), 1400);
+    return;
+  }
+  Z17W.enter();
 });
 
 // porte du sas : il faut d’abord le code (terminal), puis le saisir sur le digicode de la porte

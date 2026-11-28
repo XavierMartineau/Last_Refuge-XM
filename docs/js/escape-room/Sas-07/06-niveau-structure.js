@@ -9,7 +9,7 @@ const W = CONFIG.W,
 const neon = {
   tubes: [],
   lights: [],
-  k: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
+  k: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 }, // 7 = complexe Z-17 (éclairé par ses propres lumières)
   spark: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
   nextSpark: { 1: 2, 2: 4, 3: 3, 4: 5, 5: 3, 6: 6 },
   sw: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },

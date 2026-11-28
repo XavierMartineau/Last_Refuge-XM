@@ -55,7 +55,8 @@ const DEV = (function () {
     3: { vaultUnlocked: true, safe: true, card: true },
     4: { power4: true, brk: [1, 1, 1, 1] },
     5: { power5: true, fuses: 2, fusesIn: 2 },
-    6: { wareCode: true }
+    6: { wareCode: true },
+    7: () => Z17W.devUnlockAll() // complexe Z-17 : tous les boîtiers alimentés, tous les verrous ouverts
   };
   const NAMES = [
     'Sas d’entrée',
@@ -63,7 +64,8 @@ const DEV = (function () {
     'Dortoir / chambre forte',
     'Distribution électrique',
     'Hangar principal',
-    'Hangar sud'
+    'Hangar sud',
+    'Complexe Z-17'
   ];
   // — Actions (chacune se termine par sync() : inventaire, objectif, panneau) —
   const sync = () => {
@@ -84,6 +86,7 @@ const DEV = (function () {
     if (MECH[r]) apply(MECH[r]);
   };
   const openDoor = (r) => {
+    if (r === 7) return Z17W.devOpenExit(); // grande porte de sortie du complexe
     const wall = WALLS[r - 1];
     if (!wall) return;
     const D = DOORS.find((d) => d.z === wall[0]);
@@ -110,6 +113,11 @@ const DEV = (function () {
       genHide();
       document.getElementById('back').style.display = 'none';
     }
+    if (r === 7) {
+      Z17W.enter();
+      return;
+    }
+    if (Z17W.active) Z17W.leave();
     rig.pos.set(0, 1.6, CONFIG.roomZ[r - 1]);
     rig.vy = 0;
     rig.yaw = 0;
@@ -139,7 +147,7 @@ const DEV = (function () {
     skip: () => {
       const r = State.room;
       complete(r);
-      if (r < 6) tp(r + 1);
+      if (r < 7) tp(r + 1);
       else sync();
     },
     prev: () => tp(Math.max(1, State.room - 1)),
@@ -150,7 +158,7 @@ const DEV = (function () {
     },
     allRooms: () => {
       for (let r = 1; r <= 6; r++) complete(r);
-      tp(6);
+      tp(7);
       say('DEV : toutes les salles validées.', 3500);
     }
   };
@@ -223,7 +231,7 @@ const DEV = (function () {
       '</span><button data-a="close" style="padding:2px 8px">×</button></header><div class="body"><h6>RACCOURCIS</h6><div class="g">' +
       '<button class="full" data-a="auto">⚡ AUTO COMPLETE LEVEL</button><button data-a="skip">Salle suivante ▶</button><button data-a="prev">◀ Salle précédente</button>' +
       '<button class="full" data-a="allRooms">Tout valider</button></div><h6>SALLES</h6>';
-    for (let r = 1; r <= 6; r++) {
+    for (let r = 1; r <= 7; r++) {
       const open = S.sec[r],
         cur = State.room === r;
       h +=
@@ -369,6 +377,7 @@ window.prepareSas07 = async (progress) => {
 window.startSas07 = () => {
   modalOpen = false;
   loop();
+  setTimeout(() => Z17W.prefetch(), 8000); // la carte du complexe se télécharge en fond pendant les salles 1 à 6
 };
 
 /* API publique pour étendre le prototype depuis la console ou votre propre code */

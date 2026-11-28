@@ -202,6 +202,7 @@ function blocked(x, z) {
   return false;
 }
 function objectiveNow() {
+  if (Z17W.active) return Z17W.objective();
   const O = TEXTS.objectives,
     r = roomOf(rig.pos.z);
   if (r === 1)
@@ -220,6 +221,7 @@ function objectiveNow() {
   if (r === 5) return State.power5 ? O.openHangar : O.room5;
   return State.wareCode ? O.openWare : O.room6;
 }
+let z17Walked = false;
 let walkD = 0,
   stepD = 0,
   touchCrouch = false;
@@ -290,8 +292,18 @@ function updateControls(dt, t) {
         dz = (-cy * f - sy * s) * sp,
         ox = rig.pos.x,
         oz = rig.pos.z;
-      if (!blocked(ox + dx, oz) && lowOK(ox, oz, ox + dx, oz)) rig.pos.x += dx;
-      if (!blocked(rig.pos.x, oz + dz) && lowOK(rig.pos.x, oz, rig.pos.x, oz + dz)) rig.pos.z += dz;
+      if (Z17W.active) {
+        Z17W.walk(dx, dz, dt); // complexe Z-17 : collisions 3D, marches, passerelles
+        z17Walked = true;
+      } else {
+        if (!blocked(ox + dx, oz) && lowOK(ox, oz, ox + dx, oz)) rig.pos.x += dx;
+        if (!blocked(rig.pos.x, oz + dz) && lowOK(rig.pos.x, oz, rig.pos.x, oz + dz)) rig.pos.z += dz;
+      }
+      if (Z17W.active) {
+        const fp = Z17W.feet();
+        rig.pos.x = fp.x;
+        rig.pos.z = fp.z;
+      }
       const moved = Math.hypot(rig.pos.x - ox, rig.pos.z - oz);
       if (moved > 0) {
         moving = true;
@@ -306,7 +318,11 @@ function updateControls(dt, t) {
   }
   rig.moving = moving;
   rig.dip += ((State.crouch ? 1.6 - Wk.crouchEye : 0) - rig.dip) * Math.min(1, dt * 10);
-  rig.pos.y += (1.6 - rig.dip - rig.pos.y) * Math.min(1, dt * 9); // sol plat dans les 6 salles
+  if (Z17W.active) {
+    if (!z17Walked) Z17W.walk(0, 0, dt); // gravité même à l’arrêt
+    z17Walked = false;
+    rig.pos.y = Z17W.eyeY(rig.dip, dt);
+  } else rig.pos.y += (1.6 - rig.dip - rig.pos.y) * Math.min(1, dt * 9); // sol plat dans les 6 salles
   rig.bob = Wk.bob
     ? (rig.bob || 0) * 0.8 + (moving ? Math.sin(walkD * Wk.bobSpeed) * Wk.bobAmount : 0) * 0.2
     : 0; // léger balancement de la caméra

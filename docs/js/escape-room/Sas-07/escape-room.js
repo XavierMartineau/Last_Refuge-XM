@@ -25,6 +25,16 @@ Object.assign(window, {
   RoundedBoxGeometry,
   CL
 });
+// Complexe Z-17 (salle 7) : modules chargés seulement à l’entrée du complexe (allège le démarrage)
+window.loadZ17Lib = async () => {
+  const [scn, draco, bvh, utils] = await Promise.all([
+    import('./z17/z17_scene.js'),
+    import('three/addons/loaders/DRACOLoader.js'),
+    import('three-mesh-bvh'),
+    import('three/addons/utils/BufferGeometryUtils.js')
+  ]);
+  return { loadZ17: scn.loadZ17, DRACOLoader: draco.DRACOLoader, MeshBVH: bvh.MeshBVH, mergeGeometries: utils.mergeGeometries };
+};
 
 const loading = document.getElementById('game-loading');
 const loadingStatus = document.getElementById('game-load-status');
@@ -52,6 +62,7 @@ export const FICHIERS = [
   '04-moteur.js',
   '05-objets-interactifs.js',
   '06-niveau-structure.js',
+  '07-complexe-z17.js', // salle 7 : complexe Z-17 (chargé à la demande)
   'salles/salle-01-sas.js',
   'salles/salle-02-controle.js',
   'salles/salle-03-dortoir.js',

@@ -86,7 +86,8 @@ function renderInv() {
       State.cable && 'Câble de masse',
       State.book && 'Carnet de mission',
       State.fz > 0 && 'Fusible 30 A ×' + State.fz,
-      ...qInvList()
+      ...qInvList(),
+      ...Z17W.invList()
     ].filter(Boolean);
   INV_LAST = it;
   e.style.display = it.length ? 'block' : 'none';

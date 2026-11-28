@@ -130,6 +130,8 @@ function loadAvatar(json) {
   }
 }
 const camCollide = (x, z) => blocked(x, z);
+const _camFrom = new THREE.Vector3(),
+  _camTo = new THREE.Vector3();
 function avatarFrame(dt, t) {
   const o = AV.obj;
   const fp = !!o && !AV.tp && !State.focus && !State.doorExit && FP.model.children.length > 0;
@@ -169,10 +171,15 @@ function applyRig(t) {
     const hy = rig.pos.y + 0.18; // point visé : tête, légèrement à droite
     const dtc = Math.min(0.1, Math.max(0, t - (AV.lt || t)));
     AV.lt = t;
-    const rh = [0, 3.4, 3.4, 3.4, 3.4, 6.5, 4.8][roomOf(rig.pos.z)] || 3.4, // hauteur sous plafond par salle
+    const rh = Z17W.active ? Infinity : [0, 3.4, 3.4, 3.4, 3.4, 6.5, 4.8][roomOf(rig.pos.z)] || 3.4, // hauteur sous plafond par salle
       fl = rig.pos.y - 1.6 + rig.dip;
     let k = 1;
-    for (let step = 1; step <= 12; step++) {
+    if (Z17W.active) {
+      // complexe Z-17 : la caméra s’arrête devant le premier obstacle (géométrie 3D de la carte)
+      _camFrom.set(rig.pos.x, hy, rig.pos.z);
+      _camTo.set(rig.pos.x + cy * AV.shoulder + sy * cp * AV.dist, hy - sp * AV.dist, rig.pos.z - sy * AV.shoulder + cy * cp * AV.dist);
+      k = Z17W.cameraFree(_camFrom, _camTo);
+    } else for (let step = 1; step <= 12; step++) {
       const part = step / 12,
         ex = rig.pos.x + (cy * AV.shoulder + sy * cp * AV.dist) * part,
         ez = rig.pos.z + (-sy * AV.shoulder + cy * cp * AV.dist) * part;

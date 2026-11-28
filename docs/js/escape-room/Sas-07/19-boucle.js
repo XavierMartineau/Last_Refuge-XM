@@ -76,6 +76,7 @@ function loop() {
     }
   }
   updateControls(dt, t);
+  Z17W.update(dt, t);
   applyRig(t);
   avatarFrame(dt, t);
   updateFlash(dt, t);

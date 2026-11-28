@@ -43,7 +43,7 @@ function pick(e) {
     // 1er objet touché = occultation respectée
     let o = h.object;
     while (o) {
-      if (o.userData && o.userData.interactive) return o;
+      if (o.userData && o.userData.interactive && !o.userData.noPick) return o;
       o = o.parent;
     }
     return null;
@@ -76,6 +76,7 @@ function takeNearest() {
   if (!o || o.userData.actionType !== 'pickup' || onZoomCooldown(o)) return;
   if (!inReach(o)) return tooFar();
   actObj = o;
+  if (o.userData.z17 || o.userData.z17Level) return Z17W.use(o); // objet du complexe Z-17
   (Actions.handlers[o.userData.id] || (() => {}))(o);
 }
 function setHover(o) {
@@ -97,6 +98,10 @@ function click(e) {
     return;
   }
   if (!inReach(o)) return tooFar();
+  if ((o.userData.z17 || o.userData.z17Level) && o.userData.actionType !== 'pickup') {
+    actObj = o;
+    return Z17W.use(o); // objet du complexe Z-17
+  }
   if (o.userData.actionType === 'pickup') {
     SND.play('click');
     return say('Appuyez sur ' + interactionLabel(true) + ' pour le prendre.', 2200);
