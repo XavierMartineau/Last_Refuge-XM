@@ -1,0 +1,1528 @@
+{
+ "fichier": "arene_finale.glb",
+ "unites": "metres, Y vers le haut, echelle x2 (comme la base)",
+ "taille_arene": [
+  128.0,
+  128.0
+ ],
+ "spawn_joueur": {
+  "node": "Spawn_Armurerie_Arene",
+  "position": [
+   0,
+   0,
+   81.6
+  ],
+  "regard": "-Z"
+ },
+ "arme_joueur": {
+  "ratelier": "Ratelier_Arme_Joueur",
+  "ancre": "Point_Arme_Joueur",
+  "regle": "ne pas créer d'arme : afficher/équiper l'arme du système d'inventaire existant"
+ },
+ "porte_arene": {
+  "node": "Porte_Armurerie_Arene",
+  "bouton": "Bouton_Porte_Arene",
+  "slide": [
+   6.4,
+   0,
+   0
+  ]
+ },
+ "portes_niveaux": {
+  "entree": {
+   "node": "Porte_Retour_Complexe",
+   "vers": "complexe",
+   "spawn_cible": "Spawn_Retour_Arene"
+  },
+  "sortie": {
+   "node": "Portail_Sortie_Arene",
+   "vers": "niveau suivant",
+   "verrou": "tous les zombies morts",
+   "spawn_retour": "Spawn_Retour_Niveau_Suivant"
+  }
+ },
+ "zombies": [
+  {
+   "node": "Zombie_Spawn_01",
+   "type": "mutant_special",
+   "position": [
+    -54.01,
+    0,
+    -59.13
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_02",
+   "type": "mutant_special",
+   "position": [
+    22.09,
+    0,
+    -58.15
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_03",
+   "type": "mutant_special",
+   "position": [
+    -35.72,
+    0,
+    -49.47
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_04",
+   "type": "mutant_special",
+   "position": [
+    -49.9,
+    0,
+    -43.2
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_05",
+   "type": "mutant_special",
+   "position": [
+    -59.49,
+    0,
+    -25.65
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_06",
+   "type": "massif",
+   "position": [
+    -12.76,
+    0,
+    -24.4
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_07",
+   "type": "massif",
+   "position": [
+    -58.38,
+    0,
+    -18.52
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_08",
+   "type": "massif",
+   "position": [
+    -11.79,
+    0,
+    -18.48
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_09",
+   "type": "massif",
+   "position": [
+    11.15,
+    0,
+    -17.74
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_10",
+   "type": "massif",
+   "position": [
+    18.89,
+    0,
+    -14.18
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_11",
+   "type": "massif",
+   "position": [
+    -53.63,
+    0,
+    -13.82
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_12",
+   "type": "massif",
+   "position": [
+    -18.94,
+    0,
+    -13.24
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_13",
+   "type": "massif",
+   "position": [
+    -43.63,
+    0,
+    -10.24
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_14",
+   "type": "massif",
+   "position": [
+    -51.88,
+    0,
+    -7.52
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_15",
+   "type": "massif",
+   "position": [
+    -15.38,
+    0,
+    -6.56
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_16",
+   "type": "mutant",
+   "position": [
+    -4.02,
+    0,
+    -5.58
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_17",
+   "type": "mutant",
+   "position": [
+    -42.42,
+    0,
+    -5.07
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_18",
+   "type": "mutant",
+   "position": [
+    -21.89,
+    0,
+    -4.81
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_19",
+   "type": "mutant",
+   "position": [
+    -55.42,
+    0,
+    -3.94
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_20",
+   "type": "mutant",
+   "position": [
+    19.34,
+    0,
+    -2.91
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_21",
+   "type": "mutant",
+   "position": [
+    42.34,
+    0,
+    -2.15
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_22",
+   "type": "mutant",
+   "position": [
+    -14.12,
+    0,
+    1.49
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_23",
+   "type": "mutant",
+   "position": [
+    -56.01,
+    0,
+    1.53
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_24",
+   "type": "mutant",
+   "position": [
+    45.09,
+    0,
+    1.92
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_25",
+   "type": "mutant",
+   "position": [
+    55.28,
+    0,
+    2.76
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_26",
+   "type": "rapide",
+   "position": [
+    38.4,
+    0,
+    2.82
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_27",
+   "type": "rapide",
+   "position": [
+    31.13,
+    0,
+    3.26
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_28",
+   "type": "rapide",
+   "position": [
+    -38.67,
+    0,
+    5.15
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_29",
+   "type": "rapide",
+   "position": [
+    -33.48,
+    0,
+    5.19
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_30",
+   "type": "rapide",
+   "position": [
+    -21.2,
+    0,
+    5.4
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_31",
+   "type": "rapide",
+   "position": [
+    -26.32,
+    0,
+    5.53
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_32",
+   "type": "rapide",
+   "position": [
+    -10.63,
+    0,
+    5.58
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_33",
+   "type": "rapide",
+   "position": [
+    23.81,
+    0,
+    6.3
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_34",
+   "type": "rapide",
+   "position": [
+    19.39,
+    0,
+    8.52
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_35",
+   "type": "rapide",
+   "position": [
+    26.89,
+    0,
+    10.25
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_36",
+   "type": "rapide",
+   "position": [
+    34.69,
+    0,
+    11.34
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_37",
+   "type": "rapide",
+   "position": [
+    -26.14,
+    0,
+    11.51
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_38",
+   "type": "rapide",
+   "position": [
+    -42.84,
+    0,
+    11.99
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_39",
+   "type": "rapide",
+   "position": [
+    57.27,
+    0,
+    12.1
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_40",
+   "type": "rapide",
+   "position": [
+    -32.05,
+    0,
+    14.84
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_41",
+   "type": "classique",
+   "position": [
+    -0.79,
+    0,
+    17.2
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_42",
+   "type": "classique",
+   "position": [
+    37.52,
+    0,
+    18.06
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_43",
+   "type": "classique",
+   "position": [
+    6.72,
+    0,
+    20.77
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_44",
+   "type": "classique",
+   "position": [
+    -8.43,
+    0,
+    22.01
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_45",
+   "type": "classique",
+   "position": [
+    12.98,
+    0,
+    22.67
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_46",
+   "type": "classique",
+   "position": [
+    -59.2,
+    0,
+    23.64
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_47",
+   "type": "classique",
+   "position": [
+    -51.26,
+    0,
+    24.47
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_48",
+   "type": "classique",
+   "position": [
+    44.22,
+    0,
+    26.04
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_49",
+   "type": "classique",
+   "position": [
+    -56.28,
+    0,
+    27.97
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_50",
+   "type": "classique",
+   "position": [
+    39.98,
+    0,
+    28.68
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_51",
+   "type": "classique",
+   "position": [
+    -1.94,
+    0,
+    28.74
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_52",
+   "type": "classique",
+   "position": [
+    59.52,
+    0,
+    30.06
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_53",
+   "type": "classique",
+   "position": [
+    45.58,
+    0,
+    31.37
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_54",
+   "type": "classique",
+   "position": [
+    -6.78,
+    0,
+    32.7
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_55",
+   "type": "classique",
+   "position": [
+    52.01,
+    0,
+    34.78
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_56",
+   "type": "classique",
+   "position": [
+    -2.04,
+    0,
+    34.97
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_57",
+   "type": "classique",
+   "position": [
+    11.0,
+    0,
+    35.11
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_58",
+   "type": "classique",
+   "position": [
+    16.63,
+    0,
+    36.85
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_59",
+   "type": "classique",
+   "position": [
+    31.87,
+    0,
+    37.64
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_60",
+   "type": "classique",
+   "position": [
+    -29.38,
+    0,
+    39.15
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_61",
+   "type": "classique",
+   "position": [
+    -14.59,
+    0,
+    39.31
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_62",
+   "type": "classique",
+   "position": [
+    -20.53,
+    0,
+    39.63
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_63",
+   "type": "classique",
+   "position": [
+    53.15,
+    0,
+    43.64
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_64",
+   "type": "classique",
+   "position": [
+    31.56,
+    0,
+    44.21
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_65",
+   "type": "classique",
+   "position": [
+    -59.08,
+    0,
+    45.07
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_66",
+   "type": "classique",
+   "position": [
+    24.29,
+    0,
+    48.93
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_67",
+   "type": "classique",
+   "position": [
+    -22.81,
+    0,
+    49.8
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_68",
+   "type": "classique",
+   "position": [
+    32.09,
+    0,
+    50.02
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_69",
+   "type": "classique",
+   "position": [
+    -59.58,
+    0,
+    50.52
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_70",
+   "type": "classique",
+   "position": [
+    -24.7,
+    0,
+    55.6
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_71",
+   "type": "classique",
+   "position": [
+    57.49,
+    0,
+    57.44
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_72",
+   "type": "classique",
+   "position": [
+    -19.36,
+    0,
+    58.37
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_73",
+   "type": "classique",
+   "position": [
+    -54.06,
+    0,
+    58.81
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_74",
+   "type": "classique",
+   "position": [
+    -36.04,
+    0,
+    58.84
+   ]
+  },
+  {
+   "node": "Zombie_Spawn_75",
+   "type": "classique",
+   "position": [
+    -45.91,
+    0,
+    59.53
+   ]
+  }
+ ],
+ "colliders_aabb": [
+  {
+   "name": "Arene_Col_Sol",
+   "min": [
+    -94.0,
+    -0.8,
+    -94.0
+   ],
+   "max": [
+    94.0,
+    0.0,
+    94.0
+   ]
+  },
+  {
+   "name": "Arbre_Col_-29_19",
+   "min": [
+    -58.8,
+    0.0,
+    37.2
+   ],
+   "max": [
+    -57.2,
+    6.0,
+    38.8
+   ]
+  },
+  {
+   "name": "Arbre_Col_-27_27",
+   "min": [
+    -54.8,
+    0.0,
+    53.2
+   ],
+   "max": [
+    -53.2,
+    6.0,
+    54.8
+   ]
+  },
+  {
+   "name": "Arbre_Col_27_3",
+   "min": [
+    54.2,
+    0.0,
+    6.2
+   ],
+   "max": [
+    55.8,
+    6.0,
+    7.8
+   ]
+  },
+  {
+   "name": "Arbre_Col_-6_22",
+   "min": [
+    -12.8,
+    0.0,
+    43.2
+   ],
+   "max": [
+    -11.2,
+    6.0,
+    44.8
+   ]
+  },
+  {
+   "name": "Arbre_Col_-29_-6",
+   "min": [
+    -58.8,
+    0.0,
+    -12.8
+   ],
+   "max": [
+    -57.2,
+    6.0,
+    -11.2
+   ]
+  },
+  {
+   "name": "Arbre_Col_12_28",
+   "min": [
+    23.2,
+    0.0,
+    55.2
+   ],
+   "max": [
+    24.8,
+    6.0,
+    56.8
+   ]
+  },
+  {
+   "name": "Enceinte_Col_S",
+   "min": [
+    -64.0,
+    0.0,
+    63.6
+   ],
+   "max": [
+    64.0,
+    8.0,
+    64.4
+   ]
+  },
+  {
+   "name": "Enceinte_Col_N",
+   "min": [
+    -64.0,
+    0.0,
+    -64.4
+   ],
+   "max": [
+    64.0,
+    8.0,
+    -63.6
+   ]
+  },
+  {
+   "name": "Enceinte_Col_E",
+   "min": [
+    63.6,
+    0.0,
+    -64.0
+   ],
+   "max": [
+    64.4,
+    8.0,
+    64.0
+   ]
+  },
+  {
+   "name": "Enceinte_Col_O",
+   "min": [
+    -64.4,
+    0.0,
+    -64.0
+   ],
+   "max": [
+    -63.6,
+    8.0,
+    64.0
+   ]
+  },
+  {
+   "name": "Armurerie_Col_Mur_O",
+   "min": [
+    -14.8,
+    0.0,
+    65.2
+   ],
+   "max": [
+    -14.0,
+    7.2,
+    86.8
+   ]
+  },
+  {
+   "name": "Armurerie_Col_Mur_E",
+   "min": [
+    14.0,
+    0.0,
+    65.2
+   ],
+   "max": [
+    14.8,
+    7.2,
+    86.8
+   ]
+  },
+  {
+   "name": "Armurerie_Col_Mur_S",
+   "min": [
+    -14.8,
+    0.0,
+    86.0
+   ],
+   "max": [
+    14.8,
+    7.2,
+    86.8
+   ]
+  },
+  {
+   "name": "Armurerie_Col_Mur_N-7",
+   "min": [
+    -14.8,
+    0.0,
+    65.2
+   ],
+   "max": [
+    -3.2,
+    7.2,
+    66.0
+   ]
+  },
+  {
+   "name": "Armurerie_Col_Mur_N1",
+   "min": [
+    3.2,
+    0.0,
+    65.2
+   ],
+   "max": [
+    14.8,
+    7.2,
+    66.0
+   ]
+  },
+  {
+   "name": "Porte_Armurerie_Arene_Col",
+   "min": [
+    -3.2,
+    0.0,
+    65.3
+   ],
+   "max": [
+    3.2,
+    5.6,
+    65.9
+   ]
+  },
+  {
+   "name": "Armurerie_Col_Etagere_-5",
+   "min": [
+    -11.9,
+    0.0,
+    72.7
+   ],
+   "max": [
+    -10.5,
+    5.0,
+    79.3
+   ]
+  },
+  {
+   "name": "Armurerie_Col_Etagere_5",
+   "min": [
+    10.5,
+    0.0,
+    72.7
+   ],
+   "max": [
+    11.9,
+    5.0,
+    79.3
+   ]
+  },
+  {
+   "name": "Helico_Col",
+   "min": [
+    -0.493,
+    0.0,
+    -3.91
+   ],
+   "max": [
+    16.493,
+    5.2,
+    9.91
+   ]
+  },
+  {
+   "name": "Helico_Col_Queue",
+   "min": [
+    -6.438,
+    0.0,
+    5.218
+   ],
+   "max": [
+    3.342,
+    4.8,
+    12.491
+   ]
+  },
+  {
+   "name": "Hangar_Col",
+   "min": [
+    -32.0,
+    0.0,
+    -56.0
+   ],
+   "max": [
+    -4.0,
+    12.0,
+    -32.0
+   ]
+  },
+  {
+   "name": "Hangar_Col_Effondre",
+   "min": [
+    -3.2,
+    0.0,
+    -56.0
+   ],
+   "max": [
+    8.8,
+    6.4,
+    -32.0
+   ]
+  },
+  {
+   "name": "Cuve_Carburant_Col_1",
+   "min": [
+    39.2,
+    0.0,
+    -46.8
+   ],
+   "max": [
+    48.8,
+    10.4,
+    -37.2
+   ]
+  },
+  {
+   "name": "Cuve_Carburant_Col_2",
+   "min": [
+    50.0,
+    0.0,
+    -32.0
+   ],
+   "max": [
+    58.0,
+    8.8,
+    -24.0
+   ]
+  },
+  {
+   "name": "Cuve_Carburant_Col_3",
+   "min": [
+    36.6,
+    0.0,
+    -29.4
+   ],
+   "max": [
+    45.4,
+    5.2,
+    -20.6
+   ]
+  },
+  {
+   "name": "Muret_Col_17_-25_-25",
+   "min": [
+    33.7,
+    0.0,
+    -50.3
+   ],
+   "max": [
+    60.3,
+    1.2,
+    -49.7
+   ]
+  },
+  {
+   "name": "Muret_Col_17_-9_-9",
+   "min": [
+    33.7,
+    0.0,
+    -19.3
+   ],
+   "max": [
+    60.3,
+    1.2,
+    -18.7
+   ]
+  },
+  {
+   "name": "Muret_Col_17_-25_-9",
+   "min": [
+    33.7,
+    0.0,
+    -50.3
+   ],
+   "max": [
+    34.3,
+    1.2,
+    -18.7
+   ]
+  },
+  {
+   "name": "Futs_Col",
+   "min": [
+    25.0,
+    0.0,
+    -43.0
+   ],
+   "max": [
+    31.0,
+    1.8,
+    -25.0
+   ]
+  },
+  {
+   "name": "Chateau_Eau_Col",
+   "min": [
+    -51.8,
+    0.0,
+    -33.8
+   ],
+   "max": [
+    -44.2,
+    6.0,
+    -26.2
+   ]
+  },
+  {
+   "name": "HESCO_Col_-90_120",
+   "min": [
+    -23.5,
+    0.0,
+    22.9
+   ],
+   "max": [
+    -12.5,
+    2.2,
+    25.1
+   ]
+  },
+  {
+   "name": "HESCO_Col_-112_148",
+   "min": [
+    -23.5,
+    0.0,
+    25.2
+   ],
+   "max": [
+    -21.3,
+    2.2,
+    34.0
+   ]
+  },
+  {
+   "name": "HESCO_Col_120_130",
+   "min": [
+    17.37,
+    0.0,
+    22.999
+   ],
+   "max": [
+    30.63,
+    2.2,
+    29.001
+   ]
+  },
+  {
+   "name": "HESCO_Col_-20_-80",
+   "min": [
+    -8.4,
+    0.0,
+    -17.1
+   ],
+   "max": [
+    0.4,
+    2.2,
+    -14.9
+   ]
+  },
+  {
+   "name": "HESCO_Col_150_-35",
+   "min": [
+    28.9,
+    0.0,
+    -12.5
+   ],
+   "max": [
+    31.1,
+    3.52,
+    -1.5
+   ]
+  },
+  {
+   "name": "HESCO_Col_-160_-40",
+   "min": [
+    -38.687,
+    0.0,
+    -10.389
+   ],
+   "max": [
+    -25.313,
+    2.2,
+    -5.611
+   ]
+  },
+  {
+   "name": "HESCO_Col_60_-140",
+   "min": [
+    7.469,
+    0.0,
+    -29.952
+   ],
+   "max": [
+    16.531,
+    2.2,
+    -26.048
+   ]
+  },
+  {
+   "name": "HESCO_Col_240_80",
+   "min": [
+    46.9,
+    0.0,
+    11.6
+   ],
+   "max": [
+    49.1,
+    3.52,
+    20.4
+   ]
+  },
+  {
+   "name": "HESCO_Col_-270_60",
+   "min": [
+    -55.1,
+    0.0,
+    6.5
+   ],
+   "max": [
+    -52.9,
+    2.2,
+    17.5
+   ]
+  },
+  {
+   "name": "Camion_Convoi_01_Col",
+   "min": [
+    -41.479,
+    0.0,
+    18.324
+   ],
+   "max": [
+    -34.521,
+    4.8,
+    33.676
+   ]
+  },
+  {
+   "name": "Camion_Convoi_02_Col",
+   "min": [
+    -45.792,
+    0.0,
+    37.226
+   ],
+   "max": [
+    -36.208,
+    4.8,
+    52.774
+   ]
+  },
+  {
+   "name": "Camion_Convoi_03_Col",
+   "min": [
+    -35.746,
+    0.0,
+    -27.962
+   ],
+   "max": [
+    -20.254,
+    4.8,
+    -20.038
+   ]
+  },
+  {
+   "name": "Casemate_Col",
+   "min": [
+    36.6,
+    0.0,
+    38.6
+   ],
+   "max": [
+    47.4,
+    4.8,
+    49.4
+   ]
+  },
+  {
+   "name": "Radome_Col",
+   "min": [
+    -47.2,
+    0.0,
+    -57.2
+   ],
+   "max": [
+    -40.8,
+    6.0,
+    -50.8
+   ]
+  },
+  {
+   "name": "Poteau_Col_1",
+   "min": [
+    -12.5,
+    0.0,
+    51.5
+   ],
+   "max": [
+    -11.5,
+    6.0,
+    52.5
+   ]
+  },
+  {
+   "name": "Poteau_Col_2",
+   "min": [
+    3.5,
+    0.0,
+    39.5
+   ],
+   "max": [
+    4.5,
+    6.0,
+    40.5
+   ]
+  },
+  {
+   "name": "Poteau_Col_3",
+   "min": [
+    19.5,
+    0.0,
+    47.5
+   ],
+   "max": [
+    20.5,
+    6.0,
+    48.5
+   ]
+  },
+  {
+   "name": "Poteau_Col_4",
+   "min": [
+    55.5,
+    0.0,
+    -4.5
+   ],
+   "max": [
+    56.5,
+    6.0,
+    -3.5
+   ]
+  },
+  {
+   "name": "Poteau_Col_5",
+   "min": [
+    55.5,
+    0.0,
+    -56.5
+   ],
+   "max": [
+    56.5,
+    6.0,
+    -55.5
+   ]
+  },
+  {
+   "name": "Caisse_Col_-70_160",
+   "min": [
+    -15.119,
+    0.0,
+    31.115
+   ],
+   "max": [
+    -12.881,
+    2.4,
+    32.885
+   ]
+  },
+  {
+   "name": "Caisse_Col_135_160",
+   "min": [
+    25.787,
+    0.0,
+    30.906
+   ],
+   "max": [
+    28.213,
+    1.2,
+    33.094
+   ]
+  },
+  {
+   "name": "Caisse_Col_-30_-60",
+   "min": [
+    -7.194,
+    0.0,
+    -13.034
+   ],
+   "max": [
+    -4.806,
+    2.4,
+    -10.966
+   ]
+  },
+  {
+   "name": "Caisse_Col_170_-10",
+   "min": [
+    32.923,
+    0.0,
+    -3.209
+   ],
+   "max": [
+    35.077,
+    1.2,
+    -0.791
+   ]
+  },
+  {
+   "name": "Caisse_Col_80_-110",
+   "min": [
+    14.801,
+    0.0,
+    -23.205
+   ],
+   "max": [
+    17.199,
+    1.2,
+    -20.795
+   ]
+  },
+  {
+   "name": "Caisse_Col_-240_10",
+   "min": [
+    -49.065,
+    0.0,
+    1.204
+   ],
+   "max": [
+    -46.935,
+    2.4,
+    2.796
+   ]
+  },
+  {
+   "name": "Caisse_Col_260_120",
+   "min": [
+    50.838,
+    0.0,
+    23.036
+   ],
+   "max": [
+    53.162,
+    1.2,
+    24.964
+   ]
+  },
+  {
+   "name": "Tour_Projecteur_Col_1",
+   "min": [
+    -55.2,
+    0.0,
+    -55.2
+   ],
+   "max": [
+    -52.8,
+    6.0,
+    -52.8
+   ]
+  },
+  {
+   "name": "Tour_Projecteur_Col_2",
+   "min": [
+    52.8,
+    0.0,
+    -55.2
+   ],
+   "max": [
+    55.2,
+    6.0,
+    -52.8
+   ]
+  },
+  {
+   "name": "Tour_Projecteur_Col_3",
+   "min": [
+    52.8,
+    0.0,
+    50.8
+   ],
+   "max": [
+    55.2,
+    6.0,
+    53.2
+   ]
+  },
+  {
+   "name": "Tour_Projecteur_Col_4",
+   "min": [
+    -55.2,
+    0.0,
+    50.8
+   ],
+   "max": [
+    -52.8,
+    6.0,
+    53.2
+   ]
+  }
+ ],
+ "lumieres": [
+  "Point_Armurerie_Arene",
+  "Point_Porte_Arene",
+  "Point_Feu_Helico",
+  "Point_Feu_Cuve",
+  "Point_Portail_Sortie",
+  "Spot_Projecteur_Arene_1",
+  "Spot_Projecteur_Arene_2",
+  "Spot_Projecteur_Arene_3",
+  "Spot_Projecteur_Arene_4",
+  "Soleil_Couchant"
+ ]
+}
