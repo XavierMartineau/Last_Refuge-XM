@@ -395,11 +395,8 @@ function genItems() {
     ['Trouver une batterie (casier ouvert)', State.battery || State.genBat],
     ['Trouver une pince coupante (caisse à outils)', State.cutters],
     ['Couper le cadenas du casier 1 : bidon d’essence', State.fuel || State.genFuel],
-    ['Trouver le câble de masse (zone de stockage, sud-est)', State.cable || State.genGround],
     ['Brancher la batterie au générateur', State.genBat],
     ['Remplir le réservoir', State.genFuel],
-    ['Raccorder le câble de masse', State.genGround],
-    ['Ouvrir la vanne de carburant', State.valve],
     ['Démarrer le générateur', State.gen1]
   ];
 }
@@ -447,8 +444,6 @@ window.genRender = function (el) {
     '</b></div><div class="gbar"><u style="width:' +
     (State.genFuel ? 100 : 3) +
     '%"></u></div>' +
-    row(State.genGround, 'Mise à la terre', State.genGround ? 'RACCORDÉE' : 'ABSENTE') +
-    row(State.valve, 'Vanne carburant', State.valve ? 'OUVERTE' : 'FERMÉE') +
     '<div class="gt">PROCÉDURE DE DÉMARRAGE</div>' +
     genItems()
       .map(([l, d]) => '<div class="gc' + (d ? ' d' : '') + '"><i></i>' + l + '</div>')
@@ -686,48 +681,6 @@ function lkShow(g, on) {
   lkItems[1] = s;
   lkShow(s, false);
 }
-{
-  // casier 4 : le badge d'accès
-  const s = new THREE.Group();
-  lockers[3].add(s);
-  box(0.7, 0.03, 0.2, mats.steel, 0, 0.9, 0.1, s);
-  const b = new THREE.Group();
-  b.position.set(-0.1, 0.935, 0.1);
-  b.rotation.y = -0.3;
-  s.add(b);
-  box(0.09, 0.004, 0.058, new THREE.MeshStandardMaterial({ color: 0xd8d8cc, roughness: 0.6 }), 0, 0, 0, b);
-  box(
-    0.09,
-    0.005,
-    0.016,
-    new THREE.MeshStandardMaterial({ color: 0x2a4a9a, roughness: 0.5 }),
-    0,
-    0.001,
-    -0.02,
-    b
-  );
-  hitBox(0.2, 0.1, 0.15, 0, 0.02, 0, b);
-  interactive(b, 'badge_01', 'Prendre le badge d’accès', 'pickup', { focusDist: 0.7 });
-  lkItems[3] = s;
-  lkShow(s, false);
-}
-{
-  // la perceuse sans fil, par terre au fond du casier 4
-  const s = lkItems[3],
-    d = new THREE.Group();
-  d.position.set(0.1, 0.04, 0.17);
-  d.rotation.y = 0.6;
-  s.add(d);
-  const org = new THREE.MeshStandardMaterial({ color: 0xd06a10, roughness: 0.55, metalness: 0.3 });
-  box(0.24, 0.075, 0.06, org, 0, 0.06, 0, d);
-  box(0.05, 0.14, 0.05, mats.dark, -0.04, 0.0, 0, d);
-  box(0.09, 0.05, 0.07, mats.dark, -0.04, -0.06, 0, d);
-  cyl(0.014, 0.1, mats.steel, 0.16, 0.062, 0, d, 8).rotation.z = Math.PI / 2;
-  hitBox(0.34, 0.25, 0.2, 0, 0.05, 0, d);
-  interactive(d, 'drill_01', 'Prendre la perceuse', 'pickup', { focusDist: 0.8 });
-  lkShow(s, false);
-}
-
 // Décor : caisses, barils, câbles, flaque de sang au sol
 box(1, 0.7, 0.8, mats.crate, 2.9, 0.35, 2.9);
 box(0.8, 0.6, 0.7, mats.crate, 2.9, 1.0, 2.9);
