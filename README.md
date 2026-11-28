@@ -18,7 +18,7 @@ three.js est chargé depuis le CDN jsDelivr (connexion Internet requise).
    - **01 Fiche d’écrou** : créateur 3D intégré ; son dernier bouton « Trouver sa salle d’évasion » débloque l’étape 02 ;
    - **02 Salle d’évasion** : ouvre `docs/html/choix-salle/choix-salle.html` (catalogue classé par difficulté, nombre de salles et durée, avec description et rapport de situation) ;
    - **03 Lancement** : débloquée quand une salle est choisie, prépare le bunker avant de lancer le jeu dans toute la fenêtre du navigateur.
-4. `docs/html/escape-room/Sas-07/escape-room.html` — escape room 3D « Sas 07 » (6 salles ; la porte du fond de la salle 6 est la sortie et termine la partie).
+4. `docs/html/escape-room/Sas-07/escape-room.html` — escape room 3D « Sas 07 » : 6 salles, puis le **complexe Z-17** (salle 7, chargé à la porte du fond de la salle 6 ; voir `docs/assets/z17/README.md`).
 
 Autres pages : `docs/html/createur-personnage/createur-personnage.html` (créateur seul), `docs/html/options/options.html` (réglages, bouton ✕ qui ramène à la page d’origine), `docs/html/dev/dev.html` (poste de garde / DEV), `404.html`.
 
@@ -63,6 +63,7 @@ LAST-REFUGE-XM/
 └── docs/
     ├── assets/
     │   ├── creation-personnage/      bibliothèque 3D du détenu (partagée créateur + jeu)
+    │   ├── z17/                      complexe Z-17 (.glb compressés), arène (à venir), générateur Python
     │   │   ├── personnage_armes.js   point d’entrée unique
     │   │   ├── donnees/              palettes.json, données, sélection/validation
     │   │   ├── outils/ · materiaux/ · tete/ · visage/ · cheveux/ · barbes/
@@ -77,7 +78,8 @@ LAST-REFUGE-XM/
         ├── commun/                   préférences, contenu, progression, catalogue des salles, réglages, manette
         ├── createur-personnage/      scène et interface du créateur
         └── escape-room/Sas-07/       chargeur escape-room.js + fichiers du jeu dans l’ordre
-            └── salles/               salle-01-sas.js … salle-06-hangar-sud.js
+            ├── salles/               salle-01-sas.js … salle-06-hangar-sud.js
+            └── z17/                  modules du complexe Z-17 (salle 7) ; arena/ = arène zombies (pas encore branchée)
 ```
 
 Les modèles du détenu sont **générés par le code**, ce qui permet toutes les combinaisons de couleurs et de pièces. Les détenus enregistrés restent disponibles dans le navigateur.
