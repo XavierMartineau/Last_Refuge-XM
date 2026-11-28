@@ -80,33 +80,12 @@ R('panel_blood_01', async (o) => {
         5500
       );
     }
-    if (!State.boltA) {
-      if (!State.screwdriver) {
-        SND.play('locked');
-        return say(
-          'La plaque est tenue par quatre vis. Les deux du haut sont cruciformes : il faut un tournevis. Les deux du bas sont des vis de sécurité rouillées.',
-          6000
-        );
-      }
-      await focusOn(o);
-      await plateTool('driver', [0, 1]);
-      State.boltA = true;
-      say(
-        'Les deux vis du haut tournent et tombent. Celles du bas sont des vis de sécurité rouillées : le tournevis glisse dessus. Il faut les percer avec une perceuse.',
-        7500
-      );
-      setObjective(objectiveNow());
-      return release();
-    }
-    if (!State.drill) {
+    if (!State.screwdriver) {
       SND.play('locked');
-      return say(
-        'Les deux vis du bas sont des vis de sécurité rouillées : le tournevis ne mord pas. Il faut les percer avec une perceuse.',
-        5500
-      );
+      return say('La plaque est tenue par quatre vis cruciformes : il faut un tournevis.', 5000);
     }
     await focusOn(o);
-    await plateTool('drill', [2, 3]);
+    await plateTool('driver', [0, 1, 2, 3]);
     SND.play('unlock');
     State.bloodOpen = true;
     const y0 = bloodCover.position.y;
@@ -131,13 +110,6 @@ R('switch_power', (o) => {
     SND.play('locked');
     return say(M.needGen);
   }
-  if (!State.brkOk) {
-    SND.play('locked');
-    return say(
-      'Le levier ne répond pas : le disjoncteur est ouvert. Il manque deux fusibles dans le tableau électrique voisin.',
-      5500
-    );
-  }
   State.power = true;
   o.userData.state = 'on';
   o.userData.hint = Hn.switch_power_on;
@@ -155,10 +127,6 @@ R('terminal_01', async (o) => {
   if (!State.power) {
     SND.play('error');
     return say(M.termNoPower);
-  }
-  if (!State.badge && !State.termOk) {
-    SND.play('error');
-    return say('Le terminal exige un badge d’accès. Il doit traîner dans un des casiers cadenassés…', 5500);
   }
   if (State.termOk) return say(fmt(M.termCode, { c: CONFIG.doorCode }), 7000);
   await focusOn(o);
@@ -220,7 +188,7 @@ R('fuelcan_01', (o) => {
 const LKMSG = [
   'Le cadenas cède avec un claquement sec. Dans le casier : un bidon d’essence, intact.',
   'Le cadenas cède. Sur l’étagère : un tournevis cruciforme et une odeur de rouille.',
-  'Le cadenas cède. Sur l’étagère : un badge d’accès, « Dr LEROY — niveau 2 ». Au fond, par terre : une perceuse sans fil.'
+  'Le cadenas cède. Le casier est vide, à part une vieille blouse tachée au nom du « Dr LEROY ».'
 ];
 ['locker_01', 'locker_02', 'locker_04'].forEach((id, i) =>
   R(id, (o) => {
@@ -256,7 +224,7 @@ const LKMSG = [
       tween(0.9, (t) => {
         u.pivot.rotation.y = -1.9 * t;
       });
-      lkShow(lkItems[k], true);
+      if (lkItems[k]) lkShow(lkItems[k], true);
       say(LKMSG[i], 5500);
     }, 900);
   })
@@ -267,22 +235,6 @@ R('screwdriver_01', (o) => {
   SND.play('click');
   renderInv();
   say('Un tournevis cruciforme. Utile pour tout ce qui est vissé.', 4000);
-  setObjective(objectiveNow());
-});
-R('drill_01', (o) => {
-  State.drill = true;
-  hideObj(o);
-  SND.play('click');
-  renderInv();
-  say('Une perceuse sans fil, batterie chargée. De quoi venir à bout des vis de sécurité.', 4500);
-  setObjective(objectiveNow());
-});
-R('badge_01', (o) => {
-  State.badge = true;
-  hideObj(o);
-  SND.play('click');
-  renderInv();
-  say('Un badge d’accès au nom de « Dr LEROY ». Le terminal devrait le reconnaître.', 4500);
   setObjective(objectiveNow());
 });
 
@@ -419,19 +371,6 @@ R('door_ware', (o) => {
       SND.play('locked');
       return say(M.door1Locked);
     }
-    if (!State.unlocked && !State.panelOpen) {
-      if (!State.screwdriver) {
-        SND.play('locked');
-        return say('Le panneau du digicode est vissé au mur. Il faut un tournevis pour y accéder.', 5500);
-      }
-      await focusOn(o);
-      SND.play('click');
-      gameTimeout(() => SND.play('unlock'), 350);
-      State.panelOpen = true;
-      say('Vous dévissez le panneau : le digicode apparaît, câbles à nu.', 4500);
-      setObjective(objectiveNow());
-      return release();
-    }
     if (!State.unlocked) {
       await focusOn(o);
       if (await askCode(M.doorCodeTitle, 6, CONFIG.doorCode)) {
@@ -458,14 +397,13 @@ R('toolbox_01', (o) => {
   const u = o.userData;
   if (State.cutters) return say('Il ne reste que de la rouille et un vieux boulon.');
   State.cutters = true;
-  State.fz = (State.fz || 0) + 1;
   SND.play('locker');
   tween(0.6, (k) => {
     u.lid.rotation.x = -1.9 * k;
   });
   renderInv();
   say(
-    'Au fond de la caisse : une pince coupante, assez grosse pour venir à bout d’un cadenas, et un fusible 30 A.',
+    'Au fond de la caisse : une pince coupante, assez grosse pour venir à bout d’un cadenas.',
     6000
   );
   setObjective(objectiveNow());

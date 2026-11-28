@@ -51,7 +51,6 @@ R('gen_sas', async (o) => {
       5000
     );
   }
-  u.tries = (u.tries || 0) + 1;
   tween(
     0.35,
     (k) => {
