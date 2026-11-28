@@ -262,14 +262,61 @@ const Z17W = (() => {
     const doorCol = /(_Porte_Col|Porte_Entree_[GD]_Col|Zone09_Col_Porte)-colonly$/;
     container.updateMatrixWorld(true);
     const geos = [];
+    // ouvertures des portes (volume fermé) : certains murs de collision du .glb sont une seule boîte qui bouche la baie
+    const holes = [];
+    im.entries.forEach((e) => {
+      if (e.type !== 'door' || !e.object || !e.base) return;
+      const o = e.object,
+        q = o.quaternion.clone(),
+        p = o.position.clone();
+      o.quaternion.copy(e.base.quat);
+      o.position.copy(e.base.pos);
+      o.updateMatrixWorld(true);
+      const b = new THREE.Box3().setFromObject(o);
+      o.quaternion.copy(q);
+      o.position.copy(p);
+      o.updateMatrixWorld(true);
+      if (!b.isEmpty()) holes.push(b);
+    });
+    const pushBox = (x0, x1, y0, y1, z0, z1) => {
+      if (x1 - x0 < 1e-3 || y1 - y0 < 1e-3 || z1 - z0 < 1e-3) return;
+      const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).toNonIndexed();
+      g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+      geos.push(g);
+    };
+    // découpe une boîte de mur autour des baies qu’elle recouvre (morceaux pleins + linteaux)
+    const carveWall = (wb) => {
+      const hit = holes.filter(
+        (h) => h.max.x > wb.min.x && h.min.x < wb.max.x && h.max.z > wb.min.z && h.min.z < wb.max.z && h.max.y > wb.min.y + 0.2 && h.min.y < wb.min.y + 0.5
+      );
+      if (!hit.length) return false;
+      const alongX = wb.max.x - wb.min.x >= wb.max.z - wb.min.z,
+        lo = alongX ? wb.min.x : wb.min.z,
+        hi = alongX ? wb.max.x : wb.max.z,
+        span = hit.map((h) => [Math.max(lo, (alongX ? h.min.x : h.min.z) - 0.02), Math.min(hi, (alongX ? h.max.x : h.max.z) + 0.02), h.max.y]).sort((a, b) => a[0] - b[0]);
+      const piece = (a, b, y0, y1) =>
+        alongX ? pushBox(a, b, y0, y1, wb.min.z, wb.max.z) : pushBox(wb.min.x, wb.max.x, y0, y1, a, b);
+      let cur = lo;
+      for (const [a, b, top] of span) {
+        if (a > cur) piece(cur, a, wb.min.y, wb.max.y);
+        if (top < wb.max.y) piece(a, b, top, wb.max.y);
+        cur = Math.max(cur, b);
+      }
+      if (cur < hi) piece(cur, hi, wb.min.y, wb.max.y);
+      return true;
+    };
     container.traverse((o) => {
       if (!o.isMesh || o.isInstancedMesh) return;
       const m = Array.isArray(o.material) ? o.material[0] : o.material,
         col = !!(o.userData.collider || /-colonly$/.test(o.name) || (o.parent && /-colonly$/.test(o.parent.name)));
-      if (col && doorCol.test(o.name + (o.parent ? '|' + o.parent.name : ''))) return;
+      // collisions propres aux portes (enfants de la porte ou nommées « …Porte_Col ») : gérées par doorBoxes, retirées du BVH
+      if (col && (isMoving(o) || doorCol.test(o.name) || (o.parent && doorCol.test(o.parent.name)))) return;
       if (!col) {
         if (/Ciel/.test(m.name) || isMoving(o)) return;
         if (m.transparent && m.depthWrite === false) return; // faisceaux, halos, vapeur
+      }
+      if (col && (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) === 36) {
+        if (carveWall(new THREE.Box3().setFromObject(o))) return; // boîte simple (12 triangles) qui bouchait une porte
       }
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', o.geometry.attributes.position.clone());

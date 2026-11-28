@@ -47,7 +47,7 @@ Les réglages d’accessibilité proposent une correction ou une simulation des 
 
 Le HUD affiche le portrait et le nom du détenu, avec la police, la couleur et le style choisis.
 
-Un objet n’est activable (clic, E ou A) que si le corps du détenu est à moins de **2 m** de lui (`CONFIG.interactReach`) ; plus loin, l’indice affiche « Approchez-vous » et le cadre de sélection devient gris. Le cadre suit l’objet visé en douceur. La carte du bunker (touche M) est retirée pour l’instant.
+Un objet n’est activable (clic, E ou A) que si le corps du détenu est à moins de **3 m** de lui (`CONFIG.interactReach`) ; plus loin, l’indice affiche « Approchez-vous » et le cadre de sélection devient gris. Le cadre suit l’objet visé en douceur. La carte du bunker (touche M) est retirée pour l’instant.
 
 En première personne, les mains reprennent l'apparence et les accessoires du personnage. Le Sas 07 ne comporte ni arme ni combat.
 

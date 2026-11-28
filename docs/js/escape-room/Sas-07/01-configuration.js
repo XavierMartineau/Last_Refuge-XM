@@ -49,7 +49,7 @@ const CONFIG = {
     lookSpeed: 1.3, // multiplicateur de sensibilité du regard au doigt
     fovPortrait: 82
   }, // champ de vision quand l’écran est en hauteur
-  interactReach: 2, // distance max (m, au sol) entre le corps du joueur et un objet pour pouvoir l’activer ou le prendre
+  interactReach: 3, // distance max (m, au sol) entre le corps du joueur et un objet pour pouvoir l’activer ou le prendre
   doorCode: '482915', // code à 6 chiffres de la porte du sas (révélé par le terminal quand l’énigme de la pièce 1 est résolue)
   code: '4719', // code du terminal (47 sur le panneau + 19 dans la note)
   sequence: ['green', 'red'], // ordre des boutons de la salle 2 (le bleu est un leurre)
