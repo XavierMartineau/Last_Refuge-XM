@@ -138,6 +138,7 @@ const Z17W = (() => {
     draco.dispose();
     overlay(true, 'Préparation des collisions et des objets…', 0.85);
     await frame();
+    stripInert();
     setupObjects();
     buildCollision();
     const t = container.getObjectByName('Declencheur_Arene');
@@ -161,6 +162,22 @@ const Z17W = (() => {
 
   // objets cliquables : les déclencheurs du gestionnaire Z-17 reçoivent une infobulle dans le style du jeu ;
   // les nœuds « interactifs » purement décoratifs (projecteurs, caméras, écrans…) ne sont pas survolables
+  // décor rendu inerte : ni survol, ni clic, et solide (les objets interactifs mobiles sont exclus des collisions)
+  const INERT = /^Barriere_Beton_\d+$/;
+  function stripInert() {
+    const im = api.z17.im;
+    container.traverse((o) => {
+      if (INERT.test(o.name) && o.userData) delete o.userData.interactive;
+    });
+    im.entries.forEach((e, id) => {
+      if (e.object && INERT.test(e.object.name)) im.entries.delete(id);
+    });
+    im.triggers.forEach((list, name) => {
+      const keep = list.filter((t) => im.entries.has(t.id));
+      if (keep.length) im.triggers.set(name, keep);
+      else im.triggers.delete(name);
+    });
+  }
   function setupObjects() {
     const im = api.z17.im,
       triggerNames = new Set(im.triggers.keys());
@@ -236,6 +253,7 @@ const Z17W = (() => {
     });
     container.traverse((o) => {
       if (o.userData && o.userData.interactive === 'level_door') moving.add(o);
+      if (INERT.test(o.name)) moving.add(o); // barrières en béton : bloquées par leur boîte (flancs inclinés = on y grimperait)
     });
     const isMoving = (o) => {
       for (let p = o; p && p !== container; p = p.parent) if (moving.has(p)) return true;
@@ -267,6 +285,11 @@ const Z17W = (() => {
       if (e.type !== 'door' || !e.object) return;
       const b = new THREE.Box3().setFromObject(e.object);
       if (!b.isEmpty()) doorBoxes.push({ e, b });
+    });
+    container.traverse((o) => {
+      if (!INERT.test(o.name)) return;
+      const b = new THREE.Box3().setFromObject(o);
+      if (!b.isEmpty()) doorBoxes.push({ e: { state: 'closed' }, b });
     });
   }
 
@@ -483,6 +506,7 @@ const Z17W = (() => {
     }, 900);
   }
   let _objT = 0;
+  api.musicMood = () => (finished ? 'victory' : launchAt ? 'z17alarm' : 'z17'); // musique du niveau 7 (09-son.js)
   api.update = (dt, t) => {
     if (!api.active || !api.z17) return;
     api.z17.update(dt);

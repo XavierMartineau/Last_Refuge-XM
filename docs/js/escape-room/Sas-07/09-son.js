@@ -391,13 +391,15 @@ const SND = (() => {
     mNext = 0,
     mStep = 0,
     mMood = '',
-    mBar = 0;
+    mBar = 0,
+    mAt = 0; // décalage de la note en cours de programmation (calage précis sur le tempo, indépendant des FPS)
   const mf = (n) => 440 * Math.pow(2, (n - 69) / 12);
-  function mtone(n, d, { type = 'sine', vol = 0.1, at = 0, lp = 0, send = 0, slide = 0 } = {}) {
-    const t = now() + at,
+  function mtone(n, d, { type = 'sine', vol = 0.1, at = 0, lp = 0, send = 0, slide = 0, detune = 0 } = {}) {
+    const t = now() + at + mAt,
       o = ctx.createOscillator(),
       g = ctx.createGain();
     o.type = type;
+    o.detune.value = detune;
     o.frequency.setValueAtTime(mf(n), t);
     if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(20, mf(n) * slide), t + d);
     g.gain.setValueAtTime(0.0001, t);
@@ -423,7 +425,7 @@ const SND = (() => {
     o.stop(t + d + 0.05);
   }
   function mdrum(kind, vol = 0.2, at = 0) {
-    const t = now() + at;
+    const t = now() + at + mAt;
     if (kind === 'kick') {
       const o = ctx.createOscillator(),
         g = ctx.createGain();
@@ -511,6 +513,62 @@ const SND = (() => {
       }
     }
   };
+  /* ── Complexe Z-17 (niveau 7) : ré phrygien, lent et oppressant ──
+     z17      : exploration — nappe grave, battement de cœur, accords ré m / mi♭, mélodie rare et lointaine
+     z17alarm : compte à rebours du silo — tempo doublé, basse en double croches, sirène, tic-tac */
+  const Z_CH = [
+    [50, 53, 57],
+    [51, 55, 58],
+    [50, 53, 57],
+    [46, 50, 53]
+  ]; // ré m · mi♭ · ré m · si♭
+  const Z_SC = [0, 1, 3, 5, 7, 8, 10]; // ré phrygien
+  MOODS.z17 = {
+    bpm: 70,
+    f(i, bar) {
+      const ch = Z_CH[bar % 4],
+        root = ch[0] - 24;
+      if (i % 16 === 0) {
+        if (bar % 2 === 0) {
+          mtone(26, 14, { type: 'sawtooth', vol: 0.045, lp: 180, send: 0.3 });
+          mtone(26, 14, { type: 'sawtooth', vol: 0.03, lp: 180, detune: 9, send: 0.3 });
+          mtone(33, 14, { type: 'triangle', vol: 0.03, lp: 300, send: 0.4 });
+        }
+        ch.forEach((n, j) => mtone(n, 6.4, { type: 'triangle', vol: 0.022 - j * 0.004, lp: 850, send: 0.7 }));
+      }
+      // battement de cœur (double coup), absent une mesure sur quatre pour laisser respirer
+      if (bar % 4 !== 3) {
+        if (i % 8 === 0) mdrum('kick', 0.11);
+        if (i % 8 === 1) mdrum('kick', 0.06);
+      }
+      if (i % 4 === 2) mtone(root, 0.5, { type: 'triangle', vol: 0.045, lp: 220 });
+      if (i % 4 === 2) mdrum('hat', 0.008);
+      // mélodie rare : une note du mode, parfois frottée d’un demi-ton qui glisse
+      if ((i % 16 === 6 || i % 16 === 11) && Math.random() < 0.5) {
+        const n = 62 + Z_SC[(Math.random() * Z_SC.length) | 0] + (Math.random() < 0.25 ? 12 : 0);
+        mtone(n, 3.4, { type: 'sine', vol: 0.04, send: 0.9, slide: Math.random() < 0.3 ? 0.944 : 0 });
+      }
+      if (i % 32 === 12) mdrum('clang', 0.018);
+    }
+  };
+  MOODS.z17alarm = {
+    bpm: 128,
+    f(i, bar) {
+      const ch = Z_CH[bar % 2],
+        root = ch[0] - 24;
+      if (i % 4 === 0) mdrum('kick', 0.12);
+      if (i % 8 === 4) mdrum('snare', 0.06);
+      mdrum('hat', i % 2 ? 0.006 : 0.012);
+      mtone(root + [0, 0, 1, 0][i % 4], 0.2, { type: 'sawtooth', vol: 0.06, lp: 320 + (i % 4 === 0 ? 300 : 0) });
+      if (i % 16 === 0) {
+        // sirène : montée puis descente
+        mtone(69, 1.7, { type: 'sawtooth', vol: 0.026, lp: 1600, slide: 1.335, send: 0.5 });
+        mtone(74, 1.7, { type: 'sawtooth', vol: 0.026, lp: 1600, slide: 0.749, at: 1.8, send: 0.5 });
+        ch.forEach((n) => mtone(n + 12, 3.6, { type: 'square', vol: 0.012, lp: 1200, send: 0.5 }));
+      }
+      if (i % 32 === 28) mdrum('clang', 0.03);
+    }
+  };
   const PENTA = [0, 3, 5, 7, 10];
   const EXTRA = {
     ambient: (i, bar) => {
@@ -550,6 +608,7 @@ const SND = (() => {
     };
   });
   function moodNow() {
+    if (Z17W.active) return Z17W.musicMood();
     return State.doorExit ? 'victory' : State.room >= 5 ? 'industrial' : 'ambient';
   }
   function musicTick(t, n) {
@@ -569,10 +628,11 @@ const SND = (() => {
     if (mNext < n - 1) mNext = n + 0.1;
     while (mNext < n + 0.3) {
       const at = mNext - n;
-      const real = now;
+      mAt = Math.max(0, at);
       try {
         M.f(mStep, mBar);
       } catch (e) {}
+      mAt = 0;
       mStep++;
       if (mStep % 16 === 0) mBar++;
       mNext += dur;
