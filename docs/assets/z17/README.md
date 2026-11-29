@@ -1,7 +1,7 @@
-# Complexe Z-17 — salle 7 du Sas 07
+# Complexe Z-17 — niveau du Sas 07
 
-Le complexe Z-17 vient **après la salle 6** : la porte du fond du hangar sud (digicode validé) ouvre un écran de
-chargement, puis le joueur arrive dans le hall du complexe, devant la porte « RETOUR » qui ramène au hangar sud.
+Le jeu démarre **directement dans le complexe** : le joueur arrive dans le hall, devant la porte « RETOUR », condamnée
+pour l’instant (les anciennes salles 1 à 6 ont été supprimées en vue d’une refonte).
 Le guide d’origine du générateur est dans [GUIDE-INTEGRATION.md](GUIDE-INTEGRATION.md).
 
 ## Rangement
@@ -33,6 +33,5 @@ Les fichiers d’origine (`.glb` non compressés, `exemple_main.js`) sont conser
   numérique, les messages, l’inventaire, les objectifs (boîtier électrique suivant) et les sons du jeu.
 - **Fins** : franchir la grande porte de l’entrée une fois ouverte → « Évasion réussie ».
   Lancer l’ogive du silo (fin alternative) → compte à rebours de 60 s → « Ogive lancée ».
-- **Performance** : la carte est préchargée en fond pendant les salles 1 à 6 ; les shaders sont compilés pendant
-  l’écran de chargement ; les lumières du bunker sont masquées dans le complexe ; réservoir de lumières et masquage
+- **Performance** : les shaders sont compilés pendant l’écran de chargement ; réservoir de lumières et masquage
   des zones lointaines du module `z17_optim.js` (distances divisées par 2).

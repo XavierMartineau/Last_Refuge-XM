@@ -20,40 +20,10 @@ function interactive(obj, id, hint, actionType = 'inspect', extra = {}) {
 }
 let modalOpen = false; // état « une fenêtre modale est ouverte » (déclaré en premier : utilisé par de nombreux écouteurs)
 const State = {
-  cutters: false,
-  badge: false,
-  screwdriver: false,
-  panelOpen: false,
-  battery: false,
-  fuel: false,
-  genBat: false,
-  genFuel: false,
-  noteLocker: false,
-  gen1: false,
-  panelRead: false,
-  power: false,
-  unlocked: false,
-  door1: false,
-  locker3: false,
-  room: 1,
-  seq: [],
-  solved: false,
-  doorExit: false,
-  focus: null,
-  door2: false,
-  door3: false,
-  doorFinal: false,
-  safe: false,
-  card: false,
-  vaultUnlocked: false,
-  power4: false,
-  brk: [0, 0, 0, 0],
-  doorHangar: false,
-  doorWare: false,
-  power5: false,
-  fuses: 0,
-  fusesIn: 0,
-  wareCode: false
+  room: 7, // niveau courant (7 = complexe Z-17)
+  focus: null, // objet regardé de près (zoom)
+  doorExit: false, // partie terminée
+  book: true // carnet de mission (touche O)
 };
 const Actions = {
   handlers: {},

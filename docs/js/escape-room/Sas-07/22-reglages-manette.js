@@ -69,7 +69,6 @@
     if (!R) return;
     const K = (a) => R.keyLabel([].concat(CONTROLS.keys[a] || [])[0]);
     const move = K('forward') + K('left') + K('back') + K('right');
-    TEXTS.intro = `Vous reprenez conscience dans un sas plongé dans le noir. Votre lampe torche marche : ${K('flashlight')} pour l’allumer ou l’éteindre. Bougez la souris pour regarder, ${move} pour marcher (ou les joysticks de la manette).`;
     TEXTS.ui.flashOn = `🔦 Lampe : ON (${K('flashlight')})`;
     TEXTS.ui.flashOff = `🔦 Lampe : OFF (${K('flashlight')})`;
     TEXTS.msg.pressE = `Appuyez sur ${K('take')} (ou A à la manette) pour le prendre.`;

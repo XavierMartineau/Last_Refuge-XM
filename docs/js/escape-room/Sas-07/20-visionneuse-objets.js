@@ -109,72 +109,6 @@ const ITEM3D = (function () {
       bx(0.6, 0.2, 0.01, M(0xe6e0c8), 0, 0, 0.31, g);
       return g;
     },
-    jerry() {
-      const g = new THREE.Group();
-      bx(0.9, 1.0, 0.4, red(), 0, 0, 0, g);
-      bx(0.5, 0.12, 0.3, red(), -0.1, 0.56, 0, g);
-      cy(0.09, 0.09, 0.12, dark(), 0.25, 0.58, 0, g);
-      const h = tor(0.16, 0.04, dark(), -0.15, 0.68, 0, g);
-      bx(0.6, 0.25, 0.01, M(0xe6e0c8), 0, -0.1, 0.21, g);
-      return g;
-    },
-    pliers() {
-      const g = new THREE.Group(),
-        m = M(0xb02020, 0.4, 0.5);
-      [1, -1].forEach((s) => {
-        const h = bx(0.12, 0.9, 0.1, m, s * 0.12, -0.4, 0, g);
-        h.rotation.z = -s * 0.12;
-        const j = bx(0.14, 0.5, 0.08, steel(), -s * 0.05, 0.25, 0, g);
-        j.rotation.z = s * 0.1;
-      });
-      cy(0.07, 0.07, 0.14, steel(), 0, 0, 0, g).rotation.x = Math.PI / 2;
-      return g;
-    },
-    screwdriver() {
-      const g = new THREE.Group();
-      cy(0.13, 0.11, 0.7, M(0xe0a020, 0.1, 0.6), 0, -0.35, 0, g);
-      cy(0.04, 0.04, 0.9, steel(), 0, 0.45, 0, g);
-      cy(0.045, 0.03, 0.12, dark(), 0, 0.92, 0, g);
-      return g;
-    },
-    drill() {
-      const g = new THREE.Group(),
-        m = M(0xd4a017, 0.3, 0.5);
-      bx(0.9, 0.38, 0.34, m, 0, 0.35, 0, g);
-      const h = bx(0.28, 0.7, 0.3, dark(), -0.1, -0.15, 0, g);
-      h.rotation.z = 0.15;
-      bx(0.5, 0.2, 0.4, dark(), -0.15, -0.55, 0, g);
-      cy(0.14, 0.14, 0.25, steel(), 0.58, 0.35, 0, g).rotation.z = Math.PI / 2;
-      cy(0.025, 0.025, 0.4, steel(), 0.85, 0.35, 0, g).rotation.z = Math.PI / 2;
-      return g;
-    },
-    cable() {
-      const g = new THREE.Group(),
-        r = rubber();
-      for (let i = 0; i < 5; i++)
-        tor(0.5 - i * 0.02, 0.045, r, 0, i * 0.09 - 0.18, 0, g, 32).rotation.x = Math.PI / 2;
-      bx(0.22, 0.12, 0.1, red(), 0.58, 0.2, 0, g);
-      bx(0.22, 0.12, 0.1, steel(), -0.58, -0.15, 0, g);
-      return g;
-    },
-    note() {
-      const g = new THREE.Group(),
-        t = tex(256, 320, (c, w, h) => {
-          c.fillStyle = '#e6dfc4';
-          c.fillRect(0, 0, w, h);
-          c.fillStyle = '#4a3a2a';
-          c.font = 'italic 22px Georgia';
-          ['Un chiffre a été', 'noyé dans le sang.', 'Il ne reste que 1 9', 'pour faire le code.'].forEach(
-            (l, i) => c.fillText(l, 20, 60 + i * 40)
-          );
-          c.fillStyle = '#7a1a14';
-          c.beginPath();
-          c.arc(170, 230, 40, 0, 6.3);
-          c.fill();
-        });
-      bx(0.8, 1.0, 0.015, new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }), 0, 0, 0, g);
-      return g;
-    },
     book() {
       const g = new THREE.Group();
       bx(0.9, 1.2, 0.18, M(0x3a4a2c, 0.1, 0.8), 0, 0, 0, g);
@@ -201,21 +135,9 @@ const ITEM3D = (function () {
           ? 'fuse'
           : s.startsWith('batterie')
             ? 'battery'
-            : /bidon|essence/.test(s)
-              ? 'jerry'
-              : /pince/.test(s)
-                ? 'pliers'
-                : /tournevis/.test(s)
-                  ? 'screwdriver'
-                  : /perceuse/.test(s)
-                    ? 'drill'
-                    : /câble|cable/.test(s)
-                      ? 'cable'
-                      : /note/.test(s)
-                        ? 'note'
-                        : /carnet/.test(s)
-                          ? 'book'
-                          : 'crate';
+            : /carnet/.test(s)
+              ? 'book'
+              : 'crate';
   }
   function init() {
     const c = document.getElementById('ivc');

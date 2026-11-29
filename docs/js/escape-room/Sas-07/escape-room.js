@@ -25,7 +25,7 @@ Object.assign(window, {
   RoundedBoxGeometry,
   CL
 });
-// Complexe Z-17 (salle 7) : modules chargés seulement à l’entrée du complexe (allège le démarrage)
+// Complexe Z-17 : modules chargés à l’entrée du complexe
 window.loadZ17Lib = async () => {
   const [scn, draco, bvh, utils] = await Promise.all([
     import('./z17/z17_scene.js'),
@@ -57,28 +57,17 @@ window.addEventListener('keyup', blockGameKeys, true);
 
 export const FICHIERS = [
   '01-configuration.js',
-  '02-textures.js',
-  '03-materiaux.js',
   '04-moteur.js',
   '05-objets-interactifs.js',
-  '06-niveau-structure.js',
-  '07-complexe-z17.js', // salle 7 : complexe Z-17 (chargé à la demande)
-  '07b-quetes-z17.js', // salle 7 : parcours de quêtes du complexe
-  'salles/salle-01-sas.js',
-  'salles/salle-02-controle.js',
-  'salles/salle-03-dortoir.js',
-  'salles/salle-04-distribution.js',
-  'salles/salle-05-hangar.js',
-  'salles/salle-06-hangar-sud.js',
+  '07-complexe-z17.js', // complexe Z-17
+  '07b-quetes-z17.js', // parcours de quêtes du complexe
   '08-camera.js',
   '09-son.js',
   '10-controles.js',
   '11-lampe-torche.js',
   '12-raycasting.js',
   '13-hud.js',
-  '14-enigmes.js',
-  '15-quetes-annexes.js',
-  '16-surveillance-carte.js',
+  '15-carnet-mission.js',
   '17-personnage-joueur.js',
   '18-post-traitement.js',
   '19-boucle.js',
@@ -129,7 +118,7 @@ const sources = await Promise.all(
     return '\n/* ===== ' + f + ' ===== */\n' + source;
   })
 );
-progress('Construction du bunker, des objets et des textures…');
+progress('Préparation du jeu…');
 await waitForPaint();
 const jeu = document.createElement('script');
 jeu.textContent =

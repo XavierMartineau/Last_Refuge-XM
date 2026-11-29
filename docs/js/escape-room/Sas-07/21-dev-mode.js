@@ -7,54 +7,10 @@
 const DEV = (function () {
   const CODE = 'popol',
     HINT = 'nom du chat';
-  const S = { unlocked: false, open: false, paused: false, sec: { 1: true } };
+  const S = { unlocked: false, open: false, paused: false };
   try {
     S.unlocked = sessionStorage.getItem('devUnlocked') === '1';
   } catch (e) {}
-  // — Données par salle : objets à donner, mécanismes à débloquer (flags de State), porte de sortie —
-  const GIVE = {
-    1: {
-      book: true,
-      cutters: true,
-      screwdriver: true,
-      battery: true,
-      fuel: true
-    },
-    5: { fuses: 2 }
-  };
-  const MECH = {
-    1: () => {
-      Object.assign(State, {
-        gen1: true,
-        genBat: true,
-        genFuel: true,
-        battery: false,
-        fuel: false,
-        termOk: true,
-        screwdriver: true,
-        bloodOpen: true,
-        unlocked: true
-      });
-      const sw = scene.getObjectByName('switch_power');
-      if (sw && !State.power && Actions.handlers.switch_power) Actions.handlers.switch_power(sw);
-      else State.power = true;
-    },
-    2: { solved: true },
-    3: { vaultUnlocked: true, safe: true },
-    4: { power4: true, brk: CONFIG.breakers.slice() },
-    5: { power5: true, fuses: 2, fusesIn: 2 },
-    6: { wareCode: true },
-    7: () => Z17W.devUnlockAll() // complexe Z-17 : tous les boîtiers alimentés, tous les verrous ouverts
-  };
-  const NAMES = [
-    'Sas d’entrée',
-    'Salle de contrôle',
-    'Dortoir / chambre forte',
-    'Distribution électrique',
-    'Hangar principal',
-    'Hangar sud',
-    'Complexe Z-17'
-  ];
   // — Actions (chacune se termine par sync() : inventaire, objectif, panneau) —
   const sync = () => {
     try {
@@ -63,92 +19,10 @@ const DEV = (function () {
     } catch (e) {}
     paint();
   };
-  const apply = (o) => {
-    if (typeof o === 'function') o();
-    else Object.assign(State, o);
-  };
-  const give = (r) => {
-    if (GIVE[r]) Object.assign(State, GIVE[r]);
-  };
-  const mech = (r) => {
-    if (MECH[r]) apply(MECH[r]);
-  };
-  const openDoor = (r) => {
-    if (r === 7) return Z17W.devOpenExit(); // grande porte de sortie du complexe
-    const wall = WALLS[r - 1];
-    if (!wall) return;
-    const D = DOORS.find((d) => d.z === wall[0]);
-    if (!D) return;
-    const o = scene.getObjectByName(D.id);
-    if (r === 6) {
-      // porte de sortie de la salle 6 : même effet qu’en jeu (fin de la partie)
-      State.wareCode = true;
-      Actions.handlers.door_ware(o);
-      return;
-    }
-    if (o && !State[D.flag]) {
-      State[D.flag] = true;
-      SND.play('door');
-      try {
-        openDoorAnim(o, 1.6);
-      } catch (e) {}
-    } else State[D.flag] = true;
-  };
-  const tp = (r) => {
-    if (State.focus) {
-      State.focus = null;
-      State.releasing = false;
-      genHide();
-      document.getElementById('back').style.display = 'none';
-    }
-    if (r === 7) {
-      Z17W.enter();
-      return;
-    }
-    if (Z17W.active) Z17W.leave();
-    rig.pos.set(0, 1.6, CONFIG.roomZ[r - 1]);
-    rig.vy = 0;
-    rig.yaw = 0;
-    rig.pitch = 0;
-    State.room = r;
-    sync();
-  };
-  const complete = (r) => {
-    give(r);
-    mech(r);
-    openDoor(r);
-  };
   const A = {
-    tp,
-    give: (r) => {
-      give(r);
-      sync();
-    },
-    mech: (r) => {
-      mech(r);
-      sync();
-    },
-    done: (r) => {
-      complete(r);
-      sync();
-    },
-    skip: () => {
-      const r = State.room;
-      complete(r);
-      if (r < 7) tp(r + 1);
-      else sync();
-    },
-    prev: () => tp(Math.max(1, State.room - 1)),
-    auto: () => {
-      complete(State.room);
-      sync();
-      say('DEV : salle ' + State.room + ' complétée automatiquement.', 3500);
-    },
-    allRooms: () => {
-      for (let r = 1; r <= 6; r++) complete(r);
-      tp(7);
-      say('DEV : toutes les salles validées.', 3500);
-    }
+    tp: () => Z17W.toStart(),
+    mech: () => Z17W.devUnlockAll(), // boîtiers alimentés, verrous ouverts, quêtes résolues
+    door: () => Z17W.devOpenExit() // grande porte de sortie
   };
   // — Interface —
   const css = document.createElement('style');
@@ -213,58 +87,25 @@ const DEV = (function () {
     p.classList.toggle('on', S.open && S.unlocked);
     if (!(S.open && S.unlocked)) return;
     const sc = p.querySelector('.body') ? p.querySelector('.body').scrollTop : 0;
-    let h =
-      '<header><b>DEV MODE</b><span>salle ' +
+    const h =
+      '<header><b>DEV MODE</b><span>secteur ' +
       State.room +
-      '</span><button data-a="close" style="padding:2px 8px">×</button></header><div class="body"><h6>RACCOURCIS</h6><div class="g">' +
-      '<button class="full" data-a="auto">⚡ AUTO COMPLETE LEVEL</button><button data-a="skip">Salle suivante ▶</button><button data-a="prev">◀ Salle précédente</button>' +
-      '<button class="full" data-a="allRooms">Tout valider</button></div><h6>SALLES</h6>';
-    for (let r = 1; r <= 7; r++) {
-      const open = S.sec[r],
-        cur = State.room === r;
-      h +=
-        '<div class="acc' +
-        (open ? ' open' : '') +
-        (cur ? ' cur' : '') +
-        '"><button class="h" data-a="sec" data-r="' +
-        r +
-        '"><span>' +
-        r +
-        ' · ' +
-        NAMES[r - 1] +
-        '</span><span>' +
-        (open ? '−' : '+') +
-        '</span></button><div class="c g">' +
-        '<button data-a="tp" data-r="' +
-        r +
-        '">Téléporter</button><button data-a="give" data-r="' +
-        r +
-        '">Donner objets</button><button data-a="mech" data-r="' +
-        r +
-        '">Débloquer mécanismes</button><button data-a="door" data-r="' +
-        r +
-        '">Ouvrir la porte</button><button class="full" data-a="done" data-r="' +
-        r +
-        '">✔ Compléter cette salle</button></div></div>';
-    }
+      '</span><button data-a="close" style="padding:2px 8px">×</button></header><div class="body"><h6>COMPLEXE Z-17</h6><div class="g">' +
+      '<button class="full" data-a="mech">⚡ Tout débloquer</button><button data-a="tp">Revenir au départ</button><button data-a="door">Ouvrir la sortie</button></div>';
     p.innerHTML = h + '</div>';
     p.querySelector('.body').scrollTop = sc;
   }
   p.addEventListener('click', (e) => {
     const t = e.target.closest('button');
     if (!t) return;
-    const a = t.dataset.a,
-      r = +t.dataset.r;
+    const a = t.dataset.a;
     if (a === 'close') {
       S.open = false;
       paint();
-    } else if (a === 'sec') {
-      S.sec[r] = !S.sec[r];
-      paint();
-    } else if (a === 'door') {
-      openDoor(r);
+    } else if (A[a]) {
+      A[a]();
       sync();
-    } else if (A[a]) A[a](r);
+    }
   });
   const tryCode = () => {
     const i = document.getElementById('devi');
@@ -324,27 +165,19 @@ const DEV = (function () {
     }, 1500);
     if (iv && iv.unref) iv.unref();
   } // garde le panneau synchronisé avec la salle courante
-  return { S, A, complete, paused: () => S.paused };
+  return { S, A, paused: () => S.paused };
 })();
-{
-  const seen = new Set();
-  scene.traverse((o) => {
-    (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => {
-      if (!m || seen.has(m) || !m.isMeshStandardMaterial) return;
-      seen.add(m);
-      if (m.metalness > 0.5) m.roughness = Math.max(m.roughness, 0.6);
-    });
-  });
-} // moins de reflets éblouissants sur les métaux
 window.prepareSas07 = async (progress) => {
   modalOpen = true;
-  progress('Préparation des matériaux et du rendu 3D…');
+  progress('Préparation du personnage…');
   await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+  await Z17W.enter(); // le jeu commence dans le complexe Z-17
+  document.getElementById('game-loading').hidden = false;
+  modalOpen = true;
   applyRig(0);
   avatarFrame(0, 0);
-  await renderer.compileAsync(scene, camera);
   await renderer.compileAsync(FP.scene, FP.camera);
-  // toutes les textures du bunker envoyées à la carte graphique maintenant, pas en entrant dans chaque salle
+  // toutes les textures envoyées à la carte graphique maintenant, pas pendant la partie
   const textures = new Set();
   scene.traverse((object) => {
     for (const material of [].concat(object.material || []))
@@ -364,21 +197,13 @@ window.prepareSas07 = async (progress) => {
 };
 window.startSas07 = () => {
   modalOpen = false;
+  renderInv();
   loop();
-  setTimeout(() => Z17W.prefetch(), 8000); // la carte du complexe se télécharge en fond pendant les salles 1 à 6
 };
 
 /* API publique pour étendre le prototype depuis la console ou votre propre code */
 window.EscapeRoom = {
-  addVent,
-  LOW,
-  World: {
-    EXTRA_COLLIDERS,
-    rig,
-    AV,
-    roomOf,
-    blocked
-  },
+  World: { rig, AV },
   THREE,
   scene,
   camera,
@@ -390,11 +215,7 @@ window.EscapeRoom = {
   tween,
   focusOn,
   release,
-  passDoor,
   toggleFlash,
-  mats,
-  Surface,
-  pbr,
   CONFIG,
   CONTROLS,
   SOUND,

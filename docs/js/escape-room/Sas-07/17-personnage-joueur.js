@@ -29,7 +29,7 @@ function setFirstPersonAvatar(avatar) {
   body.rotation.y = Math.PI;
   body.scale.copy(avatar.scale);
   parts.forEach((part, i) => {
-    if (i < 2) body.add(part.clone()); // bras seulement : aucune arme dans le Sas 07
+    if (i < 2) body.add(part.clone()); // bras seulement : aucune arme
   });
   FP.model.add(body);
 }
@@ -129,7 +129,6 @@ function loadAvatar(json) {
     return false;
   }
 }
-const camCollide = (x, z) => blocked(x, z);
 const _camFrom = new THREE.Vector3(),
   _camTo = new THREE.Vector3();
 function avatarFrame(dt, t) {
@@ -171,35 +170,21 @@ function applyRig(t) {
     const hy = rig.pos.y + 0.18; // point visé : tête, légèrement à droite
     const dtc = Math.min(0.1, Math.max(0, t - (AV.lt || t)));
     AV.lt = t;
-    const rh = Z17W.active ? Infinity : [0, 3.4, 3.4, 3.4, 3.4, 6.5, 4.8][roomOf(rig.pos.z)] || 3.4, // hauteur sous plafond par salle
-      fl = rig.pos.y - 1.6 + rig.dip;
+    const fl = rig.pos.y - 1.6 + rig.dip;
     let k = 1;
     if (Z17W.active) {
       // complexe Z-17 : la caméra s’arrête devant le premier obstacle (géométrie 3D de la carte)
       _camFrom.set(rig.pos.x, hy, rig.pos.z);
       _camTo.set(rig.pos.x + cy * AV.shoulder + sy * cp * AV.dist, hy - sp * AV.dist, rig.pos.z - sy * AV.shoulder + cy * cp * AV.dist);
       k = Z17W.cameraFree(_camFrom, _camTo);
-    } else for (let step = 1; step <= 12; step++) {
-      const part = step / 12,
-        ex = rig.pos.x + (cy * AV.shoulder + sy * cp * AV.dist) * part,
-        ez = rig.pos.z + (-sy * AV.shoulder + cy * cp * AV.dist) * part;
-      if (
-        camCollide(ex, ez) ||
-        camCollide(ex + cy * 0.2, ez - sy * 0.2) ||
-        camCollide(ex - cy * 0.2, ez + sy * 0.2)
-      ) {
-        k = Math.max(0, part - 0.1);
-        break;
-      }
     }
     AV.k = AV.k === undefined ? k : k < AV.k ? k : AV.k + (k - AV.k) * Math.min(1, dtc * 3); // se rapproche vite d'un mur, revient doucement
     const d = AV.dist * AV.k,
       hx = rig.pos.x + cy * AV.shoulder * AV.k,
-      hz = rig.pos.z - sy * AV.shoulder * AV.k,
-      ceiling = rh;
+      hz = rig.pos.z - sy * AV.shoulder * AV.k;
     camera.position.set(
       hx + sy * cp * d,
-      Math.min(Math.max(hy - sp * d, fl + 0.35), ceiling - 0.25),
+      Math.max(hy - sp * d, fl + 0.35),
       hz + cy * cp * d
     );
     AV.vis = AV.k > 0.4;
@@ -319,6 +304,3 @@ function applyRig(t) {
     }
   });
 }
-
-setObjective(TEXTS.objectives.start);
-say(TEXTS.intro, 7500);

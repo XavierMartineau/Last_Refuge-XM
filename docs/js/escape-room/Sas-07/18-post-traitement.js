@@ -150,29 +150,13 @@ function selFrame() {
   if (cls !== SEL.cls) s.className = SEL.cls = cls;
 }
 const INVD = [
-  ['Carte d’accès', '🪪', 'Carte magnétique : ouvre le lecteur de la chambre forte.'],
+  ['Carnet de mission', '📖', 'Mission en cours. Touche O pour l’ouvrir ou le fermer.'],
+  ['Carte', '🪪', 'Carte magnétique : ouvre un lecteur du complexe.'],
+  ['Badge', '🪪', 'Badge d’accès : à présenter à un lecteur.'],
+  ['Clé', '🗝️', 'Ouvre un cadenas ou une serrure.'],
   ['Fusible', '🔌', 'Rétablit le courant dans un coffret électrique.'],
-  ['Clé du silo', '🗝️', 'Ouvre la porte de sortie du silo.'],
-  ['Clé du convoi', '🗝️', 'Déverrouille le convoi.'],
-  ['Clé du casier d’armes', '🗝️', 'Ouvre le casier d’armes.'],
-  ['Clé de cellule', '🗝️', 'Ouvre une cellule du bloc.'],
-  ['Clé du bloc cellulaire', '🗝️', 'Ouvre la porte du bloc cellulaire.'],
-  ['Pied-de-biche', '🔧', 'Force une porte ou un panneau bloqué.'],
-  ['Clé du poste de contrôle', '🗝️', 'Accès au poste de contrôle.'],
-  ['Batterie', '🔋', 'À brancher sur le générateur du sas.'],
-  ['Bidon d’essence', '⛽', 'À verser dans le réservoir du générateur.'],
-  ['Note du casier', '📄', 'Un numéro à retenir.'],
-  ['Pince coupante', '✂️', 'Coupe les cadenas rouillés des casiers.'],
-  ['Badge d’accès', '🪪', 'Badge du Dr Leroy : utile au terminal.'],
-  ['Tournevis', '🪛', 'Dévisse les vis cruciformes.'],
-  ['Perceuse', '🔩', 'Perce les vis de sécurité rouillées.'],
-  ['Câble de masse', '🔌', 'Relie le générateur à la terre.'],
-  [
-    'Carnet de mission',
-    '📖',
-    'Liste toutes les missions et opérations annexes. Touche O pour l’ouvrir ou le fermer.'
-  ],
-  ['Équipement renforcé', '🛡️', '−6 % de dégâts subis par quête annexe terminée (max −65 %).']
+  ['Batterie', '🔋', 'À brancher dans un boîtier électrique.'],
+  ['Plaque', '🏷️', 'Un matricule à retenir.']
 ];
 function refreshInvFull() {
   try {
@@ -186,7 +170,7 @@ function refreshInvFull() {
             const d = INVD.find((x) => n.startsWith(x[0])) || [
               '',
               '📦',
-              'Objet de quête annexe : voir les opérations annexes.'
+              'Objet trouvé dans le complexe.'
             ];
             return (
               '<div class="card"><div class="g">' +
@@ -200,29 +184,8 @@ function refreshInvFull() {
           })
           .join('')
       : '<div class="empty">Sac vide. Fouillez les casiers, les caisses et les bureaux.</div>';
-    const rr = roomOf(rig.pos.z),
-      main = subGoals0(rr),
-      ql = questLines(rr),
-      last = ql[ql.length - 1];
     document.getElementById('ifm').innerHTML =
-      '<h5>Mission principale · Secteur ' +
-      String(rr).padStart(2, '0') +
-      '</h5><p class="ob">' +
-      objectiveNow() +
-      '</p>' +
-      (main.length
-        ? '<ul>' +
-          main.map(([l, d]) => '<li class="' + (d ? 'd' : '') + '">' + l + '</li>').join('') +
-          '</ul>'
-        : '') +
-      '<h5>Opérations annexes</h5><ul>' +
-      ql
-        .slice(0, -1)
-        .map(([l, d]) => '<li class="' + (d ? 'd' : '') + '">' + l.replace('Annexe — ', '') + '</li>')
-        .join('') +
-      '</ul><p class="tot">' +
-      last[0] +
-      '</p>';
+      '<h5>Mission principale · Secteur ' + String(State.room).padStart(2, '0') + '</h5><p class="ob">' + objectiveNow() + '</p>';
     document.getElementById('ifc').textContent = it.length + ' objet' + (it.length > 1 ? 's' : '');
   } catch (e) {}
 }
@@ -276,54 +239,14 @@ function perfApply() {
     flash.castShadow = false;
   }
 } // dernier recours : plus d’ombre pour la lampe
-function batchLowEndBarrels() {
-  const cells = new Map(), originals = [];
-  for (const object of scene.children) {
-    const p = object.geometry && object.geometry.parameters;
-    if (!object.isMesh || object.material !== mats.rustpipe || !object.visible ||
-        !p || object.geometry.type !== 'CylinderGeometry' ||
-        p.radiusTop !== 0.32 || p.radiusBottom !== 0.32 || p.height !== 0.95 || p.radialSegments !== 20) continue;
-    const key = Math.floor(object.position.x / 20) + ':' + Math.floor(object.position.z / 20);
-    if (!cells.has(key)) cells.set(key, []);
-    cells.get(key).push(object);
-  }
-  const hiddenMaterial = new THREE.MeshBasicMaterial({ visible: false, side: mats.rustpipe.side });
-  const batches = [];
-  for (const objects of cells.values()) {
-    if (objects.length < 2) continue;
-    const batch = new THREE.InstancedMesh(objects[0].geometry, mats.rustpipe, objects.length);
-    batch.raycast = () => {};
-    objects.forEach((object, index) => {
-      object.updateMatrix();
-      batch.setMatrixAt(index, object.matrix);
-      originals.push(object);
-      object.material = hiddenMaterial;
-    });
-    batch.computeBoundingSphere();
-    scene.add(batch);
-    batches.push(batch);
-  }
-  return { originals, batches, hiddenMaterial };
-}
-function restoreLowEndBarrels(batch) {
-  batch.originals.forEach((object) => { object.material = mats.rustpipe; });
-  batch.batches.forEach((object) => {
-    scene.remove(object);
-    object.dispose();
-  });
-  batch.hiddenMaterial.dispose();
-}
 function setLowEndMode(enabled) {
   enabled = !!enabled;
   if (perf.lowEnd === enabled) return;
   if (enabled) {
-    const reducedLights = [...neonPool.slice(2).map((entry) => entry.L), bigLights[0], bigLights[2]];
     perf.beforeLowEnd = {
       s: perf.s, cut: perf.cut, flashShadow: flash.castShadow,
       shadows: renderer.shadowMap.enabled, bloom: bloom.enabled, outline: outline.enabled,
-      lights: reducedLights.map((light) => [light, light.visible]), cameraFar: camera.far,
-      materials: [...levelMaterials].map((material) => [material, material.bumpMap, material.roughnessMap]),
-      barrels: null,
+      cameraFar: camera.far,
       localLights: scene.children.filter((object) => object.isLight && object.distance > 0)
     };
     perf.lowEnd = true;
@@ -332,17 +255,10 @@ function setLowEndMode(enabled) {
     renderer.shadowMap.enabled = false;
     bloom.enabled = false;
     outline.enabled = false;
-    perf.beforeLowEnd.materials.forEach(([material]) => {
-      material.bumpMap = null;
-      material.roughnessMap = null;
-    });
-    perf.beforeLowEnd.barrels = batchLowEndBarrels();
-    reducedLights.forEach((light) => { light.visible = false; });
-    camera.far = Math.min(camera.far, roomOf(rig.pos.z) <= 4 ? 20 : 60);
+    camera.far = Math.min(camera.far, 60);
   } else {
     const previous = perf.beforeLowEnd;
     perf.lowEnd = false;
-    restoreLowEndBarrels(previous.barrels);
     perf.s = previous.s;
     perfApply();
     perf.cut = previous.cut;
@@ -350,11 +266,6 @@ function setLowEndMode(enabled) {
     renderer.shadowMap.enabled = previous.shadows;
     bloom.enabled = previous.bloom;
     outline.enabled = previous.outline;
-    previous.materials.forEach(([material, bumpMap, roughnessMap]) => {
-      material.bumpMap = bumpMap;
-      material.roughnessMap = roughnessMap;
-    });
-    previous.lights.forEach(([light, visible]) => { light.visible = visible; });
     camera.far = previous.cameraFar;
     perf.beforeLowEnd = null;
   }
@@ -371,8 +282,7 @@ function renderGame() {
     composer.render();
     return;
   }
-  const far = Math.min(perf.beforeLowEnd.cameraFar,
-    roomOf(rig.pos.z) <= 4 ? 20 : 60);
+  const far = Math.min(perf.beforeLowEnd.cameraFar, 60);
   if (camera.far !== far) {
     camera.far = far;
     camera.updateProjectionMatrix();

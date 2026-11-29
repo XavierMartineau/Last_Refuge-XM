@@ -23,7 +23,7 @@ function reachDistance(o) {
 const inReach = (o) => !!State.focus || reachDistance(o) <= CONFIG.interactReach;
 function tooFar() {
   SND.play('click');
-  say(fmt(M.tooFar, { d: String(CONFIG.interactReach).replace('.', ',') }), 1800);
+  say(TEXTS.msg.tooFar.replace('{d}', String(CONFIG.interactReach).replace('.', ',')), 1800);
 }
 function interactionLabel(pickup = false) {
   const pad = window.LastRefugeManette, settings = window.LastRefugeReglages;
@@ -93,7 +93,7 @@ function click(e) {
   const o = pick(e);
   if (onZoomCooldown(o)) return; // objet quitté il y a moins de 2 s
   if (!o) return;
-  if (State.focus && State.focus !== o && !['btn_green', 'btn_red', 'btn_blue'].includes(o.userData.id)) {
+  if (State.focus && State.focus !== o) {
     release();
     return;
   }

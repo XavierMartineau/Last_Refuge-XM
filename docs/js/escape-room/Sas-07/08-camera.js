@@ -1,15 +1,11 @@
-/* LAST REFUGE · XM — Escape room « Sas 07 » · Tweens et caméra (zoom, transitions entre pièces).
+/* LAST REFUGE · XM — Escape room « Sas 07 » · Tweens et caméra (zoom).
    Fichier chargé dans l’ordre par escape-room.js : il partage la portée globale des autres fichiers. */
 'use strict';
 /* ════════════════════════════════════════════════════════════════
-   7. TWEENS + CAMÉRA (rotation 360°, zoom, transition entre pièces)
+   7. TWEENS + CAMÉRA (rotation 360°, zoom)
    ════════════════════════════════════════════════════════════════ */
 let actObj = null;
 const tweens = new Set();
-const easeOutBack = (k) => {
-  const c = 1.4;
-  return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2);
-};
 function rattle(o) {
   const u = o && o.userData;
   if (!u || u.rattling) return;
@@ -32,29 +28,6 @@ function rattle(o) {
   ).then(() => {
     u.rattling = false;
   });
-}
-function openDoorAnim(o, d) {
-  const u = o.userData,
-    w = u.wheel; // 1) la roue tourne et déverrouille  2) le battant pivote  3) petit rebond
-  if (u.led && u.led.material && u.led.material.clone) {
-    u.led.material = u.led.material.clone();
-    u.led.material.emissive.setHex(0x30ff70);
-  }
-  tween(d * 0.45, (k) => {
-    w.rotation.z = -6.28 * k;
-  });
-  gameTimeout(() => SND.play('unlock'), d * 380);
-  gameTimeout(
-    () =>
-      tween(
-        d * 0.75,
-        (k) => {
-          o.rotation.y = 1.65 * easeOutBack(k);
-        },
-        (k) => k
-      ),
-    d * 420
-  );
 }
 const tween = (d, fn, ease = easeInOut) => new Promise((res) => tweens.add({ d, t: 0, fn, ease, res }));
 const rig = {
@@ -105,7 +78,6 @@ async function focusOn(obj) {
 async function release(manual) {
   if (!State.focus) return;
   if (manual !== true) return; // sortie automatique ignorée : seul le bouton retour (ou Échap) ramène la caméra
-  genHide();
   document.getElementById('back').style.display = 'none';
   const s = saved,
     left = State.focus;
@@ -121,34 +93,4 @@ async function release(manual) {
     // le regard à la souris reprend tout seul (sans clic qui réactiverait l’objet)
     if (window.lastRefugeRelock) window.lastRefugeRelock();
   }
-}
-const roomOf = (z) =>
-  z > -4
-    ? 1
-    : z > -12
-      ? 2
-      : z > -22
-        ? 3
-        : z > -32
-          ? 4
-          : z > -72
-            ? 5
-            : z > -900
-              ? 6
-              : 7; // numéro de salle selon la profondeur z (7 = complexe Z-17, placé loin du bunker)
-async function passDoor(z) {
-  // traverse une porte ouverte (dans un sens ou dans l’autre)
-  const dir = rig.pos.z > z ? -1 : 1,
-    to = roomOf(z + dir * 1.5),
-    yaw = dir < 0 ? 0 : Math.PI;
-  const near = to >= 5 || roomOf(z - dir * 1.5) >= 5; // grandes salles : on atterrit juste derrière la porte
-  await flyTo(new THREE.Vector3(0, 1.6, z), yaw, 0, CONFIG.fov, 1.1);
-  await flyTo(
-    new THREE.Vector3(0, 1.6, near ? z + dir * 2.4 : CONFIG.roomZ[to - 1]),
-    yaw,
-    0,
-    CONFIG.fov,
-    near ? 0.9 : 1.4
-  );
-  setObjective(objectiveNow());
 }

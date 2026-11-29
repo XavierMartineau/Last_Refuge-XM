@@ -1,8 +1,7 @@
-/* LAST REFUGE · XM — Escape room « Sas 07 » · Salle 7 : complexe Z-17.
+/* LAST REFUGE · XM — Escape room « Sas 07 » · Complexe Z-17.
    Fichier chargé dans l’ordre par escape-room.js : il partage la portée globale des autres fichiers.
 
-   La porte du fond de la salle 6 mène au complexe Z-17 (docs/assets/z17/complexe/hall_principal.glb).
-   Le complexe est chargé à la demande dans un conteneur placé loin du bunker (z = -2000) et ramené
+   Le complexe (docs/assets/z17/complexe/hall_principal.glb) est chargé au lancement, dans un conteneur ramené
    à l’échelle du joueur (le .glb est à l’échelle ×2). Ses énigmes (boîtiers électriques, codes, clés,
    caméras, silo) sont gérées par docs/js/escape-room/Sas-07/z17/z17_interactions.js, branché ici sur
    l’interface du jeu : survol / clic / touche E, pavé numérique, messages, inventaire, objectifs, sons.
@@ -10,7 +9,7 @@
    Guide complet : docs/assets/z17/GUIDE-INTEGRATION.md */
 'use strict';
 const Z17W = (() => {
-  const OFFSET = new THREE.Vector3(0, 0, -2000), // le complexe est loin du bunker : les deux ne se voient jamais
+  const OFFSET = new THREE.Vector3(0, 0, -2000), // position du complexe dans la scène
     SCALE = 0.5, // .glb à l’échelle ×2 → ramené à l’échelle réelle du joueur
     EYE = 1.6,
     RADIUS = CONTROLS.walk.radius,
@@ -39,25 +38,15 @@ const Z17W = (() => {
     container = null,
     bvh = null,
     hemi = null,
-    hidden = null,
-    savedFog = null,
     trigger = null,
     launchAt = 0,
-    finished = false,
-    prefetched = false;
+    finished = false;
   const feet = new THREE.Vector3(),
     doorBoxes = [],
     passages = [];
   let velY = 0,
     onGround = true,
     eyeY = EYE;
-
-  /* ── préchargement discret du fichier (cache du navigateur) pendant qu’on joue les salles 1 à 6 ── */
-  api.prefetch = () => {
-    if (prefetched) return;
-    prefetched = true;
-    fetch(URL_GLB, { priority: 'low' }).catch(() => {});
-  };
 
   /* ── écran de chargement (celui du jeu, réutilisé) ── */
   const ld = () => ({
@@ -205,7 +194,7 @@ const Z17W = (() => {
         Object.defineProperty(u, 'hint', { configurable: true, get: () => hintOf(e, action) });
       } else if (u.interactive === 'level_door') {
         u.z17Level = u.level || 'previous';
-        Object.defineProperty(u, 'hint', { configurable: true, get: () => 'Retour au hangar sud (salle 6)' });
+        Object.defineProperty(u, 'hint', { configurable: true, get: () => 'Porte condamnée' });
         u.actionType = 'use';
       } else if (u.interactive) u.noPick = true;
     });
@@ -481,31 +470,20 @@ const Z17W = (() => {
     rig.vy = rig.vp = 0;
   }
 
-  /* ── ambiance : lumières du bunker masquées dans le complexe, brouillard et éclairage du complexe ── */
-  function setWorld(inside) {
-    if (inside) {
-      const keep = new Set([flash, flashFill]);
-      hidden = [];
-      scene.traverse((o) => {
-        if (!o.isLight || !o.visible || keep.has(o)) return;
-        for (let p = o.parent; p; p = p.parent) if (p === container) return;
-        hidden.push(o);
-        o.visible = false;
-      });
-      savedFog = scene.fog;
-      scene.fog = new THREE.FogExp2(0x0a0908, 0.009);
-      hemi.visible = true;
-      container.visible = true;
-    } else {
-      (hidden || []).forEach((o) => (o.visible = true));
-      hidden = null;
-      if (savedFog) scene.fog = savedFog;
-      hemi.visible = false;
-      container.visible = false;
-    }
+  /* ── ambiance : brouillard et éclairage du complexe ── */
+  function setWorld() {
+    const keep = new Set([flash, flashFill]);
+    scene.traverse((o) => {
+      if (!o.isLight || keep.has(o)) return;
+      for (let p = o.parent; p; p = p.parent) if (p === container) return;
+      o.visible = false; // seules les lumières du complexe et la lampe éclairent
+    });
+    scene.fog = new THREE.FogExp2(0x0a0908, 0.009);
+    hemi.visible = true;
+    container.visible = true;
   }
 
-  /* ── entrée depuis la salle 6 / sortie vers la salle 6 ── */
+  /* ── entrée dans le complexe ── */
   api.enter = async () => {
     if (api.active || api.loading) return;
     api.loading = true;
@@ -516,7 +494,7 @@ const Z17W = (() => {
     try {
       if (!api.loaded) await load();
       overlay(true, 'Préparation de l’éclairage et des matériaux…', 0.92);
-      setWorld(true);
+      setWorld();
       placeAt(START);
       api.active = true;
       State.room = 7;
@@ -528,31 +506,22 @@ const Z17W = (() => {
       setObjective(objectiveNow());
     } catch (error) {
       console.error('Complexe Z-17 : chargement impossible', error);
-      if (api.active) setWorld(false);
       api.active = false;
-      rig.pos.set(0, 1.6, -99);
-      say('Le complexe Z-17 n’a pas pu être chargé. Vérifiez la connexion puis réessayez.', 7000);
+      throw error; // écran de chargement : message d’erreur et bouton « Réessayer »
     } finally {
       overlay(false);
       modalOpen = wasModal && document.getElementById('menu').classList.contains('on');
       api.loading = false;
     }
   };
-  api.leave = () => {
-    if (!api.active) return;
-    api.active = false;
-    setWorld(false);
-    rig.pos.set(0, 1.6, -99);
-    rig.yaw = Math.PI;
-    rig.pitch = 0;
-    State.room = 6;
-    say('Retour au hangar sud.', 3000);
-    setObjective(objectiveNow());
-  };
+  api.toStart = () => api.active && placeAt(START); // dev mode
 
   /* ── clic / touche E sur un objet du complexe ── */
   api.use = (o) => {
-    if (o.userData.z17Level) return api.leave();
+    if (o.userData.z17Level) {
+      SND.play('locked');
+      return say('La porte est condamnée : impossible de faire demi-tour.', 3500);
+    }
     if (Z17Q.use(o)) return true;
     for (let p = o; p; p = p.parent) if (p.userData && p.userData.z17) return api.z17.useObject(p, 0);
     return false;

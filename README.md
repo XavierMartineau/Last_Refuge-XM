@@ -18,7 +18,7 @@ three.js est chargé depuis le CDN jsDelivr (connexion Internet requise).
    - **01 Fiche d’écrou** : créateur 3D intégré ; son dernier bouton « Trouver sa salle d’évasion » débloque l’étape 02 ;
    - **02 Salle d’évasion** : ouvre `docs/html/choix-salle/choix-salle.html` (catalogue classé par difficulté, nombre de salles et durée, avec description et rapport de situation) ;
    - **03 Lancement** : débloquée quand une salle est choisie, prépare le bunker avant de lancer le jeu dans toute la fenêtre du navigateur.
-4. `docs/html/escape-room/Sas-07/escape-room.html` — escape room 3D « Sas 07 » (lancement désactivé pour l’instant) : 6 salles, puis le **complexe Z-17** (salle 7, chargé à la porte du fond de la salle 6 ; voir `docs/assets/z17/README.md`). Le complexe est un parcours de quêtes : chacun des 7 boîtiers électriques s’active après sa propre chaîne d’énigmes (générateur, disjoncteurs, leviers d’émission, batterie de la salle forte, parabole, badge médical, session de l’ordinateur central pour le code de l’armurerie, carte SILO) — logique dans `docs/js/escape-room/Sas-07/07b-quetes-z17.js`.
+4. `docs/html/escape-room/Sas-07/escape-room.html` — escape room 3D « Sas 07 » (lancement désactivé pour l’instant) : le jeu démarre directement dans le **complexe Z-17** (voir `docs/assets/z17/README.md`). Les anciennes salles 1 à 6 ont été supprimées en vue d’une refonte (dernière version dans git : commit `649b3ed`). Le complexe est un parcours de quêtes : chacun des 7 boîtiers électriques s’active après sa propre chaîne d’énigmes (générateur, disjoncteurs, leviers d’émission, batterie de la salle forte, parabole, badge médical, session de l’ordinateur central pour le code de l’armurerie, carte SILO) — logique dans `docs/js/escape-room/Sas-07/07b-quetes-z17.js`.
 
 **Langues :** le site existe en français et en anglais. Le sélecteur FR / EN est en haut du menu principal (et dans Options › Affichage › Langue / Language) ; le choix est mémorisé avec les réglages. La traduction est faite à l’affichage par `docs/js/commun/langue.js` (dictionnaire français → anglais) : pour un nouveau texte, ajoutez sa traduction dans ce fichier.
 
@@ -38,10 +38,10 @@ Si le jeu ralentit, le contour lumineux des objets peut être temporairement dé
 
 Le menu des réglages met la partie en pause : le temps, les animations et leurs délais reprennent à sa fermeture.
 
-**Options → Affichage → Mode PC peu puissant** adapte la résolution et réduit la distance d’affichage, le relief et la rugosité des textures du bunker, les lumières ; il désactive les ombres, le halo et le contour 3D en jeu. La sélection des objets reste visible ; désactiver ce mode rétablit les réglages graphiques précédents.
+**Options → Affichage → Mode PC peu puissant** adapte la résolution et réduit la distance d’affichage, les lumières ; il désactive les ombres, le halo et le contour 3D en jeu. La sélection des objets reste visible ; désactiver ce mode rétablit les réglages graphiques précédents.
 Le compteur **FPS** s’affiche dès le lancement ; le bouton **FPS** en jeu ou **Échap → Partie → Compteur FPS** permet de le masquer temporairement.
 En cas d’erreur non gérée, d’échec de chargement ou de perte du contexte WebGL, le jeu tente de télécharger localement `crash.txt` avec les détails disponibles ; un lien permet de le télécharger si le navigateur bloque l’opération automatique. Vérifiez son contenu avant de le partager. Un arrêt complet du navigateur ou de la console ne permet pas de produire ce rapport.
-Le moteur demande au navigateur un GPU haute performance et réutilise les géométries identiques du bunker. Le choix du GPU reste toutefois contrôlé par le navigateur et le système.
+Le moteur demande au navigateur un GPU haute performance. Le choix du GPU reste toutefois contrôlé par le navigateur et le système.
 
 Les menus proposent une ambiance sonore générée en direct. Si le navigateur bloque la lecture automatique, elle démarre à la première interaction. **Options → Audio → Ambiance des menus** permet de la couper ; les volumes général et musique s’appliquent également.
 
@@ -49,7 +49,7 @@ Les réglages d’accessibilité proposent une correction ou une simulation des 
 
 Le HUD affiche le portrait et le nom du détenu, avec la police, la couleur et le style choisis.
 
-Un objet n’est activable (clic, E ou A) que si le corps du détenu est à moins de **3 m** de lui (`CONFIG.interactReach`) ; plus loin, l’indice affiche « Approchez-vous » et le cadre de sélection devient gris. Le cadre suit l’objet visé en douceur. La carte du bunker (touche M) est retirée pour l’instant.
+Un objet n’est activable (clic, E ou A) que si le corps du détenu est à moins de **3 m** de lui (`CONFIG.interactReach`) ; plus loin, l’indice affiche « Approchez-vous » et le cadre de sélection devient gris. Le cadre suit l’objet visé en douceur.
 
 En première personne, les mains reprennent l'apparence et les accessoires du personnage. Le Sas 07 ne comporte ni arme ni combat.
 
@@ -80,8 +80,7 @@ LAST-REFUGE-XM/
         ├── commun/                   préférences, contenu, progression, catalogue des salles, réglages, manette
         ├── createur-personnage/      scène et interface du créateur
         └── escape-room/Sas-07/       chargeur escape-room.js + fichiers du jeu dans l’ordre
-            ├── salles/               salle-01-sas.js … salle-06-hangar-sud.js
-            └── z17/                  modules du complexe Z-17 (salle 7) ; arena/ = arène zombies (pas encore branchée)
+            └── z17/                  modules du complexe Z-17 ; arena/ = arène zombies (pas encore branchée)
 ```
 
 Les modèles du détenu sont **générés par le code**, ce qui permet toutes les combinaisons de couleurs et de pièces. Les détenus enregistrés restent disponibles dans le navigateur.

@@ -67,23 +67,12 @@ function updateFlash(dt, t) {
   } // plus la surface visée est proche, plus le faisceau baisse
   _fk += (_fkT - _fk) * Math.min(1, dt * 8);
   _fkFs += (_fkF - _fkFs) * Math.min(1, dt * 8);
-  const _lit = 1 - 0.75 * (neon.k[roomOf(rig.pos.z)] || 0); // salle éclairée par les néons : la lampe s’efface (inutile et éblouissante)
-  flash.intensity = FL.intensity * m * _fk * _lit;
-  flashFill.intensity = FL.fill * m * _fkFs * _lit;
+  flash.intensity = FL.intensity * m * _fk;
+  flashFill.intensity = FL.fill * m * _fkFs;
 }
 function renderInv() {
   /* inventaire */ const e = document.getElementById('inv'),
-    it = [
-      State.fuses > 0 && TEXTS.ui.items.fuse + ' ×' + State.fuses,
-      State.battery && 'Batterie',
-      State.fuel && 'Bidon d’essence',
-      State.noteLocker && 'Note du casier (« … 1 9 »)',
-      State.cutters && 'Pince coupante',
-      State.screwdriver && 'Tournevis',
-      State.book && 'Carnet de mission',
-      ...qInvList(),
-      ...Z17W.invList()
-    ].filter(Boolean);
+    it = [State.book && 'Carnet de mission', ...Z17W.invList()].filter(Boolean);
   INV_LAST = it;
   e.style.display = it.length ? 'block' : 'none';
   e.textContent = '🎒 ' + TEXTS.ui.inventory + ' · ' + it.length + ' — ' + (TOUCH ? 'touchez' : 'H');

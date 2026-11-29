@@ -143,14 +143,8 @@ const SND = (() => {
     wet,
     noiseBuf,
     on = SOUND.enabled,
-    buzzG,
-    humG,
-    alarmG,
-    tankG,
-    tankN,
     nextDrip = 0,
-    nextClank = 0,
-    lastCrack = 0;
+    nextClank = 0;
   const now = () => ctx.currentTime;
   function init() {
     if (ctx) return;
@@ -243,72 +237,6 @@ const SND = (() => {
     lfo.connect(lg);
     lg.connect(air.gain);
     lfo.start();
-    // bourdonnement des néons (volume piloté dans update)
-    const bz = ctx.createOscillator(),
-      bz2 = ctx.createOscillator(),
-      bf = ctx.createBiquadFilter();
-    bz.type = 'sawtooth';
-    bz.frequency.value = 100;
-    bz2.type = 'square';
-    bz2.frequency.value = 200.7;
-    bf.type = 'bandpass';
-    bf.frequency.value = 400;
-    bf.Q.value = 1.2;
-    buzzG = ctx.createGain();
-    buzzG.gain.value = 0;
-    bz.connect(bf);
-    bz2.connect(bf);
-    bf.connect(buzzG);
-    buzzG.connect(ambBus);
-    bz.start();
-    bz2.start();
-    const hm = ctx.createOscillator(),
-      hm2 = ctx.createOscillator(),
-      hf = ctx.createBiquadFilter(),
-      hl = ctx.createOscillator(),
-      hlg = ctx.createGain();
-    hm.type = 'sawtooth';
-    hm.frequency.value = 48;
-    hm2.type = 'square';
-    hm2.frequency.value = 96.4;
-    hf.type = 'lowpass';
-    hf.frequency.value = 330; // ronronnement du générateur
-    humG = ctx.createGain();
-    humG.gain.value = 0;
-    hm.connect(hf);
-    hm2.connect(hf);
-    hf.connect(humG);
-    humG.connect(ambBus);
-    hl.frequency.value = 7.3;
-    hlg.gain.value = 2.2;
-    hl.connect(hlg);
-    hlg.connect(hm.frequency);
-    hm.start();
-    hm2.start();
-    hl.start();
-    // alarme (bip pulsé tant que l’énigme de la pièce n’est pas résolue)
-    const al = ctx.createOscillator(),
-      alf = ctx.createBiquadFilter();
-    al.type = 'square';
-    al.frequency.value = 740;
-    alf.type = 'lowpass';
-    alf.frequency.value = 1200;
-    alarmG = ctx.createGain();
-    alarmG.gain.value = 0;
-    al.connect(alf);
-    alf.connect(alarmG);
-    alarmG.connect(ambBus);
-    al.start();
-    // cuve : ronronnement + bulles, audibles seulement près d’elle
-    const tn = ctx.createOscillator();
-    tn.type = 'sine';
-    tn.frequency.value = 62;
-    tankG = ctx.createGain();
-    tankG.gain.value = 0;
-    tn.connect(tankG);
-    tankG.connect(ambBus);
-    tn.start();
-    tankN = loopNoise(700, 'bandpass', 4, 0);
   }
   // ── briques de base ──
   function out(g, send) {
@@ -462,44 +390,6 @@ const SND = (() => {
   }
   const MOODS = {
     // [bpm, fonction(pas, mesure)] ; un pas = une croche
-    ambient: {
-      bpm: 56,
-      f(i, bar) {
-        const ch = [
-          [45, 52, 57, 60],
-          [41, 48, 53, 57],
-          [38, 45, 50, 53],
-          [40, 47, 52, 56]
-        ][bar % 4];
-        if (i % 16 === 0)
-          ch.forEach((n, j) =>
-            mtone(n, 8.5, { type: j ? 'triangle' : 'sawtooth', vol: j ? 0.05 : 0.035, lp: 520, send: 0.5 })
-          );
-        if (i % 4 === 2 && Math.random() < 0.45)
-          mtone(ch[(Math.random() * 4) | 0] + 24 + (Math.random() < 0.3 ? 12 : 0), 3.2, {
-            vol: 0.05,
-            send: 0.8
-          });
-        if (i % 32 === 16) mdrum('clang', 0.02);
-      }
-    },
-    industrial: {
-      bpm: 96,
-      f(i, bar) {
-        const root = [33, 33, 36, 31][bar % 4],
-          p = [0, 0, 12, 0, 0, 7, 0, 12, 0, 0, 10, 0, 0, 7, 0, 3][i % 16];
-        if (i % 2 === 0)
-          mtone(root + (p && i % 8 === 4 ? p : 0), 0.34, {
-            type: 'sawtooth',
-            vol: 0.075,
-            lp: 260 + (i % 8 === 0 ? 260 : 0)
-          });
-        if (i % 8 === 0) mdrum('kick', 0.13);
-        if (i % 8 === 4) mdrum('snare', 0.05);
-        if (i % 4 === 3) mdrum('clang', 0.012);
-        if (i % 16 === 0 && bar % 2 === 1) mtone(root + 36, 2.5, { type: 'triangle', vol: 0.035, send: 0.7 });
-      }
-    },
     victory: {
       bpm: 72,
       f(i, bar) {
@@ -572,27 +462,6 @@ const SND = (() => {
   };
   const PENTA = [0, 3, 5, 7, 10];
   const EXTRA = {
-    ambient: (i, bar) => {
-      const r = [45, 41, 38, 40][bar % 4];
-      if (i % 8 === 0)
-        mtone(r + 12 + PENTA[(i / 8 + bar) % 5 | 0], 2.6, { type: 'triangle', vol: 0.07, send: 0.6 });
-      if (i % 32 === 24)
-        [0, 3, 7].forEach((d, j) =>
-          mtone(r + 24 + d, 1.8, { type: 'sine', vol: 0.05, at: j * 0.45, send: 0.8 })
-        );
-    },
-    industrial: (i, bar) => {
-      const r = [33, 33, 36, 31][bar % 4];
-      if (i % 2 === 0)
-        mtone(r + 24 + [0, 3, 7, 10, 12, 10, 7, 3][(i / 2) % 8 | 0], 0.22, {
-          type: 'square',
-          vol: 0.04,
-          lp: 1900,
-          send: 0.25
-        });
-      if (i % 16 === 8 && bar % 2 === 0)
-        mtone(r + 36, 1.6, { type: 'sawtooth', vol: 0.04, lp: 1400, send: 0.5 });
-    },
     victory: (i, bar) => {
       const c = [48, 43, 45, 41][bar % 4];
       if (i % 4 === 0)
@@ -608,126 +477,8 @@ const SND = (() => {
       e(i, bar);
     };
   });
-  /* ── Un thème par salle (1 à 6). « ok » = énigme de la salle résolue : le thème s’enrichit ── */
-  const ROOM_OK = [
-    null,
-    () => State.power,
-    () => State.solved,
-    () => State.vaultUnlocked,
-    () => State.power4,
-    () => State.power5,
-    () => State.wareCode
-  ];
-  let mRoom = 1;
-  const okNow = () => !!(ROOM_OK[mRoom] && ROOM_OK[mRoom]());
-  const pick = (a) => a[(Math.random() * a.length) | 0];
-  // salle 1 · sas : nappe sombre en la mineur ; le courant revenu ajoute un pouls lent et une quinte chaude
-  MOODS.r1 = {
-    bpm: 56,
-    f(i, bar) {
-      MOODS.ambient.f(i, bar);
-      if (okNow()) {
-        if (i % 16 === 0) mdrum('kick', 0.05);
-        if (i % 32 === 0) mtone(33, 12, { type: 'sawtooth', vol: 0.025, lp: 240, send: 0.4 });
-        if (i % 16 === 8) mtone(64, 5, { type: 'triangle', vol: 0.025, lp: 1200, send: 0.7 });
-      }
-    }
-  };
-  // salle 2 · contrôle : électronique froide en mi mineur, arpège d’ordinateur ; erreurs bipées tant que la console n’est pas validée
-  const R2 = [
-    [40, 47, 52, 55],
-    [36, 43, 48, 52],
-    [38, 45, 50, 54],
-    [35, 42, 47, 50]
-  ];
-  MOODS.r2 = {
-    bpm: 84,
-    f(i, bar) {
-      const ch = R2[bar % 4],
-        ok = okNow();
-      if (i % 16 === 0) ch.forEach((n, j) => mtone(n, 5.6, { type: 'triangle', vol: 0.024 - j * 0.003, lp: 700, send: 0.6 }));
-      if (i % 16 === 0) mtone(ch[0] - 12, 5.4, { type: 'sine', vol: 0.06 });
-      mtone(ch[[0, 1, 2, 3, 2, 1][i % 6]] + 24, 0.18, { type: 'sine', vol: 0.026, lp: 2600, send: 0.35 });
-      if (i % 2 === 1) mdrum('hat', 0.005);
-      if (ok) {
-        if (i % 8 === 0) mdrum('kick', 0.08);
-        if (i % 8 === 4) mdrum('snare', 0.025);
-        if (i % 4 === 2) mtone(ch[3] + 12, 0.3, { type: 'square', vol: 0.014, lp: 1600, send: 0.3 });
-      } else if (i % 32 === 28) {
-        mtone(81, 0.09, { type: 'square', vol: 0.018, lp: 3000 });
-        mtone(81, 0.09, { type: 'square', vol: 0.018, lp: 3000, at: 0.16 });
-      }
-    }
-  };
-  // salle 3 · dortoir : boîte à musique désaccordée en do mineur, très réverbérée, sur un bourdon grave
-  const R3 = [72, 75, 79, 77, 75, 74, 72, 0, 79, 80, 79, 77, 75, 74, 75, 0, 72, 75, 79, 84, 82, 79, 77, 0, 75, 74, 72, 71, 72, 0, 0, 0];
-  MOODS.r3 = {
-    bpm: 62,
-    f(i, bar) {
-      const n = R3[(i + (bar % 2) * 16) % 32];
-      if (i % 2 === 0 && n) {
-        mtone(n, 2.2, { type: 'sine', vol: 0.034, send: 0.9, detune: (Math.random() - 0.5) * 30 });
-        mtone(n + 12, 1.1, { type: 'triangle', vol: 0.01, send: 0.9 });
-      }
-      if (i % 32 === 0) {
-        mtone(36, 15, { type: 'sawtooth', vol: 0.03, lp: 190, send: 0.3 });
-        mtone(43, 15, { type: 'triangle', vol: 0.018, lp: 300, send: 0.5 });
-      }
-      if (i % 64 === 40) mdrum('clang', 0.012);
-      if (okNow() && i % 16 === 0)
-        [48, 51, 55].forEach((m, j) => mtone(m, 6, { type: 'triangle', vol: 0.02, lp: 900, at: j * 0.08, send: 0.7 }));
-    }
-  };
-  // salle 4 · distribution : machinerie en ré mineur ; générateur éteint = pas de rythme, rallumé = moteur à plein régime
-  MOODS.r4 = {
-    bpm: 90,
-    f(i, bar) {
-      const ok = okNow(),
-        root = [38, 38, 41, 36][bar % 4];
-      const p = [0, null, 0, 12, null, 0, null, 10][i % 8];
-      if (p !== null && (ok || i % 4 === 0)) mtone(root - 12 + p, 0.3, { type: 'sawtooth', vol: 0.06, lp: ok ? 420 : 260 });
-      if (i % 8 === 6) mdrum('clang', ok ? 0.02 : 0.014);
-      if (i % 16 === 0) mtone(root - 24, 10.5, { type: 'sine', vol: 0.05 });
-      if (ok) {
-        if (i % 4 === 0) mdrum('kick', 0.1);
-        if (i % 8 === 4) mdrum('snare', 0.04);
-        if (i % 2 === 1) mdrum('hat', 0.007);
-        if (i % 2 === 0) mtone(root + 12 + [0, 3, 7, 10][(i / 2) % 4 | 0], 0.2, { type: 'square', vol: 0.016, lp: 1500, send: 0.3 });
-      } else if (i % 16 === 12) mdrum('kick', 0.05);
-    }
-  };
-  // salle 5 · hangar : pouls industriel immense ; une nappe large s’ouvre quand le courant revient
-  MOODS.r5 = {
-    bpm: 96,
-    f(i, bar) {
-      MOODS.industrial.f(i, bar);
-      if (okNow() && i % 32 === 0)
-        [45, 48, 52, 57].forEach((n) => mtone(n, 10, { type: 'sawtooth', vol: 0.012, lp: 1100, send: 0.8, detune: (Math.random() - 0.5) * 14 }));
-    }
-  };
-  // salle 6 · entrepôt : ostinato tendu en fa# mineur (course vers la sortie) ; digicode validé = accords majeurs
-  MOODS.r6 = {
-    bpm: 108,
-    f(i, bar) {
-      const ok = okNow(),
-        roots = ok ? [42, 38, 45, 40] : [42, 42, 38, 40],
-        r = roots[bar % 4];
-      mtone(r - 12 + [0, 0, 12, 0, 7, 0, 12, 3][i % 8], 0.16, { type: 'sawtooth', vol: 0.045, lp: 380 });
-      if ([0, 6, 10].includes(i % 16)) mdrum('kick', 0.1);
-      if (i % 8 === 4) mdrum('snare', 0.035);
-      if (i % 2 === 1) mdrum('hat', 0.006);
-      if (i % 16 === 0) {
-        const ch = ok ? [r + 12, r + 16, r + 19] : [r + 12, r + 15, r + 19];
-        ch.forEach((n) => mtone(n, 4.4, { type: 'sawtooth', vol: 0.012, lp: 1300, send: 0.6, detune: (Math.random() - 0.5) * 12 }));
-      }
-      if (i % 4 === 2 && Math.random() < 0.35) mtone(r + 24 + pick(ok ? [0, 4, 7, 11] : [0, 3, 7, 10]), 0.9, { type: 'triangle', vol: 0.024, send: 0.7 });
-    }
-  };
   function moodNow() {
-    if (Z17W.active) return Z17W.musicMood();
-    if (State.doorExit) return 'victory';
-    mRoom = Math.min(6, Math.max(1, roomOf(rig.pos.z) || 1));
-    return 'r' + mRoom;
+    return Z17W.musicMood();
   }
   function musicTick(t, n) {
     if (sfxBus) sfxBus.gain.setTargetAtTime(SOUND.sfx, n, 0.1);
@@ -990,47 +741,15 @@ const SND = (() => {
     if (!ctx || !on) return;
     const n = now();
     musicTick(t, n);
-    buzzG.gain.setTargetAtTime((neon.k[State.room] || 0) * 0.01 + 0.002, n, 0.1);
-    if (humG) {
-      const dg = State.gen1 ? Math.hypot(rig.pos.x - genG.position.x, rig.pos.z - genG.position.z) : 99;
-      humG.gain.setTargetAtTime(State.gen1 ? Math.pow(Math.max(0, 1 - dg / 11), 2) * 0.16 : 0, n, 0.15);
-    }
-    if (t < neon.spark[State.room] && t - lastCrack > 0.05) {
-      lastCrack = t;
-      noise(0.04, { type: 'highpass', f: 4000, vol: 0.07 });
-    } // crépitements
-    const alarmOn =
-      SOUND.alarm &&
-      [
-        !State.power,
-        !State.solved,
-        !State.vaultUnlocked,
-        !State.power4,
-        !State.power5,
-        !State.wareCode
-      ][State.room - 1];
-    alarmG.gain.setTargetAtTime(alarmOn && Math.sin(t * 4) > 0 ? 0.004 : 0, n, 0.02);
-    const k = Math.max(0, 1 - Math.hypot(rig.pos.x + 2.8, rig.pos.z + 10.2) / 7);
-    tankG.gain.setTargetAtTime(0.05 * k, n, 0.2);
-    tankN.gain.setTargetAtTime(0.08 * k, n, 0.2);
     if (ctx && t > (SND._env || 0)) {
-      // évènement d’ambiance propre à la salle courante
-      const r = State.room,
-        P = {
-          1: ['creak', 'wind', 'beepfar', 'radio'],
-          2: ['creak', 'chain', 'drip'],
-          3: ['moan', 'creak'],
-          4: ['chain', 'slamfar', 'drip'],
-          5: ['wind', 'slamfar', 'beepfar'],
-          6: ['wind', 'slamfar', 'chain']
-        }[r] || ['creak'];
+      // évènement d’ambiance du complexe
+      const P = ['creak', 'wind', 'chain', 'slamfar'];
       SND._env = t + 8 + Math.random() * 9;
       const k = P[Math.floor(Math.random() * P.length)];
       play(k);
     }
     if (wet && ctx) {
-      const rv = State.room <= 4 ? 0.22 : 0.5;
-      wet.gain.setTargetAtTime(rv, ctx.currentTime, 1.2);
+      wet.gain.setTargetAtTime(0.5, ctx.currentTime, 1.2);
     }
     if (t > nextDrip) {
       nextDrip = t + 1.2 + Math.random() * 4.5;

@@ -21,60 +21,9 @@ function say(t, ms = 5200) {
   }, 18);
   msgT = setTimeout(() => msgEl.classList.remove('on'), ms + (t.length * 18) / step);
 }
-function subGoals() {
-  const rr = roomOf(rig.pos.z);
-  return subGoals0(rr).concat(questLines(rr));
-}
-function subGoals0(rr) {
-  if (rr !== 1) return [];
-  if (!State.power)
-    return [
-      ...(State.gen1
-        ? []
-        : [
-            [
-              'Cliquer sur le générateur (mur ouest, au fond) : batterie et essence',
-              false
-            ]
-          ]),
-      ['Actionner le levier', State.power]
-    ];
-  if (!State.termOk)
-    return [
-      ['Récupérer le tournevis (casier cadenassé)', State.screwdriver || State.bloodOpen],
-      ['Dévisser le panneau taché (sous les néons)', State.bloodOpen],
-      ['Lire la note du casier', State.noteLocker],
-      ['Entrer le code au terminal', State.termOk]
-    ];
-  return [
-    ['Entrer le code à 6 chiffres', State.unlocked],
-    ['Ouvrir la porte du sas', State.door1]
-  ];
-}
 function setObjective(t) {
-  const rr = roomOf(rig.pos.z);
   document.getElementById('objt').textContent = t;
-  document.getElementById('objl').textContent = 'ORDRE DE MISSION · SECTEUR ' + String(rr).padStart(2, '0');
-  genSync();
-  const u = document.getElementById('objs');
-  if (u) {
-    u.innerHTML = '';
-    const add = (l, d, cls) => {
-      const li = document.createElement('li');
-      li.textContent = l;
-      if (d) li.className = 'd';
-      if (cls) li.classList.add(cls);
-      u.appendChild(li);
-    };
-    subGoals0(rr).forEach(([l, d]) => add(l, d));
-    const ql = questLines(rr),
-      last = ql.pop();
-    if (ql.length) {
-      add('Opérations annexes', false, 'h');
-      ql.forEach(([l, d]) => add(l.replace('Annexe — ', ''), d));
-    }
-    add(last[0], last[1], 'h');
-  }
+  document.getElementById('objl').textContent = 'ORDRE DE MISSION · SECTEUR ' + String(State.room).padStart(2, '0');
   refreshInvFull();
 }
 
