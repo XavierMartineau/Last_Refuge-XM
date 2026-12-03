@@ -3,11 +3,11 @@
 ## 1. État du projet
 
 Ce dossier est une **base de travail incomplète**. Il contient les quatre images
-originales de l'archive, six propositions extérieures et des vues du
-rez-de-chaussée. Il manque notamment la vue gauche des urgences, ainsi que les
-plans et les images des autres étages. Une tentative de génération de la vue
-gauche des urgences a expiré. Les vues déjà produites doivent être vérifiées et
-harmonisées avant utilisation comme modèle commun.
+originales de l'archive, six propositions extérieures et deux séries de vues du
+rez-de-chaussée. La première série n'a pas de vue gauche des urgences, car sa
+génération a expiré ; la reprise V2 en contient une proposition. Les plans et
+les images des autres étages restent à produire. Les vues déjà produites doivent
+être vérifiées et harmonisées avant utilisation comme modèle commun.
 
 Les images de référence ne sont pas des relevés architecturaux. Elles ne
 permettent pas de connaître les dimensions réelles, les plans de tous les
@@ -19,12 +19,11 @@ cotés ni une garantie de géométrie identique entre les vues.
 ### Reprise V2 et escape room
 
 `V2_REPRISE/02_REZ_DE_CHAUSSEE` est une nouvelle série séparée de la première,
-qui reste conservée. Elle contient une proposition de vue générale du
-rez-de-chaussée, six vues du hall, six vues de la salle d'attente et une
-perspective pour chacune des urgences et de la pharmacie. Chacune de ces
-quatre pièces dispose aussi d'une variante `07_escape`. Les autres angles et
-les autres étages de cette reprise restent à créer. Deux vues de détail
-illustrent les indices de l'attente et des urgences.
+qui reste conservée. Elle contient six propositions de vues d'ensemble du
+rez-de-chaussée et six vues pour chacune des quatre pièces : hall, attente,
+urgences et pharmacie. Chaque pièce dispose aussi d'une variante `07_escape` ;
+deux vues de détail illustrent les indices de l'attente et des urgences. Les
+autres étages de cette reprise restent à créer.
 
 La nouvelle proposition sert de point de départ à un **escape room géant** :
 les espaces accueilleront des énigmes intégrées aux équipements de l'hôpital, des
@@ -43,7 +42,9 @@ une maquette 3D.
   chance, ni sur des détails minuscules, ni sur des connaissances médicales
   extérieures au jeu.
 - **Départ** : hall, attente et urgences accessibles. L'ascenseur et l'accès
-  vers l'administration sont hors service ; la pharmacie est verrouillée.
+  vers l'administration sont hors service ; la pharmacie est verrouillée. Les
+  portes des zones accessibles sont fermées mais non verrouillées : le joueur
+  peut les ouvrir. « Fermée » ne signifie pas « verrouillée ».
 - **Attente** : trouver un premier fusible et un panneau de triage indiquant
   l'ordre de trois symboles distincts. Associer une forme à chaque couleur
   pour que l'indice ne dépende pas uniquement de la perception des couleurs.
@@ -93,14 +94,16 @@ indice et les éléments interactifs qui se confondent avec les décors.
 | `01_EXTERIEUR/VUE_GLOBALE/EXT_global_04_droite.jpg` | Proposition demandée comme vue de droite. | Ambiance uniquement : la façade ressemble à une façade longue, pas à une élévation latérale validée. |
 | `01_EXTERIEUR/VUE_GLOBALE/EXT_global_05_dessus.jpg` | Vue aérienne haute montrant la toiture. | Étude de la toiture ; la caméra est inclinée, ce n'est pas un plan vertical. |
 | `01_EXTERIEUR/VUE_GLOBALE/EXT_global_06_perspective.jpg` | Proposition de vue aérienne oblique du complexe, avec toiture et héliport. | Point de départ extérieur ; angle approximatif, pas une vue mesurée. |
-| `V2_REPRISE/02_REZ_DE_CHAUSSEE/VUE_GLOBALE/RDC_global_05_dessus.jpg` | Proposition de coupe aérienne du rez-de-chaussée avec hall, attente, urgences et pharmacie. | Base indicative pour leur disposition, à adapter au parcours de jeu. |
+| `V2_REPRISE/02_REZ_DE_CHAUSSEE/VUE_GLOBALE/RDC_global_01_avant.jpg` à `RDC_global_06_perspective.jpg` | Six propositions de coupes aériennes du rez-de-chaussée. | Études d'ensemble indicatives ; les angles sont majoritairement obliques et certaines salles changent de forme ou de place entre images. |
 
 Dans `V2_REPRISE/02_REZ_DE_CHAUSSEE`, les fichiers `RDC_hall_01_avant.jpg`
 à `RDC_hall_06_perspective.jpg` montrent les six angles proposés pour le hall ;
 les fichiers `RDC_attente_01_avant.jpg` à `RDC_attente_06_perspective.jpg`
-montrent ceux de la salle d'attente. `RDC_urgences_06_perspective.jpg` et
-`RDC_pharmacie_06_perspective.jpg` sont les premières perspectives de ces
-pièces. Les vues de dessus V2 sont obliques et non des plans cotés.
+montrent ceux de la salle d'attente. De même, les séries
+`RDC_urgences_01_avant.jpg` à `RDC_urgences_06_perspective.jpg` et
+`RDC_pharmacie_01_avant.jpg` à `RDC_pharmacie_06_perspective.jpg` présentent
+ces deux pièces. Les vues de dessus V2 sont obliques et non des plans cotés ;
+certaines vues latérales sont également des perspectives.
 Les variantes `RDC_hall_07_escape.jpg`, `RDC_attente_07_escape.jpg`,
 `RDC_urgences_07_escape.jpg` et `RDC_pharmacie_07_escape.jpg`, dans leurs
 dossiers respectifs, proposent des éléments de la boucle d'escape room.
@@ -127,12 +130,15 @@ Les variantes détaillées peuvent modifier certains accessoires par rapport aux
 autres angles. Les images générées séparément ne constituent pas une géométrie
 garantie : comparer fenêtres, portes, mobilier, colonnes et dimensions dans une
 maquette avant de les considérer comme définitifs. Les vues d'ensemble du
-rez-de-chaussée sont également à produire.
+rez-de-chaussée de cette première série restent à produire.
 
 `RDC_REFERENCES_PROVISOIRES.zip` contient les images actuellement disponibles
 du rez-de-chaussée, organisées par pièce. C'est un lot de test incomplet, et
 non une validation finale de l'étage. Les autres étages seront fournis
 séparément, chacun dans son propre ZIP.
+`RDC_V2_ESCAPE_PROVISOIRE.zip` contient la reprise V2 du rez-de-chaussée, avec
+ses portes de circulation représentées fermées. Les références originales et
+la première série restent inchangées.
 
 Conserver les originaux intacts. Ne pas attribuer arbitrairement une pièce ou
 un étage aux images originales lorsque cette information n'est pas visible.
@@ -167,7 +173,9 @@ cohérentes et mesurées : les côtés, le dessus, les étages et les dégâts d
 
 Éviter de transformer le bâtiment en laboratoire futuriste propre, en château
 gothique ou en ruine totalement effondrée. Éviter les variations de style et de
-matériaux entre les pièces.
+matériaux entre les pièces. Dans les nouvelles références, représenter les
+portes de circulation fermées, sans les murer ni les barricader ; elles restent
+ouvrables en jeu selon la progression.
 
 ## 4. Organisation des dossiers
 
