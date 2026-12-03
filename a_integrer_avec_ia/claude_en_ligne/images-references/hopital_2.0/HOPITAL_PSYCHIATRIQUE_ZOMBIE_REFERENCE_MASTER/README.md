@@ -5,9 +5,10 @@
 Ce dossier est une **base de travail incomplète**. Il contient les quatre images
 originales de l'archive, six propositions extérieures et deux séries de vues du
 rez-de-chaussée. La première série n'a pas de vue gauche des urgences, car sa
-génération a expiré ; la reprise V2 en contient une proposition. Les plans et
-les images des autres étages restent à produire. Les vues déjà produites doivent
-être vérifiées et harmonisées avant utilisation comme modèle commun.
+génération a expiré ; la reprise V2 en contient une proposition. Une première
+série de concepts pour l'étage administratif a été commencée ; les autres
+niveaux et les plans techniques restent à produire. Les vues déjà produites
+doivent être vérifiées et harmonisées avant utilisation comme modèle commun.
 
 Les images de référence ne sont pas des relevés architecturaux. Elles ne
 permettent pas de connaître les dimensions réelles, les plans de tous les
@@ -16,14 +17,61 @@ ci-dessous sont donc des **hypothèses de conception**, à valider pendant la
 modélisation. Les images générées sont des concepts visuels, pas des plans
 cotés ni une garantie de géométrie identique entre les vues.
 
+### Textures du rez-de-chaussée et de l'extérieur
+
+Le dossier `texture/` contient douze matériaux inspirés des images du projet.
+Pour chacun : une couleur et des cartes normale, rugosité et occlusion
+ambiantes estimées. Les planches `planche_textures_couleur.jpg` et
+`planche_textures_complete.jpg` permettent de les comparer d'un coup d'œil ;
+utiliser les fichiers individuels pour les matériaux 3D. Le dossier contient
+aussi les images sources, des extraits de comparaison et un README détaillant
+les noms, les limites et le branchement des cartes.
+
+Les couleurs sont générées et ne reproduisent pas exactement les photos.
+Les cartes PBR sont déduites de la couleur, non mesurées ; elles doivent être
+vérifiées et retravaillées pour le rendu final. Les images 2048 × 2048 sont
+agrandies et leur répétition sans raccord n'est pas garantie.
+
 ### Reprise V2 et escape room
 
 `V2_REPRISE/02_REZ_DE_CHAUSSEE` est une nouvelle série séparée de la première,
 qui reste conservée. Elle contient six propositions de vues d'ensemble du
 rez-de-chaussée et six vues pour chacune des quatre pièces : hall, attente,
 urgences et pharmacie. Chaque pièce dispose aussi d'une variante `07_escape` ;
-deux vues de détail illustrent les indices de l'attente et des urgences. Les
-autres étages de cette reprise restent à créer.
+deux vues de détail illustrent les indices de l'attente et des urgences. Le
+premier étage administratif est commencé ; les autres niveaux restent à créer.
+
+### Début de l'étage 1 administratif
+
+Dans `V2_REPRISE/03_ETAGE_1_ADMINISTRATION` :
+
+| Dossier | Image existante | Contenu |
+| --- | --- | --- |
+| `VUE_GLOBALE` | `E01_global_05_dessus.jpg` | Proposition d'étage étendu, couloir, bureaux, archives, salle informatique, escaliers et noyau d'ascenseurs. |
+| `BUREAU_DIRECTEUR` | `E01_directeur_06_perspective.jpg` | Bureau du directeur, dossiers, mobilier et porte fermée. |
+| `ARCHIVES` | `E01_archives_06_perspective.jpg` | Grande salle de rayonnages, catalogue et documents. |
+| `SALLE_INFORMATIQUE` | `E01_informatique_06_perspective.jpg` | Baies informatiques, câblage et poste de travail. |
+| `HALL_ASCENSEURS` | `E01_ascenseurs_01_avant.jpg`, `E01_ascenseurs_07_cabine.jpg` | Façade de deux ascenseurs fermés et proposition d'intérieur de cabine. |
+| `COULOIR_PRINCIPAL` | `E01_couloir_06_perspective.jpg` | Couloir, portes et accès aux ascenseurs. |
+| `BUREAUX_ADMINISTRATIFS` | `E01_bureaux_06_perspective.jpg` | Bureaux du personnel et équipements administratifs. |
+| `SALLE_REUNION` | `E01_reunion_06_perspective.jpg` | Salle de réunion, table, chaises et accès fermé. |
+
+`V2_REPRISE/10_COUPE_BATIMENT/BATTERIE_ASCENSEURS/BAT_ascenseurs_01_coupe.jpg`
+illustre une coupe **conceptuelle** de deux gaines reliant deux niveaux.
+Les six angles par pièce et par zone ne sont pas encore disponibles pour cet
+étage. La vue globale est oblique et les différentes images présentent des
+variations de disposition : elles ne constituent pas une maquette vérifiée.
+
+Pour la future intégration des ascenseurs dans le jeu, réserver deux gaines
+verticales au même emplacement sur chaque niveau, ainsi qu'un palier accessible
+et des portes de cabine et de palier distinctes. Définir les dimensions et les
+coordonnées dans un graybox commun, vérifier le passage des personnages et
+fauteuils, et prévoir les états d'appel, de déplacement, d'arrêt et d'ouverture
+des portes. En coopération, synchroniser la cabine, les portes et les joueurs.
+Les inscriptions et nombres générés sur les boutons et afficheurs ne sont pas
+une liste fiable d'étages : les remplacer dans les objets du jeu. Ces images ne
+contiennent aucun ascenseur fonctionnel et ne constituent pas des plans de
+construction réels.
 
 La nouvelle proposition sert de point de départ à un **escape room géant** :
 les espaces accueilleront des énigmes intégrées aux équipements de l'hôpital, des
@@ -195,7 +243,7 @@ sans y placer d'images appartenant à un autre étage.
 | `07_SOUS_SOL` | `MORGUE`, `GENERATEURS`, `TUNNEL_SERVICE`, `RESERVOIR_EAU`. |
 | `08_ZONES_SPECIALES` | `CHAPELLE_ABANDONNEE`, `CAFETERIA`, `SALLE_SPORT_THERAPEUTIQUE`, `BIBLIOTHEQUE_PSYCHIATRIQUE`, `CENTRE_COMMANDEMENT_SURVIVANTS`. |
 | `09_PLANS_ARCHITECTURAUX` | Plans des six niveaux ; aucun plan présent. |
-| `10_COUPE_BATIMENT` | Coupes du bâtiment et circulations verticales ; aucune coupe présente. |
+| `10_COUPE_BATIMENT` | Coupes du bâtiment et circulations verticales ; une coupe conceptuelle des ascenseurs est présente dans `V2_REPRISE`. |
 | `11_TOIT_HELIPORT` | Toiture, héliport, accès et équipements ; aucune image présente. |
 | `12_VUES_TECHNIQUES_3D` | Vues orthographiques, axonométries et vues éclatées ; aucune image présente. |
 
@@ -280,8 +328,8 @@ avec précision des images d'origine.
 - Prévoir un couloir principal d'environ 3 m et vérifier le passage des
   brancards. Épaisseur des dalles, hauteur libre, escaliers et façades doivent
   être modélisés séparément et vérifiés dans la maquette.
-- Installer deux cages d'escalier aux extrémités et un noyau d'ascenseur proche
-  du centre, alignés verticalement. Prévoir un accès de service au sous-sol et
+- Installer deux cages d'escalier aux extrémités et un noyau de deux gaines
+  d'ascenseurs proche du centre, alignés verticalement. Prévoir un accès de service au sous-sol et
   un accès sécurisé au toit. La position définitive doit être établie sur les
   plans, puis conservée à chaque étage.
 - Les zones effondrées restent localisées. Les ruptures de dalle, les murs
