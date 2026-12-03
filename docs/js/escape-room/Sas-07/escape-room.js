@@ -25,15 +25,17 @@ Object.assign(window, {
   RoundedBoxGeometry,
   CL
 });
-// Complexe Z-17 : modules chargés à l’entrée du complexe
+// Niveaux Z-17 (Gate 4 + bunker, puis complexe) : modules chargés au lancement
 window.loadZ17Lib = async () => {
-  const [scn, draco, bvh, utils] = await Promise.all([
+  const [scn, draco, bvh, utils, gltf, doors] = await Promise.all([
     import('./z17/z17_scene.js'),
     import('three/addons/loaders/DRACOLoader.js'),
     import('three-mesh-bvh'),
-    import('three/addons/utils/BufferGeometryUtils.js')
+    import('three/addons/utils/BufferGeometryUtils.js'),
+    import('three/addons/loaders/GLTFLoader.js'),
+    import('./z17/z17_autodoors.js')
   ]);
-  return { loadZ17: scn.loadZ17, DRACOLoader: draco.DRACOLoader, MeshBVH: bvh.MeshBVH, mergeGeometries: utils.mergeGeometries };
+  return { loadZ17: scn.loadZ17, DRACOLoader: draco.DRACOLoader, MeshBVH: bvh.MeshBVH, mergeGeometries: utils.mergeGeometries, GLTFLoader: gltf.GLTFLoader, AutoDoors: doors.AutoDoors };
 };
 
 const loading = document.getElementById('game-loading');
@@ -61,6 +63,7 @@ export const FICHIERS = [
   '05-objets-interactifs.js',
   '07-complexe-z17.js', // complexe Z-17
   '07b-quetes-z17.js', // parcours de quêtes du complexe
+  '07c-monde-z17.js', // niveau de départ : Gate 4 + bunker (avant le complexe)
   '08-camera.js',
   '09-son.js',
   '10-controles.js',

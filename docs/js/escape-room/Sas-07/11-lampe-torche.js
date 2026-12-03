@@ -72,7 +72,7 @@ function updateFlash(dt, t) {
 }
 function renderInv() {
   /* inventaire */ const e = document.getElementById('inv'),
-    it = [State.book && 'Carnet de mission', ...Z17W.invList()].filter(Boolean);
+    it = [State.book && 'Carnet de mission', ...MONDE.invList(), ...Z17W.invList()].filter(Boolean);
   INV_LAST = it;
   e.style.display = it.length ? 'block' : 'none';
   e.textContent = '🎒 ' + TEXTS.ui.inventory + ' · ' + it.length + ' — ' + (TOUCH ? 'touchez' : 'H');

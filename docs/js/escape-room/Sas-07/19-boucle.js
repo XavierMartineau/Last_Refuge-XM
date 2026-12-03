@@ -75,6 +75,7 @@ function loop() {
     }
   }
   updateControls(dt, t);
+  MONDE.update(dt, t);
   Z17W.update(dt, t);
   applyRig(t);
   avatarFrame(dt, t);

@@ -113,7 +113,7 @@ if (TOUCH) {
   );
 }
 
-const objectiveNow = () => Z17W.objective();
+const objectiveNow = () => LVL().objective();
 let z17Walked = false;
 let walkD = 0,
   stepD = 0,
@@ -156,10 +156,11 @@ function updateControls(dt, t) {
         dz = (-cy * f - sy * s) * sp,
         ox = rig.pos.x,
         oz = rig.pos.z;
-      if (Z17W.active) {
-        Z17W.walk(dx, dz, dt); // collisions 3D, marches, passerelles
+      const W = LVL();
+      if (W.active) {
+        W.walk(dx, dz, dt); // collisions 3D, marches, passerelles
         z17Walked = true;
-        const fp = Z17W.feet();
+        const fp = W.feet();
         rig.pos.x = fp.x;
         rig.pos.z = fp.z;
       }
@@ -177,10 +178,11 @@ function updateControls(dt, t) {
   }
   rig.moving = moving;
   rig.dip += ((State.crouch ? 1.6 - Wk.crouchEye : 0) - rig.dip) * Math.min(1, dt * 10);
-  if (Z17W.active) {
-    if (!z17Walked) Z17W.walk(0, 0, dt); // gravité même à l’arrêt
+  const W = LVL();
+  if (W.active) {
+    if (!z17Walked) W.walk(0, 0, dt); // gravité même à l’arrêt
     z17Walked = false;
-    rig.pos.y = Z17W.eyeY(rig.dip, dt);
+    rig.pos.y = W.eyeY(rig.dip, dt);
   }
   rig.bob = Wk.bob
     ? (rig.bob || 0) * 0.8 + (moving ? Math.sin(walkD * Wk.bobSpeed) * Wk.bobAmount : 0) * 0.2

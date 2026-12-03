@@ -76,6 +76,7 @@ function takeNearest() {
   if (!o || o.userData.actionType !== 'pickup' || onZoomCooldown(o)) return;
   if (!inReach(o)) return tooFar();
   actObj = o;
+  if (o.userData.monde) return MONDE.use(o); // objet de la Gate 4 / du bunker
   if (o.userData.z17 || o.userData.z17Level) return Z17W.use(o); // objet du complexe Z-17
   (Actions.handlers[o.userData.id] || (() => {}))(o);
 }
@@ -98,6 +99,10 @@ function click(e) {
     return;
   }
   if (!inReach(o)) return tooFar();
+  if (o.userData.monde) {
+    actObj = o;
+    return MONDE.use(o); // objet de la Gate 4 / du bunker
+  }
   if ((o.userData.z17 || o.userData.z17Level) && o.userData.actionType !== 'pickup') {
     actObj = o;
     return Z17W.use(o); // objet du complexe Z-17

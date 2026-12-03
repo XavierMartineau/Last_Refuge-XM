@@ -478,7 +478,7 @@ const SND = (() => {
     };
   });
   function moodNow() {
-    return Z17W.musicMood();
+    return LVL().musicMood();
   }
   function musicTick(t, n) {
     if (sfxBus) sfxBus.gain.setTargetAtTime(SOUND.sfx, n, 0.1);

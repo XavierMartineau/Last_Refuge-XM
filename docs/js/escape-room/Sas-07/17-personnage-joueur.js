@@ -172,11 +172,11 @@ function applyRig(t) {
     AV.lt = t;
     const fl = rig.pos.y - 1.6 + rig.dip;
     let k = 1;
-    if (Z17W.active) {
+    if (LVL().active) {
       // complexe Z-17 : la caméra s’arrête devant le premier obstacle (géométrie 3D de la carte)
       _camFrom.set(rig.pos.x, hy, rig.pos.z);
       _camTo.set(rig.pos.x + cy * AV.shoulder + sy * cp * AV.dist, hy - sp * AV.dist, rig.pos.z - sy * AV.shoulder + cy * cp * AV.dist);
-      k = Z17W.cameraFree(_camFrom, _camTo);
+      k = LVL().cameraFree(_camFrom, _camTo);
     }
     AV.k = AV.k === undefined ? k : k < AV.k ? k : AV.k + (k - AV.k) * Math.min(1, dtc * 3); // se rapproche vite d'un mur, revient doucement
     const d = AV.dist * AV.k,

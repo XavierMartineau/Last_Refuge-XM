@@ -20,9 +20,11 @@ const DEV = (function () {
     paint();
   };
   const A = {
-    tp: () => Z17W.toStart(),
-    mech: () => Z17W.devUnlockAll(), // boîtiers alimentés, verrous ouverts, quêtes résolues
-    door: () => Z17W.devOpenExit() // grande porte de sortie
+    tp: () => LVL().toStart(),
+    // Gate 4 : ouvre le porte-coffre · complexe : boîtiers alimentés, verrous ouverts, quêtes résolues
+    mech: () => (MONDE.active ? MONDE.devOpen() : Z17W.devUnlockAll()),
+    // Gate 4 : passe au complexe · complexe : ouvre la grande porte de sortie
+    door: () => (MONDE.active ? MONDE.toComplex() : Z17W.devOpenExit())
   };
   // — Interface —
   const css = document.createElement('style');
@@ -90,8 +92,8 @@ const DEV = (function () {
     const h =
       '<header><b>DEV MODE</b><span>secteur ' +
       State.room +
-      '</span><button data-a="close" style="padding:2px 8px">×</button></header><div class="body"><h6>COMPLEXE Z-17</h6><div class="g">' +
-      '<button class="full" data-a="mech">⚡ Tout débloquer</button><button data-a="tp">Revenir au départ</button><button data-a="door">Ouvrir la sortie</button></div>';
+      '</span><button data-a="close" style="padding:2px 8px">×</button></header><div class="body"><h6>' + (MONDE.active ? 'GATE 4 · BUNKER' : 'COMPLEXE Z-17') + '</h6><div class="g">' +
+      '<button class="full" data-a="mech">⚡ ' + (MONDE.active ? 'Ouvrir le porte-coffre' : 'Tout débloquer') + '</button><button data-a="tp">Revenir au départ</button><button data-a="door">' + (MONDE.active ? 'Aller au complexe Z-17' : 'Ouvrir la sortie') + '</button></div>';
     p.innerHTML = h + '</div>';
     p.querySelector('.body').scrollTop = sc;
   }
@@ -171,7 +173,7 @@ window.prepareSas07 = async (progress) => {
   modalOpen = true;
   progress('Préparation du personnage…');
   await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
-  await Z17W.enter(); // le jeu commence dans le complexe Z-17
+  await MONDE.enter(); // le jeu commence à la Gate 4 (le bunker mène ensuite au complexe Z-17)
   document.getElementById('game-loading').hidden = false;
   modalOpen = true;
   applyRig(0);
