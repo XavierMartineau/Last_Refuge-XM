@@ -1,3 +1,4 @@
+/* Préférences historiques des menus : la console les synchronise avec lastrefuge.reglages. */
 (() => {
   const storageKey = "afterlock.preferences";
   const defaults = Object.freeze({

@@ -46,6 +46,18 @@
       case 'viewDistance':
         setViewDistance(v);
         break;
+      case 'textureSize':
+        perf.textureSize = v;
+        applyTextureQuality();
+        break;
+      case 'renderScale':
+        perf.renderScale = v;
+        perfApply();
+        break;
+      case 'bloom':
+        if (perf.lowEnd) perf.beforeLowEnd.bloom = !!v;
+        else bloom.enabled = !!v;
+        break;
       case 'shadows':
         if (perf.lowEnd) perf.beforeLowEnd.shadows = !!v;
         else renderer.shadowMap.enabled = !!v;
@@ -70,6 +82,11 @@
           } catch (e) {}
         }
     }
+  }
+  function applyGraphics(values) {
+    setLowEndMode(false);
+    ['textureSize', 'renderScale', 'bloom', 'shadows', 'viewDistance'].forEach((key) => apply(key, values[key]));
+    setLowEndMode(values.lowEnd || GPU_INFO.software);
   }
   Object.keys(S)
     .filter((k) => k.startsWith('kb_'))
@@ -103,7 +120,8 @@
         });
     });
   }
-  setLowEndMode(S.lowEnd || GPU_INFO.software);
+  if (R) applyGraphics(S);
+  else setLowEndMode(GPU_INFO.software);
   if (GPU_INFO.software && !S.lowEnd)
     gameTimeout(() => say('Le navigateur n’utilise pas la carte graphique : le mode PC peu puissant est activé. Activez l’accélération matérielle dans les paramètres du navigateur pour de meilleures performances.', 9000), 1500);
   // durée d’affichage des messages
@@ -115,6 +133,25 @@
   }
 
   /* ---------- menu Échap : console de réglages plein écran ---------- */
+  function startBenchmark() {
+    if (performanceTest.active) {
+      say('Le test de performance est déjà en cours.', 5000);
+      return;
+    }
+    performanceTestStart((fps) => {
+      S = R.adjustedValues(R.load(), fps, GPU_INFO.software);
+      const stored = R.save(S);
+      applyGraphics(S);
+      if (ui && stored) ui.refresh();
+      const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
+      say(stored
+        ? t('Test terminé : {fps} FPS en moyenne. Preset ajusté enregistré.').replace('{fps}', Math.round(fps))
+        : t('Test terminé, mais impossible d’enregistrer le preset ajusté.'), 9000);
+    });
+    const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
+    say(t('Test graphique : jouez pendant deux minutes. Le test se met en pause dans les menus.'), 7000);
+  }
+  window.startGraphicsBenchmark = startBenchmark;
   let ui = null;
   if (R && menuEl) {
     menuEl.classList.add('rg-host');
@@ -157,27 +194,13 @@
       isOpen: menuOn,
       onBack: () => $g('menuok').click(),
       onBenchmark: () => {
-        performanceTestStart((fps) => {
-          S = R.load();
-          if (fps < 45 || GPU_INFO.software) {
-            S.lowEnd = true;
-            S.viewDistance = Math.min(S.viewDistance, 60);
-          } else if (fps < 55) {
-            S.viewDistance = Math.min(S.viewDistance, 120);
-          }
-          R.save(S);
-          apply('viewDistance', S.viewDistance);
-          apply('lowEnd', S.lowEnd || GPU_INFO.software);
-          const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
-          say(t('Test terminé : {fps} FPS en moyenne. Réglages adaptés si nécessaire.').replace('{fps}', Math.round(fps)), 9000);
-        });
+        startBenchmark();
         $g('menuok').click();
-        const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
-        say(t('Test graphique : jouez pendant deux minutes. Le test se met en pause dans les menus.'), 7000);
       },
       onChange: (id, v, all) => {
         S = all;
-        apply(id, v);
+        if (id === 'graphicsPreset') applyGraphics(all);
+        else apply(id, v);
       }
     });
     ui.setTab('partie');

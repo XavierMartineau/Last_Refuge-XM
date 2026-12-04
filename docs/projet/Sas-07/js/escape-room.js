@@ -136,6 +136,12 @@ loading.hidden = true;
 window.removeEventListener('keydown', blockGameKeys, true);
 window.removeEventListener('keyup', blockGameKeys, true);
 window.startSas07();
+const currentUrl = new URL(location.href);
+if (currentUrl.searchParams.get('benchmark') === '1') {
+  currentUrl.searchParams.delete('benchmark');
+  history.replaceState(history.state, '', currentUrl.href);
+  window.startGraphicsBenchmark();
+}
 document.documentElement.dataset.ready = '1';
 } catch (error) {
   console.error('Chargement du jeu impossible :', error);

@@ -63,8 +63,6 @@ function loop() {
     applyRig(clock.elapsedTime);
     avatarFrame(0, clock.elapsedTime);
     renderGame();
-    if (modalOpen) performanceTestPause();
-    else performanceTestFrame(delta);
     updateFps(delta);
     return;
   }
@@ -96,6 +94,9 @@ function loop() {
     if (document.body.classList.contains('zoom') !== (sh === 'block')) document.body.classList.toggle('zoom', sh === 'block');
   }
   renderGame();
+  // Mesurer uniquement les images de jeu actif, sans inclure les transitions de pause.
+  if (modalOpen) performanceTestPause();
+  else performanceTestFrame(delta);
   updateFps(delta);
 }
 /* ── Quitter l’escape room : confirmation puis retour à l’accueil ── */

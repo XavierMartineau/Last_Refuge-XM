@@ -1,3 +1,4 @@
+/* Le script appelant fournit data-page et data-source ; les clés data-content doivent exister dans le JSON. */
 (() => {
   const script = document.currentScript;
   const page = script.dataset.page;

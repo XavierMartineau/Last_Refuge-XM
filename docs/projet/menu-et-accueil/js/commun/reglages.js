@@ -64,6 +64,16 @@
           desc: "Angle de vue de la caméra dans l’escape room. Plus la valeur est grande, plus on voit large, mais les objets paraissent plus petits." }
       ]},
       { title: "Graphismes", rows: [
+        { id: "graphicsPreset", label: "Profil graphique", type: "choice", def: "custom",
+          options: [["custom", "Personnalisé"], ["high", "Haut"], ["normal", "Normal"], ["low", "Faible"], ["potato", "Potato PC"], ["adjusted", "Preset ajusté"]], scope: "jeu",
+          desc: "Choisissez un profil ou modifiez les réglages individuellement. Le preset ajusté est disponible après le test de performance." },
+        { id: "textureSize", label: "Taille maximale des textures", type: "choice", def: 0,
+          options: [[512, "512 px"], [1024, "1024 px"], [2048, "2048 px"], [4096, "4096 px"], [0, "Originale"]], scope: "jeu",
+          desc: "Limite la taille des textures de la scène chargée. Les fichiers officiels ne sont pas modifiés ; certaines textures techniques ne peuvent pas être redimensionnées." },
+        { id: "renderScale", label: "Résolution de rendu maximale", type: "slider", def: 100, min: 50, max: 150, step: 10, format: pct, scope: "jeu",
+          desc: "Limite la résolution de rendu 3D. Le moteur peut encore la réduire automatiquement si le jeu ralentit." },
+        { id: "bloom", label: "Halo lumineux", type: "choice", def: true, options: [[false, "Non"], [true, "Oui"]], scope: "jeu",
+          desc: "Active le halo autour des lumières. Le désactiver peut améliorer les performances." },
         { id: "brightness", label: "Luminosité", type: "slider", def: 100, min: 60, max: 150, step: 5, format: pct, scope: "jeu",
           desc: "Exposition générale de la scène 3D. Augmentez-la si les couloirs du bunker sont trop sombres sur votre écran." },
         { id: "shadows", label: "Ombres", type: "choice", def: true, options: [[false, "Non"], [true, "Oui"]], scope: "jeu",
@@ -177,6 +187,26 @@
 
   const allRows = () => TABS.flatMap((t) => t.sections.flatMap((s) => s.rows)).filter((r) => r.id);
   const defaults = () => Object.fromEntries(allRows().map((r) => [r.id, r.def]));
+  const graphicsKeys = ["textureSize", "renderScale", "bloom", "shadows", "viewDistance", "lowEnd"];
+  const presets = {
+    high: { textureSize: 4096, renderScale: 150, bloom: true, shadows: true, viewDistance: 420, lowEnd: false },
+    normal: { textureSize: 2048, renderScale: 100, bloom: true, shadows: true, viewDistance: 180, lowEnd: false },
+    low: { textureSize: 1024, renderScale: 80, bloom: false, shadows: false, viewDistance: 120, lowEnd: false },
+    potato: { textureSize: 512, renderScale: 50, bloom: false, shadows: false, viewDistance: 60, lowEnd: true }
+  };
+  function adjustedValues(values, fps, software) {
+    const level = software || fps < 30 ? presets.potato : fps < 45 ? presets.low : fps < 55 ? presets.normal : null;
+    const result = Object.fromEntries(graphicsKeys.map((key) => [key, values[key]]));
+    if (level) {
+      result.textureSize = Math.min(result.textureSize || Infinity, level.textureSize);
+      result.renderScale = Math.min(result.renderScale, level.renderScale);
+      result.viewDistance = Math.min(result.viewDistance, level.viewDistance);
+      result.shadows = result.shadows && level.shadows;
+      result.bloom = result.bloom && level.bloom;
+      result.lowEnd = result.lowEnd || level.lowEnd;
+    }
+    return { ...values, ...result, graphicsPreset: "adjusted", adjustedGraphics: result };
+  }
 
   function load() {
     let saved = {};
@@ -193,9 +223,12 @@
   }
 
   function save(values) {
-    try { localStorage.setItem(KEY, JSON.stringify(values)); } catch (e) { /* stockage indisponible */ }
+    let stored = true;
+    try { localStorage.setItem(KEY, JSON.stringify(values)); }
+    catch (e) { stored = false; console.error("Impossible d’enregistrer les réglages.", e); }
     if (window.afterlockPreferences) window.afterlockPreferences.save({ motion: values.motion, sound: values.sound, contrast: values.contrast });
     dispatchEvent(new Event("lastrefuge-reglages"));
+    return stored;
   }
 
   /* ---------- planches de test du mode daltonien (générées, mises en cache) ---------- */
@@ -261,10 +294,12 @@
   function mount(host, opts = {}) {
     const context = opts.context || "site";
     const tabs = TABS.map((t) => ({ ...t, sections: t.sections.map((s) => ({ ...s, rows: s.rows.slice() })) })).concat(opts.extraTabs || []);
-    if (context === "jeu" && opts.onBenchmark) {
+    if (opts.onBenchmark) {
       tabs.find((t) => t.id === "affichage").sections.find((s) => s.title === "Graphismes").rows.push({
         type: "action", label: "Tester les paramètres", button: "Démarrer · 2 min",
-        desc: "Mesure les images par seconde pendant deux minutes de jeu actif, puis adapte automatiquement les réglages. Le test se met en pause dans les menus ou si l’onglet est masqué.",
+        desc: context === "site"
+          ? "Ouvre le Sas 07 et mesure les images par seconde pendant deux minutes de jeu actif. Déplacez-vous pendant le test ; il se met en pause dans les menus ou si l’onglet est masqué."
+          : "Mesure les images par seconde pendant deux minutes de jeu actif, puis adapte automatiquement les réglages. Le test se met en pause dans les menus ou si l’onglet est masqué.",
         run: opts.onBenchmark
       });
     }
@@ -455,16 +490,29 @@
     let savedTimer;
     function setValue(row, value) {
       if (row.disabled) return;
+      const previousPreset = values.graphicsPreset;
       values = { ...values, [row.id]: value };
-      save(values);
+      if (row.id === "graphicsPreset") {
+        const preset = value === "adjusted" ? values.adjustedGraphics : presets[value];
+        if (value === "adjusted" && !preset) {
+          values.graphicsPreset = previousPreset;
+          $(".rg-saved").textContent = "Lancez d’abord le test de performance.";
+          renderList();
+          return;
+        }
+        if (preset) graphicsKeys.forEach((key) => { values[key] = preset[key]; });
+      } else if (graphicsKeys.includes(row.id)) {
+        values.graphicsPreset = "custom";
+      }
+      const stored = save(values);
       renderList();
       if (opts.onChange) opts.onChange(row.id, value, values);
       if (row.id === "padModel") dispatchEvent(new CustomEvent("lastrefuge-padmodel", { detail: value }));
-      flashSaved();
+      flashSaved(stored);
     }
-    function flashSaved() {
+    function flashSaved(stored = true) {
       const s = $(".rg-saved");
-      s.textContent = "✔ Enregistré";
+      s.textContent = stored ? "✔ Enregistré" : "Impossible d’enregistrer les réglages.";
       clearTimeout(savedTimer);
       savedTimer = setTimeout(() => { s.textContent = ""; }, 1400);
     }
@@ -661,5 +709,5 @@
     return keyLabel([].concat(v || [])[0]);
   }
 
-  window.LastRefugeReglages = { mount, load, save, defaults, TABS, keyLabel, actionKey };
+  window.LastRefugeReglages = { mount, load, save, defaults, TABS, keyLabel, actionKey, graphicsKeys, adjustedValues };
 })();

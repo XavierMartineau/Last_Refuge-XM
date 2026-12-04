@@ -1,3 +1,4 @@
+/* La page héberge la console commune ; le test est effectué dans la scène réelle du Sas 07. */
 (() => {
   const root = document.documentElement;
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -21,6 +22,7 @@
     context: "site",
     backLabel: "Retour",
     onBack: close,
+    onBenchmark: () => { location.href = "../../../Sas-07/html/escape-room.html?benchmark=1"; },
     onChange: (_id, _value, values) => applyPreferences(values)
   });
   applyPreferences(ui.values());

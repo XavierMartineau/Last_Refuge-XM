@@ -129,6 +129,8 @@ const perf = {
   cool: 3000,
   cut: false,
   lowEnd: false,
+  textureSize: 0,
+  renderScale: 100,
   beforeLowEnd: null
 };
 const performanceTest = { active: false, elapsed: 0, frames: 0, skip: true, done: null };
@@ -159,7 +161,8 @@ function performanceTestFrame(delta) {
   }
 }
 const textureSources = new Map();
-function applyTextureQuality(low) {
+function applyTextureQuality() {
+  const limit = perf.lowEnd ? Math.min(perf.textureSize || Infinity, 512) : perf.textureSize;
   const textures = new Set();
   scene.traverse((object) => {
     for (const material of [].concat(object.material || []))
@@ -167,30 +170,34 @@ function applyTextureQuality(low) {
   });
   for (const texture of textures) {
     let sources = textureSources.get(texture);
-    if (low && !sources) {
+    if (!sources) {
       const image = texture.image;
       const drawable = image instanceof HTMLImageElement || image instanceof HTMLCanvasElement ||
         (typeof ImageBitmap !== 'undefined' && image instanceof ImageBitmap) ||
         (typeof OffscreenCanvas !== 'undefined' && image instanceof OffscreenCanvas);
       if (!drawable || texture.isRenderTargetTexture ||
-          !image.width || !image.height || Math.max(image.width, image.height) <= 512) continue;
-      const scale = 512 / Math.max(image.width, image.height);
+          !image.width || !image.height) continue;
+      sources = { original: texture.source, reduced: null, limit: 0 };
+      textureSources.set(texture, sources);
+    }
+    const image = sources.original.data;
+    const size = Math.max(image.width, image.height);
+    if (limit && size > limit && sources.limit !== limit) {
+      const scale = limit / size;
       const canvas = document.createElement('canvas');
       canvas.width = Math.max(1, Math.round(image.width * scale));
       canvas.height = Math.max(1, Math.round(image.height * scale));
       const context = canvas.getContext('2d');
       if (!context) throw new Error('Impossible de réduire les textures : canevas 2D indisponible.');
       context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      sources = { original: texture.source, reduced: new THREE.Source(canvas) };
-      textureSources.set(texture, sources);
+      sources.reduced = new THREE.Source(canvas);
+      sources.limit = limit;
     }
-    if (sources) {
-      const source = low ? sources.reduced : sources.original;
-      if (texture.source !== source) {
-        texture.source = source;
-        texture.dispose();
-        texture.needsUpdate = true;
-      }
+    const source = limit && size > limit ? sources.reduced : sources.original;
+    if (texture.source !== source) {
+      texture.source = source;
+      texture.dispose();
+      texture.needsUpdate = true;
     }
   }
 }
@@ -201,7 +208,7 @@ function setViewDistance(distance) {
   camera.updateProjectionMatrix();
 }
 function perfApply() {
-  const pr = perf.base * perf.s;
+  const pr = perf.base * (perf.renderScale / 100) * perf.s;
   renderer.setPixelRatio(pr);
   composer.setPixelRatio(pr);
   resize();
@@ -239,7 +246,7 @@ function setLowEndMode(enabled) {
     camera.far = previous.cameraFar;
     perf.beforeLowEnd = null;
   }
-  applyTextureQuality(enabled);
+  applyTextureQuality();
   camera.updateProjectionMatrix();
   scene.traverse((object) => {
     if (object.material) [].concat(object.material).forEach((material) => { material.needsUpdate = true; });

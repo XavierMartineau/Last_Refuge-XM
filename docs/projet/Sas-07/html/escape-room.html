@@ -16,12 +16,12 @@
 <link rel="stylesheet" href="../css/escape-room.css?v=20261204c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Share+Tech+Mono&display=swap">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.6/build/index.module.js"}}</script>
-<script src="../../menu-et-accueil/js/commun/langue.js?v=20261204c"></script>
+<script src="../../menu-et-accueil/js/commun/langue.js?v=20261204d"></script>
 <script src="../../menu-et-accueil/js/commun/preferences.js"></script>
-<script src="../../menu-et-accueil/js/commun/reglages.js?v=20261204c"></script>
+<script src="../../menu-et-accueil/js/commun/reglages.js?v=20261204d"></script>
 <script src="../../menu-et-accueil/js/commun/manette-menus.js?v=20261126a"></script>
 <script src="../js/rapport-crash.js?v=20261127a"></script>
-<script type="module" src="../js/escape-room.js?v=20261204c" onerror="document.getElementById('game-load-status').textContent='Chargement impossible. Vérifiez la connexion puis rechargez la page.';document.getElementById('game-load-retry').hidden=false;window.reportGameCrash(new Error('Impossible de charger le moteur 3D ou une de ses dépendances.'),'Chargement du moteur')"></script>
+<script type="module" src="../js/escape-room.js?v=20261204d" onerror="document.getElementById('game-load-status').textContent='Chargement impossible. Vérifiez la connexion puis rechargez la page.';document.getElementById('game-load-retry').hidden=false;window.reportGameCrash(new Error('Impossible de charger le moteur 3D ou une de ses dépendances.'),'Chargement du moteur')"></script>
 </head>
 <body>
 <div id="game-crash-notice" role="alert" hidden>
@@ -38,6 +38,7 @@
     <button id="game-load-retry" type="button" onclick="location.reload()" hidden>Réessayer</button>
   </div>
 </div>
+<!-- Ces identifiants sont utilisés par les scripts du Sas 07 et constituent leur interface avec le HUD. -->
 <div id="app"></div>
 <div class="hud" id="player-status" aria-label="État du personnage">
   <canvas id="player-portrait" width="128" height="128" role="img" aria-label="Portrait du personnage"></canvas>

@@ -173,10 +173,10 @@ window.prepareSas07 = async (progress) => {
   await MONDE.enter(progress);
   document.getElementById('game-loading').hidden = false;
   modalOpen = true;
-  if (perf.lowEnd) {
+  if (perf.lowEnd || perf.textureSize) {
     progress('Optimisation des textures pour le mode performance…');
     await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
-    applyTextureQuality(true);
+    applyTextureQuality();
   }
   applyRig(0);
   avatarFrame(0, 0);

@@ -36,8 +36,8 @@ Dans le créateur, « Continuer » déverrouille l’étape suivante ; les étap
 
 Le menu des réglages met la partie en pause : le temps, les animations et leurs délais reprennent à sa fermeture.
 
-**Options → Affichage → Mode performance** réduit la résolution et les textures, limite la distance visible à 60 m et désactive les ombres et le halo. La distance d’affichage est aussi réglable de 40 à 420 m ; en mode performance, elle reste plafonnée à 60 m. Désactiver le mode rétablit les réglages précédents.
-En jeu, **Affichage → Tester les paramètres** mesure les FPS pendant deux minutes de jeu actif puis réduit automatiquement les réglages si nécessaire. Le test se met en pause dans les menus et lorsque l’onglet est masqué ; il mesure les performances du jeu, pas toutes les caractéristiques du matériel. Il ne garantit pas une fluidité donnée.
+**Options → Affichage → Graphismes** propose les profils Personnalisé, Haut, Normal, Faible, Potato PC et Preset ajusté. Modifier un réglage individuel sélectionne Personnalisé. La taille maximale des textures redimensionne les images utilisables en mémoire sans modifier les fichiers officiels ; les textures techniques non redimensionnables restent intactes. La résolution maximale, le halo, les ombres et la distance sont également réglables. Le mode performance réduit davantage la résolution, limite les textures à 512 px et la distance à 60 m, et désactive les ombres et le halo ; le désactiver rétablit les réglages précédents.
+**Affichage → Tester les paramètres**, dans les options ou en jeu, mesure les FPS pendant deux minutes de jeu actif puis enregistre un **Preset ajusté**. Depuis les options, le bouton ouvre directement le Sas 07 ; déplacez-vous pour tester différentes zones. Le test se met en pause dans les menus et lorsque l’onglet est masqué. Il adapte les réglages selon les FPS observés sans les augmenter et ne garantit pas une fluidité donnée.
 Le compteur **FPS** s’affiche dès le lancement avec une indication de fluidité ; le bouton **FPS** en jeu ou **Échap → Partie → Compteur FPS** permet de le masquer temporairement.
 En cas d’erreur non gérée, d’échec de chargement ou de perte du contexte WebGL, le jeu tente de télécharger localement `crash.txt` avec les détails disponibles ; un lien permet de le télécharger si le navigateur bloque l’opération automatique. Vérifiez son contenu avant de le partager. Un arrêt complet du navigateur ou de la console ne permet pas de produire ce rapport.
 Le moteur demande au navigateur un GPU haute performance. Le choix du GPU reste toutefois contrôlé par le navigateur et le système.
@@ -77,7 +77,7 @@ Les fichiers du Sas 07 partagent la même portée : `escape-room.js` les lit dan
 
 L’interface vise les ordinateurs, tablettes et consoles dès 768 px de largeur ; les animations respectent le réglage « Animations » et la préférence système de réduction du mouvement.
 
-La documentation de conception se trouve dans [documentation/AFTERLOCK-ESCAPE-ROOM-XM.md](documentation/AFTERLOCK-ESCAPE-ROOM-XM.md).
+La documentation de conception se trouve dans [documentation/AFTERLOCK-ESCAPE-ROOM-XM.md](documentation/AFTERLOCK-ESCAPE-ROOM-XM.md). Le [guide des fichiers](documentation/GUIDE-FICHIERS.md) décrit les sources et leurs interactions.
 
 ## Crédits et références
 
