@@ -3,11 +3,14 @@
 > **Mise à jour des références — partie 01 :** les anciennes images des dossiers
 > `01_EXTERIEUR/VUE_GLOBALE/`, `02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL/` et
 > `V2_REPRISE/02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL/` ont été remplacées. Ces
-> dossiers contiennent maintenant trois vues extérieures (façade, site, côté),
-> une vue intérieure du hall et une coupe 3D conceptuelle du hall. Le tableau
+> dossiers contiennent maintenant six vues extérieures (façade, arrière, deux
+> côtés, site et toiture) et six vues du hall : cinq dans le premier dossier
+> du hall et une coupe 3D dans le dossier V2. Le tableau
 > maître d'origine est conservé. Les anciens noms de fichiers, inventaires et
 > nombres d'images cités plus bas pour ces trois dossiers sont historiques et
-> ne décrivent plus leur contenu actuel. Les images sont des concepts non cotés.
+> ne décrivent plus leur contenu actuel. Les images sont des concepts non cotés :
+> les angles, proportions et positions des éléments restent à harmoniser dans
+> une même maquette, et les vues de toiture ou de côté ne sont pas des plans.
 > Le hall est fermé par un plafond opaque, sans vue sur les étages supérieurs ;
 > le bâtiment conserve ses étages visibles depuis l'extérieur. Les dimensions
 > et consignes de la partie 01 sont dans `creation_zone_exterieur_01_interieur.txt`
