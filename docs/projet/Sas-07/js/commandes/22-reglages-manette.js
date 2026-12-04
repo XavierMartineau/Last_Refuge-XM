@@ -334,7 +334,7 @@
           // marche (stick gauche) + course en bascule (L3)
           const mag = Math.hypot(lx, ly);
           if (hit('sprint', 'L3')) sprint = !sprint;
-          if (mag < 0.2) sprint = false;
+          if (mag < 0.2 || sprintState.exhausted) sprint = false;
           setKey('forward', ly < -0.35);
           setKey('back', ly > 0.35);
           setKey('left', lx < -0.35);

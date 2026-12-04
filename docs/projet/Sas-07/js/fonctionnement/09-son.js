@@ -144,7 +144,8 @@ const SND = (() => {
     noiseBuf,
     on = SOUND.enabled,
     nextDrip = 0,
-    nextClank = 0;
+    nextClank = 0,
+    nextBreath = 0;
   const now = () => ctx.currentTime;
   function init() {
     if (ctx) return;
@@ -154,7 +155,10 @@ const SND = (() => {
     master = ctx.createGain();
     master.gain.value = on ? SOUND.master : 0;
     const comp = ctx.createDynamicsCompressor();
-    master.connect(comp);
+    const output = ctx.createGain();
+    output.gain.value = SOUND.outputGain;
+    master.connect(output);
+    output.connect(comp);
     comp.connect(ctx.destination);
     sfxBus = ctx.createGain();
     sfxBus.gain.value = SOUND.sfx;
@@ -741,6 +745,10 @@ const SND = (() => {
     if (!ctx || !on) return;
     const n = now();
     musicTick(t, n);
+    if (rig.sprinting && t >= nextBreath) {
+      noise(0.35, { type: 'bandpass', f: 700, f2: 1100, q: 0.7, vol: 0.13 });
+      nextBreath = t + 0.7;
+    } else if (!rig.sprinting) nextBreath = t;
     if (ctx && t > (SND._env || 0)) {
       // évènement d’ambiance du complexe
       const P = ['creak', 'wind', 'chain', 'slamfar'];

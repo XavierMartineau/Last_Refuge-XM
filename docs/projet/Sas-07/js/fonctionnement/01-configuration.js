@@ -81,8 +81,11 @@ const CONTROLS = {
   }, // regard haut/bas au clavier
   walk: {
     enabled: true, // false = pas de marche (regard et clic seulement)
-    speed: 2.0, // mètres par seconde
-    sprintMultiplier: 1.7, // multiplicateur quand on maintient Maj
+    speed: 1.5, // 0,75 fois l'ancienne vitesse de marche, en mètres par seconde
+    sprintMultiplier: 1.25, // multiplicateur de la vitesse de marche
+    sprintDuration: 15,
+    sprintRecoveryDelay: 3,
+    sprintRecoveryTime: 5,
     crouchEye: 0.85, // hauteur des yeux accroupi (debout = 1.6)
     crouchSpeed: 0.45, // multiplicateur de vitesse accroupi
     radius: 0.25, // « épaisseur » du joueur pour les collisions
@@ -119,6 +122,7 @@ const SOUND = {
   musicOn: true, // musicBoost = amplification globale de la musique (monter si encore trop faible)
   // musique : volume (0 à 1) et interrupteur
   master: 0.5,
+  outputGain: 1.15,
   sfx: 0.9,
   ambience: 0.8,
   reverb: 0.35,

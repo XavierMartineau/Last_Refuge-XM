@@ -42,6 +42,8 @@ Le compteur **FPS** s’affiche dès le lancement avec une indication de fluidit
 En cas d’erreur non gérée, d’échec de chargement ou de perte du contexte WebGL, le jeu tente de télécharger localement `crash.txt` avec les détails disponibles ; un lien permet de le télécharger si le navigateur bloque l’opération automatique. Vérifiez son contenu avant de le partager. Un arrêt complet du navigateur ou de la console ne permet pas de produire ce rapport.
 Le moteur demande au navigateur un GPU haute performance. Le choix du GPU reste toutefois contrôlé par le navigateur et le système.
 
+Dans le Sas 07, la marche est à 1,5 m/s et le sprint à 1,875 m/s. Maintenez Maj ou le bouton tactile de sprint, ou activez L3 à la manette : la barre d'endurance permet 15 secondes de course effective. Elle se recharge en 5 secondes après 3 secondes sans courir ; après épuisement, relâchez puis réactivez le sprint. La course immobile, contre un mur ou accroupi ne consomme pas d'endurance. Les pauses figent la barre. La respiration et les autres effets respectent les volumes et la coupure du son.
+
 Les menus proposent une ambiance sonore générée en direct. Si le navigateur bloque la lecture automatique, elle démarre à la première interaction. **Options → Audio → Ambiance des menus** permet de la couper ; les volumes général et musique s’appliquent également.
 
 Les réglages d’accessibilité proposent une correction ou une simulation des couleurs et une intensité ajustable. Les planches proposées sont des repères visuels, pas un test médical. Les coiffures longues se balancent pendant les mouvements du personnage ; cet effet est réduit avec la préférence de réduction des animations.

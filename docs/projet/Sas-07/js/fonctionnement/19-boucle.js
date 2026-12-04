@@ -7,7 +7,7 @@
 const clock = new THREE.Clock();
 const fpsToggle = document.getElementById('fps-toggle'),
   fpsValue = document.getElementById('fps-value');
-let fpsFrames = 0, fpsElapsed = 0, fpsSkip = true;
+let fpsFrames = 0, fpsElapsed = 0, fpsSkip = true, staminaSkip = true;
 fpsToggle.addEventListener('click', () => {
   const enabled = fpsToggle.getAttribute('aria-pressed') !== 'true';
   fpsToggle.setAttribute('aria-pressed', String(enabled));
@@ -21,6 +21,7 @@ document.addEventListener('visibilitychange', () => {
   fpsFrames = 0;
   fpsElapsed = 0;
   fpsSkip = true;
+  staminaSkip = true;
   performanceTestPause();
 });
 function updateFps(delta) {
@@ -51,6 +52,7 @@ function loop() {
   // menu ouvert ou onglet caché : rien à dessiner, le temps de jeu est figé
   if (loopMenu.classList.contains('on') || document.hidden) {
     performanceTestPause();
+    staminaSkip = true;
     clock.elapsedTime -= delta;
     fpsFrames = 0;
     fpsElapsed = 0;
@@ -59,6 +61,7 @@ function loop() {
   // dev mode ouvert : partie en pause, mais la scène reste dessinée (téléportations visibles)
   if (DEV.paused()) {
     performanceTestPause();
+    staminaSkip = true;
     clock.elapsedTime -= delta;
     applyRig(clock.elapsedTime);
     avatarFrame(0, clock.elapsedTime);
@@ -79,7 +82,8 @@ function loop() {
       w.res();
     }
   }
-  updateControls(dt, t);
+  updateControls(dt, t, staminaSkip ? 0 : delta);
+  staminaSkip = !!modalOpen;
   MONDE.update(dt, t);
   applyRig(t);
   avatarFrame(dt, t);

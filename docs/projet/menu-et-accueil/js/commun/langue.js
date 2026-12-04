@@ -42,6 +42,9 @@
 
   /* ─────────── Dictionnaire français → anglais ─────────── */
   const EN = {
+    "ENDURANCE": "STAMINA",
+    "Endurance du sprint": "Sprint stamina",
+    "Courir": "Sprint",
     // général / en-têtes
     "LAST REFUGE — Pénitencier XM": "LAST REFUGE — XM Penitentiary",
     "LAST REFUGE : évadez-vous d’un pénitencier militaire tombé aux mains des infectés.": "LAST REFUGE: escape from a military penitentiary overrun by the infected.",
