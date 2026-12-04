@@ -142,10 +142,12 @@ function performanceTestStart(profiles, applyProfile, done) {
   Object.assign(performanceTest, { active: true, elapsed: 0, phaseElapsed: 0, frames: 0, slowFrames: 0, skip: true, results: [], profiles, applyProfile, done });
   const hardware = document.getElementById('perf-test-hardware');
   const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
-  const gpu = GPU_INFO.name || t('GPU non communiqué');
+  const gpu = GPU_INFO.name ? t('Rendu WebGL') + ' : ' + GPU_INFO.name : t('GPU non communiqué');
   const cores = Number.isFinite(navigator.hardwareConcurrency) && navigator.hardwareConcurrency > 0
     ? ' · ' + navigator.hardwareConcurrency + ' ' + t('cœurs logiques signalés') : '';
-  hardware.textContent = gpu + ' · ' + t('Texture max.') + ' ' + GPU_INFO.maxTexture + ' px' + cores;
+  const memory = Number.isFinite(navigator.deviceMemory) && navigator.deviceMemory > 0
+    ? ' · ' + t('RAM approximative signalée') + ' : ' + navigator.deviceMemory + ' ' + t('Go') : '';
+  hardware.textContent = gpu + ' · ' + t('Texture max.') + ' ' + GPU_INFO.maxTexture + ' px' + cores + memory;
   performanceTestProgress.value = 0;
   performanceTestPanel.hidden = false;
   applyProfile(profiles[0]);

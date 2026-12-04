@@ -60,6 +60,9 @@
           desc: "Intensité des animations de l’interface (gyrophares, radars, transitions). La préférence « réduire les animations » du système reste prioritaire." },
         { id: "contrast", label: "Contraste renforcé", type: "choice", def: false, options: [[false, "Non"], [true, "Oui"]],
           desc: "Contours et textes plus lumineux pour une meilleure lisibilité." },
+        { id: "displayMode", label: "Mode d’affichage du jeu", type: "choice", def: "auto",
+          options: [["auto", "Automatique (Xbox : plein écran)"], ["windowed", "Fenêtré"], ["fullscreen", "Plein écran"], ["borderless", "Sans bordure (plein écran Web)"]], scope: "jeu",
+          desc: "Sur le Web, sans bordure utilise le même plein écran que le navigateur : une vraie fenêtre native sans bordure est impossible. Le plein écran peut demander une confirmation et dépend du navigateur." },
         { id: "fov", label: "Champ de vision", type: "slider", def: 68, min: 55, max: 95, step: 1, format: (v) => `${v}°`, scope: "jeu",
           desc: "Angle de vue de la caméra dans l’escape room. Plus la valeur est grande, plus on voit large, mais les objets paraissent plus petits." }
       ]},
@@ -187,6 +190,19 @@
 
   const allRows = () => TABS.flatMap((t) => t.sections.flatMap((s) => s.rows)).filter((r) => r.id);
   const defaults = () => Object.fromEntries(allRows().map((r) => [r.id, r.def]));
+  const wantsFullscreen = (mode) => mode === "fullscreen" || mode === "borderless" ||
+    (mode === "auto" && /xbox/i.test(navigator.userAgent || ""));
+  const displayTarget = () => window.frameElement || document.documentElement;
+  async function applyDisplay(mode, target = displayTarget()) {
+    const doc = target.ownerDocument;
+    if (wantsFullscreen(mode)) {
+      if (doc.fullscreenElement === target) return;
+      if (!doc.fullscreenEnabled || !target.requestFullscreen) throw new Error("Fullscreen API unavailable");
+      await target.requestFullscreen();
+    } else if (doc.fullscreenElement === target) {
+      await doc.exitFullscreen();
+    }
+  }
   const graphicsKeys = ["textureSize", "renderScale", "bloom", "shadows", "viewDistance", "lowEnd"];
   const presets = {
     high: { textureSize: 4096, renderScale: 150, bloom: true, shadows: true, viewDistance: 420, lowEnd: false },
@@ -715,5 +731,5 @@
     return keyLabel([].concat(v || [])[0]);
   }
 
-  window.LastRefugeReglages = { mount, load, save, defaults, TABS, keyLabel, actionKey, graphicsKeys, benchmarkValues, chooseBenchmarkResult, adjustedValues };
+  window.LastRefugeReglages = { mount, load, save, defaults, TABS, keyLabel, actionKey, graphicsKeys, benchmarkValues, chooseBenchmarkResult, adjustedValues, wantsFullscreen, displayTarget, applyDisplay };
 })();

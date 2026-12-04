@@ -132,6 +132,27 @@ if (startupError) throw startupError;
 if (typeof window.prepareSas07 !== 'function' || typeof window.startSas07 !== 'function')
   throw new Error('Initialisation du jeu incomplète.');
 await window.prepareSas07(progress);
+const displaySettings = window.LastRefugeReglages;
+if (displaySettings && displaySettings.wantsFullscreen(displaySettings.load().displayMode)) {
+  const target = displaySettings.displayTarget();
+  if (target.ownerDocument.fullscreenElement !== target) {
+    const fullscreen = document.getElementById('game-load-fullscreen');
+    const windowed = document.getElementById('game-load-windowed');
+    progress('Le jeu est prêt. Choisissez son mode d’affichage.');
+    fullscreen.hidden = false;
+    windowed.hidden = false;
+    fullscreen.focus();
+    await new Promise((resolve) => {
+      fullscreen.addEventListener('click', () => {
+        displaySettings.applyDisplay(displaySettings.load().displayMode, target).then(resolve).catch((error) => {
+          console.warn('Plein écran indisponible :', error);
+          progress('Plein écran indisponible. Continuez en fenêtre ou réessayez.');
+        });
+      });
+      windowed.addEventListener('click', resolve);
+    });
+  }
+}
 loading.hidden = true;
 window.removeEventListener('keydown', blockGameKeys, true);
 window.removeEventListener('keyup', blockGameKeys, true);

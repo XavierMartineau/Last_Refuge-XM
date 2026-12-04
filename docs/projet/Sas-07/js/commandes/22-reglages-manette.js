@@ -215,6 +215,13 @@
       },
       onChange: (id, v, all) => {
         S = all;
+        if (id === 'displayMode') {
+          R.applyDisplay(v).catch((error) => {
+            console.warn('Mode d’affichage indisponible :', error);
+            const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
+            alert(t('Plein écran indisponible. Le jeu reste dans la fenêtre du navigateur.'));
+          });
+        }
         if (performanceTest.active && (id === 'graphicsPreset' || R.graphicsKeys.includes(id))) {
           performanceTestCancel();
           applyGraphics(all);

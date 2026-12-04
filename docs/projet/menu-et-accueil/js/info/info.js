@@ -135,6 +135,14 @@
     overview.hidden = true;
     game.hidden = false;
     gameFrame.src = room.url;
+    const settings = window.LastRefugeReglages;
+    if (settings && settings.wantsFullscreen(settings.load().displayMode)) {
+      settings.applyDisplay(settings.load().displayMode, gameFrame).catch((error) => {
+        console.warn("Plein écran indisponible :", error);
+        const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
+        alert(t("Plein écran indisponible. Le jeu reste dans la fenêtre du navigateur."));
+      });
+    }
     gameFrame.focus();
   });
 
