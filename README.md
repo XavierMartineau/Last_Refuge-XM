@@ -68,8 +68,8 @@ LAST-REFUGE-XM/
         ├── menu-et-accueil/          pages, styles, données et scripts avant le jeu
         └── Sas-07/
             ├── css/ · html/          interface du jeu
-            ├── js/                   hud, commandes, fonctionnement, personnage, ancien niveau
-            └── zone-acceuil/ · zone bunker/ · zone hospital/
+            ├── js/                   hud, commandes, fonctionnement, personnage
+            └── 01-zone-accueil/ · 02-zone-bunker/ · 03-zone-hospital/
 ```
 
 Les modèles du détenu sont **générés par le code**, ce qui permet toutes les combinaisons de couleurs et de pièces. Les détenus enregistrés restent disponibles dans le navigateur.

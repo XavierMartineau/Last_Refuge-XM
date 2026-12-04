@@ -17,7 +17,7 @@ Les pages avant le lancement et leurs ressources sont dans `docs/projet/menu-et-
 Les fichiers du jeu et du HUD sont dans `docs/projet/Sas-07/`, classés dans `css/`,
 `html/` et `js/`. Les dossiers des trois zones sont réservés aux niveaux.
 Dans `js/`, les scripts sont regroupés par rôle : `hud/`, `commandes/`,
-`fonctionnement/`, `personnage/` et `ancien-niveau/`. Le chargeur à la racine
+`fonctionnement/` et `personnage/`. Le chargeur à la racine
 de `js/` conserve leur ordre d'exécution.
 
 Les pages `index.html` et `404.html` restent à la racine.

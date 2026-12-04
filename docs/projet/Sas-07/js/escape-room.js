@@ -61,8 +61,6 @@ export const FICHIERS = [
   'fonctionnement/01-configuration.js',
   'fonctionnement/04-moteur.js',
   'fonctionnement/05-objets-interactifs.js',
-  'ancien-niveau/07-complexe-z17.js', // complexe Z-17
-  'ancien-niveau/07b-quetes-z17.js', // parcours de quêtes du complexe
   '07c-monde-z17.js', // niveau de départ : Gate 4 + bunker (avant le complexe)
   'fonctionnement/08-camera.js',
   'fonctionnement/09-son.js',
