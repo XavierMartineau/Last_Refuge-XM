@@ -207,7 +207,7 @@ body:not(.touch) #inv{display:none!important}   /* plus de bandeau d’inventair
 .card{cursor:var(--curh)}
 body #devp .body{align-items:start}body #devp .acc{align-self:start}
 
-/* ── Menu Échap : console de réglages commune (docs/css/commun/reglages.css) ── */
+/* ── Menu Échap : console de réglages commune (docs/projet/menu-et-accueil/css/commun/reglages.css) ── */
 #menu.rg-host{padding:0!important;place-items:stretch!important;background:none!important}
 #menu.rg-host>.box{display:none!important}
 #menu.rg-host .rg{height:100vh;height:100dvh}

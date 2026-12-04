@@ -1,7 +1,7 @@
 (() => {
   const root = document.documentElement;
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const fallback = "../../../index.html";
+  const fallback = "../../../../../index.html";
 
   function applyPreferences(values) {
     root.dataset.motion = motionQuery.matches ? "off" : values.motion;

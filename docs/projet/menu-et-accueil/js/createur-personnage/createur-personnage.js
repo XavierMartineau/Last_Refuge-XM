@@ -8,7 +8,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 const $ = (id) => document.getElementById(id),
   clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-import * as CL from '../../assets/creation-personnage/personnage_armes.js';
+import * as CL from '../../../../assets/creation-personnage/personnage_armes.js';
 const {
   D,
   NAMES,

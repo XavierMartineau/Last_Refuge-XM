@@ -13,24 +13,24 @@ three.js est chargé depuis le CDN jsDelivr (connexion Internet requise).
 ## Parcours
 
 1. `index.html` — portail du pénitencier.
-2. `docs/html/mode/mode.html` — choix du plan d’évasion (solo ; multijoueur à venir).
-3. `docs/html/info/info.html` — plan d’évasion en 3 étapes verrouillées :
+2. `docs/projet/menu-et-accueil/html/mode/mode.html` — choix du plan d’évasion (solo ; multijoueur à venir).
+3. `docs/projet/menu-et-accueil/html/info/info.html` — plan d’évasion en 3 étapes verrouillées :
    - **01 Fiche d’écrou** : créateur 3D intégré ; son dernier bouton « Trouver sa salle d’évasion » débloque l’étape 02 ;
-   - **02 Salle d’évasion** : ouvre `docs/html/choix-salle/choix-salle.html` (catalogue classé par difficulté, nombre de salles et durée, avec description et rapport de situation) ;
+   - **02 Salle d’évasion** : ouvre `docs/projet/menu-et-accueil/html/choix-salle/choix-salle.html` (catalogue classé par difficulté, nombre de salles et durée, avec description et rapport de situation) ;
    - **03 Lancement** : débloquée quand une salle est choisie, prépare le bunker avant de lancer le jeu dans toute la fenêtre du navigateur.
-4. `docs/html/escape-room/Sas-07/escape-room.html` — escape room 3D « Sas 07 ». Le monde de départ Gate 4 et bunker a été retiré en attendant son remplacement : **le jeu n'est temporairement pas jouable**. L'archive `a_integrer_avec_ia/dans_le_projet/z17_bunker.zip` est conservée. Le complexe Z-17 reste dans `docs/assets/z17/` ; sa logique de quêtes est dans `docs/js/escape-room/Sas-07/07b-quetes-z17.js`.
+4. `docs/html/escape-room/Sas-07/escape-room.html` — escape room 3D « Sas 07 ». Le monde de départ Gate 4 et bunker a été retiré en attendant son remplacement : **le jeu n'est temporairement pas jouable**. L'archive `a_integrer_avec_ia/dans_le_projet/z17_bunker.zip` est conservée.
 
-**Langues :** le site existe en français et en anglais. Le sélecteur FR / EN est en haut du menu principal (et dans Options › Affichage › Langue / Language) ; le choix est mémorisé avec les réglages. La traduction est faite à l’affichage par `docs/js/commun/langue.js` (dictionnaire français → anglais) : pour un nouveau texte, ajoutez sa traduction dans ce fichier.
+**Langues :** le site existe en français et en anglais. Le sélecteur FR / EN est en haut du menu principal (et dans Options › Affichage › Langue / Language) ; le choix est mémorisé avec les réglages. La traduction est faite à l’affichage par `docs/projet/menu-et-accueil/js/commun/langue.js` (dictionnaire français → anglais) : pour un nouveau texte, ajoutez sa traduction dans ce fichier.
 
-Autres pages : `docs/html/createur-personnage/createur-personnage.html` (créateur seul), `docs/html/options/options.html` (réglages, bouton ✕ qui ramène à la page d’origine), `docs/html/dev/dev.html` (poste de garde / DEV), `404.html`.
+Autres pages : `docs/projet/menu-et-accueil/html/createur-personnage/createur-personnage.html` (créateur seul), `docs/projet/menu-et-accueil/html/options/options.html` (réglages, bouton ✕ qui ramène à la page d’origine), `docs/projet/menu-et-accueil/html/dev/dev.html` (poste de garde / DEV), `404.html`.
 
 La progression (fiche terminée, salle choisie) est enregistrée dans le navigateur (`lastrefuge.progress`), ainsi que les réglages (`lastrefuge.reglages`) et le détenu (`lastrefuge-3d-character`).
 
 ## Réglages et manette
 
-`docs/js/commun/reglages.js` + `docs/css/commun/reglages.css` forment la console de réglages commune à la page Options et au menu Échap du jeu : affichage, audio, clavier & souris, manette, accessibilité (et « Partie » en jeu). Toutes les touches clavier et tous les boutons de manette sont **réaffectables** ; les indices du jeu affichent les touches choisies.
+`docs/projet/menu-et-accueil/js/commun/reglages.js` + `docs/projet/menu-et-accueil/css/commun/reglages.css` forment la console de réglages commune à la page Options et au menu Échap du jeu : affichage, audio, clavier & souris, manette, accessibilité (et « Partie » en jeu). Toutes les touches clavier et tous les boutons de manette sont **réaffectables** ; les indices du jeu affichent les touches choisies.
 
-Par défaut : **WASD** pour marcher, souris pour regarder (un clic initial autorise la capture du curseur, puis il n’est plus nécessaire de maintenir le clic ; Échap libère le curseur). F allume ou éteint la lampe. Le navigateur doit autoriser le verrouillage du pointeur. À la manette : sticks pour marcher / regarder, A interagir, B s’accroupir, Y lampe, L3 courir, LB inventaire, RB carnet, R3 vue, Menu réglages. `docs/js/commun/manette-menus.js` gère la navigation des menus à la manette.
+Par défaut : **WASD** pour marcher, souris pour regarder (un clic initial autorise la capture du curseur, puis il n’est plus nécessaire de maintenir le clic ; Échap libère le curseur). F allume ou éteint la lampe. Le navigateur doit autoriser le verrouillage du pointeur. À la manette : sticks pour marcher / regarder, A interagir, B s’accroupir, Y lampe, L3 courir, LB inventaire, RB carnet, R3 vue, Menu réglages. `docs/projet/menu-et-accueil/js/commun/manette-menus.js` gère la navigation des menus à la manette.
 
 Dans le créateur, « Continuer » déverrouille l’étape suivante ; les étapes déjà visitées restent accessibles. La croix ou le stick gauche navigue entre les choix, A valide, B revient et le stick droit tourne l’aperçu. Les manettes compatibles avec la disposition standard de l’API Gamepad sont prises en charge ; leur disponibilité dépend du navigateur et de la console.
 
@@ -55,7 +55,7 @@ En première personne, les mains reprennent l'apparence et les accessoires du pe
 
 ## Ajouter une escape room
 
-Ajoutez une entrée dans `docs/js/commun/escape-rooms.js` (code, nom, difficulté 1–5, nombre de salles, durée, description, narration, `url`). Sans `url`, le dossier s’affiche « en préparation ».
+Ajoutez une entrée dans `docs/projet/menu-et-accueil/js/commun/escape-rooms.js` (code, nom, difficulté 1–5, nombre de salles, durée, description, narration, `url`). Sans `url`, le dossier s’affiche « en préparation ».
 
 ## Organisation
 
@@ -63,25 +63,15 @@ Ajoutez une entrée dans `docs/js/commun/escape-rooms.js` (code, nom, difficult�
 LAST-REFUGE-XM/
 ├── index.html · 404.html            points d’entrée à la racine
 └── docs/
-    ├── assets/
-    │   ├── creation-personnage/      bibliothèque 3D du détenu (partagée créateur + jeu)
-    │   ├── z17/                      complexe Z-17 (.glb compressés), arène (à venir), générateur Python
-    │   │   ├── personnage_armes.js   point d’entrée unique
-    │   │   ├── donnees/              palettes.json, données, sélection/validation
-    │   │   ├── outils/ · materiaux/ · tete/ · visage/ · cheveux/ · barbes/
-    │   │   ├── lunettes/ · couvre-chefs/ · details-visage/ · especes/
-    │   │   ├── corps/ · tenues/ · pantalons/ · bottes/ · gants/ · bras/
-    │   │   ├── equipement/ · sacs-a-dos/ · armes/ · assemblage/
-    │   ├── images/references/        références classées par thème
-    │   └── svg/                      illustrations (pénitencier, enceinte, bloc cellulaire, bunker, favicon)
-    ├── css/      commun/ (site.css, reglages.css) + une feuille par page ; escape-room/Sas-07/
-    ├── data/     content.json (textes des pages)
-    ├── html/     une page par dossier ; escape-room/Sas-07/
-    └── js/
-        ├── commun/                   préférences, contenu, progression, catalogue des salles, réglages, manette
-        ├── createur-personnage/      scène et interface du créateur
-        └── escape-room/Sas-07/       chargeur escape-room.js + fichiers du jeu dans l’ordre
-            └── z17/                  modules du complexe Z-17 ; arena/ = arène zombies (pas encore branchée)
+    ├── assets/                       médias et bibliothèque 3D du détenu
+    ├── projet/menu-et-accueil/
+    │   ├── css/                      styles des pages et styles communs
+    │   ├── data/                     textes des pages
+    │   ├── html/                     pages avant le lancement
+    │   └── js/                       scripts des pages et modules communs
+    ├── css/escape-room/              styles du jeu
+    ├── html/escape-room/             page du jeu
+    └── js/escape-room/               scripts du jeu
 ```
 
 Les modèles du détenu sont **générés par le code**, ce qui permet toutes les combinaisons de couleurs et de pièces. Les détenus enregistrés restent disponibles dans le navigateur.

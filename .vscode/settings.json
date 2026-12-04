@@ -4,5 +4,6 @@
   "files.trimTrailingWhitespace": true,
   "editor.insertSpaces": true,
   "editor.tabSize": 2,
-  "git.ignoreLimitWarning": true
+  "git.ignoreLimitWarning": true,
+  "explorer.compactFolders": false
 }

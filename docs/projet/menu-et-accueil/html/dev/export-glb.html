@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Export .glb des assets | LAST REFUGE</title>
-<link rel="icon" href="../../assets/svg/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../../assets/svg/favicon.svg" type="image/svg+xml">
 <style>
   body { margin: 0; padding: 32px; color: #e8e3d3; background: #0e0e0d; font: 14px/1.6 Consolas, monospace; }
   h1 { color: #f2b705; font: 400 28px Impact, sans-serif; letter-spacing: .06em; }
@@ -22,7 +22,7 @@ Cette page permet de les régénérer à la main, sous forme de fichiers distinc
 <script type="module">
 import * as THREE from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
-import * as CL from '../../assets/creation-personnage/personnage_armes.js';
+import * as CL from '../../../../assets/creation-personnage/personnage_armes.js';
 
 const slug = (t) => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const pad = (n) => String(n).padStart(2, '0');

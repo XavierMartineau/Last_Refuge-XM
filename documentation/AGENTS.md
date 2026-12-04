@@ -1,14 +1,14 @@
 # Créateur de personnage — guide pour l'IA
 
 Ce fichier explique le projet à un assistant IA (VS Code, Claude Code, Copilot, etc.).
-Lis-le en entier avant de modifier `docs/html/createur-personnage/createur-personnage.html`.
+Lis-le en entier avant de modifier `docs/projet/menu-et-accueil/html/createur-personnage/createur-personnage.html`.
 **Lis aussi `ASSETS_MAP.md`** : il indique où se trouve chaque asset et comment conserver les index.
 
-Le CSS et le script sont dans `docs/css/createur-personnage/createur-personnage.css`
-et `docs/js/createur-personnage/`. Les dessins SVG sont rangés par catégorie et type
+Le CSS et le script sont dans `docs/projet/menu-et-accueil/css/createur-personnage/createur-personnage.css`
+et `docs/projet/menu-et-accueil/js/createur-personnage/`. Les dessins SVG sont rangés par catégorie et type
 dans `docs/assets/creation-personnage/` et indexés dans `manifest.json` ; les données
 non graphiques sont dans `donnees.json`. Après modification, lancer
-`node docs/js/createur-personnage/build-assets.cjs`.
+`node docs/projet/menu-et-accueil/js/createur-personnage/build-assets.cjs`.
 
 ## But du projet
 
