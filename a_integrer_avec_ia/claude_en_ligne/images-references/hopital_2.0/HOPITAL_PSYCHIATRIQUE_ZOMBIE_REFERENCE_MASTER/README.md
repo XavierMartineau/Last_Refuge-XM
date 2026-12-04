@@ -46,8 +46,8 @@ cotés ni une garantie de géométrie identique entre les vues.
 
 Le dossier `texture/` contient douze matériaux inspirés des images du projet.
 Pour chacun : une couleur et des cartes normale, rugosité et occlusion
-ambiantes estimées. Les planches `planche_textures_couleur.jpg` et
-`planche_textures_complete.jpg` permettent de les comparer d'un coup d'œil ;
+ambiantes estimées. Les planches `planche_textures_couleur.webp` et
+`planche_textures_complete.webp` permettent de les comparer d'un coup d'œil ;
 utiliser les fichiers individuels pour les matériaux 3D. Le dossier contient
 aussi les images sources, des extraits de comparaison et un README détaillant
 les noms, les limites et le branchement des cartes.
@@ -72,16 +72,16 @@ Dans `V2_REPRISE/03_ETAGE_1_ADMINISTRATION` :
 
 | Dossier | Image existante | Contenu |
 | --- | --- | --- |
-| `VUE_GLOBALE` | `E01_global_05_dessus.jpg` | Proposition d'étage étendu, couloir, bureaux, archives, salle informatique, escaliers et noyau d'ascenseurs. |
-| `BUREAU_DIRECTEUR` | `E01_directeur_06_perspective.jpg` | Bureau du directeur, dossiers, mobilier et porte fermée. |
-| `ARCHIVES` | `E01_archives_06_perspective.jpg` | Grande salle de rayonnages, catalogue et documents. |
-| `SALLE_INFORMATIQUE` | `E01_informatique_06_perspective.jpg` | Baies informatiques, câblage et poste de travail. |
-| `HALL_ASCENSEURS` | `E01_ascenseurs_01_avant.jpg`, `E01_ascenseurs_07_cabine.jpg` | Façade de deux ascenseurs fermés et proposition d'intérieur de cabine. |
-| `COULOIR_PRINCIPAL` | `E01_couloir_06_perspective.jpg` | Couloir, portes et accès aux ascenseurs. |
-| `BUREAUX_ADMINISTRATIFS` | `E01_bureaux_06_perspective.jpg` | Bureaux du personnel et équipements administratifs. |
-| `SALLE_REUNION` | `E01_reunion_06_perspective.jpg` | Salle de réunion, table, chaises et accès fermé. |
+| `VUE_GLOBALE` | `E01_global_05_dessus.webp` | Proposition d'étage étendu, couloir, bureaux, archives, salle informatique, escaliers et noyau d'ascenseurs. |
+| `BUREAU_DIRECTEUR` | `E01_directeur_06_perspective.webp` | Bureau du directeur, dossiers, mobilier et porte fermée. |
+| `ARCHIVES` | `E01_archives_06_perspective.webp` | Grande salle de rayonnages, catalogue et documents. |
+| `SALLE_INFORMATIQUE` | `E01_informatique_06_perspective.webp` | Baies informatiques, câblage et poste de travail. |
+| `HALL_ASCENSEURS` | `E01_ascenseurs_01_avant.webp`, `E01_ascenseurs_07_cabine.webp` | Façade de deux ascenseurs fermés et proposition d'intérieur de cabine. |
+| `COULOIR_PRINCIPAL` | `E01_couloir_06_perspective.webp` | Couloir, portes et accès aux ascenseurs. |
+| `BUREAUX_ADMINISTRATIFS` | `E01_bureaux_06_perspective.webp` | Bureaux du personnel et équipements administratifs. |
+| `SALLE_REUNION` | `E01_reunion_06_perspective.webp` | Salle de réunion, table, chaises et accès fermé. |
 
-`V2_REPRISE/10_COUPE_BATIMENT/BATTERIE_ASCENSEURS/BAT_ascenseurs_01_coupe.jpg`
+`V2_REPRISE/10_COUPE_BATIMENT/BATTERIE_ASCENSEURS/BAT_ascenseurs_01_coupe.webp`
 illustre une coupe **conceptuelle** de deux gaines reliant deux niveaux.
 Les six angles par pièce et par zone ne sont pas encore disponibles pour cet
 étage. La vue globale est oblique et les différentes images présentent des
@@ -141,7 +141,7 @@ Cette séquence est un **concept de jeu**, non un mécanisme déjà implémenté
 Les images `07_escape` illustrent les emplacements envisagés ; les fusibles,
 chiffres, serrures et indices ne sont pas tous représentés de manière fiable
 ou lisible. Les ajouter et les vérifier explicitement dans la maquette 3D.
-En particulier, dans `RDC_urgences_08_detail_enigme.jpg`, les chiffres affichés
+En particulier, dans `RDC_urgences_08_detail_enigme.webp`, les chiffres affichés
 sur la serrure et le tableau de codes sont des artefacts de génération et ne
 correspondent pas à la solution proposée. Les remplacer lors de la création des
 accessoires 3D ; le document de conception, et non ce texte généré, fait foi.
@@ -157,31 +157,31 @@ indice et les éléments interactifs qui se confondent avec les décors.
 
 | Fichier | Contenu observé | Utilisation |
 | --- | --- | --- |
-| `00_MASTER_REFERENCE_BOARD/Gemini_Generated_Image_su0odtsu0odtsu0o.jpg` | Extérieur de nuit : grand hôpital dégradé, véhicules médicaux, aérodrome et avions abandonnés. | Silhouette, proportions générales, façade, environnement et ambiance. |
-| `00_MASTER_REFERENCE_BOARD/Gemini_Generated_Image_su0odtsu0odtsu0o (1).jpg` | Grande salle médicale abandonnée, brancards, sacs de sable, fenêtres hautes et poutres apparentes. | Traitement des grands volumes, lumière et mobilier médical. L'affectation précise de la salle n'est pas connue. |
-| `00_MASTER_REFERENCE_BOARD/Gemini_Generated_Image_su0odtsu0odtsu0o (2).jpg` | Couloir d'isolement, portes métalliques, brancards et éclairage d'alarme rouge. | Couloirs sécurisés, portes, dégradation et ambiance. L'étage exact n'est pas connu. |
-| `00_MASTER_REFERENCE_BOARD/Gemini_Generated_Image_su0odtsu0odtsu0o (3).jpg` | Salle médicale carrelée avec table métallique, matériel et escalier visible. | Salle d'autopsie ou espace médical comparable ; matériaux et équipements. L'étage exact n'est pas connu. |
-| `01_EXTERIEUR/VUE_GLOBALE/EXT_global_01_avant.jpg` | Proposition de façade d'entrée vue de face. | Forme générale et accès principal ; à vérifier par rapport aux autres vues. |
-| `01_EXTERIEUR/VUE_GLOBALE/EXT_global_02_arriere.jpg` | Proposition de façade arrière et d'accès de service. | Étude d'une face non visible dans la référence originale. |
-| `01_EXTERIEUR/VUE_GLOBALE/EXT_global_03_gauche.jpg` | Proposition demandée comme vue de gauche. | Ambiance uniquement : la façade ressemble à une façade longue, pas à une élévation latérale validée. |
-| `01_EXTERIEUR/VUE_GLOBALE/EXT_global_04_droite.jpg` | Proposition demandée comme vue de droite. | Ambiance uniquement : la façade ressemble à une façade longue, pas à une élévation latérale validée. |
-| `01_EXTERIEUR/VUE_GLOBALE/EXT_global_05_dessus.jpg` | Vue aérienne haute montrant la toiture. | Étude de la toiture ; la caméra est inclinée, ce n'est pas un plan vertical. |
-| `01_EXTERIEUR/VUE_GLOBALE/EXT_global_06_perspective.jpg` | Proposition de vue aérienne oblique du complexe, avec toiture et héliport. | Point de départ extérieur ; angle approximatif, pas une vue mesurée. |
-| `V2_REPRISE/02_REZ_DE_CHAUSSEE/VUE_GLOBALE/RDC_global_01_avant.jpg` à `RDC_global_06_perspective.jpg` | Six propositions de coupes aériennes du rez-de-chaussée. | Études d'ensemble indicatives ; les angles sont majoritairement obliques et certaines salles changent de forme ou de place entre images. |
+| `00_MASTER_REFERENCE_BOARD/Gemini_Generated_Image_su0odtsu0odtsu0o.webp` | Extérieur de nuit : grand hôpital dégradé, véhicules médicaux, aérodrome et avions abandonnés. | Silhouette, proportions générales, façade, environnement et ambiance. |
+| `00_MASTER_REFERENCE_BOARD/Gemini_Generated_Image_su0odtsu0odtsu0o (1).webp` | Grande salle médicale abandonnée, brancards, sacs de sable, fenêtres hautes et poutres apparentes. | Traitement des grands volumes, lumière et mobilier médical. L'affectation précise de la salle n'est pas connue. |
+| `00_MASTER_REFERENCE_BOARD/Gemini_Generated_Image_su0odtsu0odtsu0o (2).webp` | Couloir d'isolement, portes métalliques, brancards et éclairage d'alarme rouge. | Couloirs sécurisés, portes, dégradation et ambiance. L'étage exact n'est pas connu. |
+| `00_MASTER_REFERENCE_BOARD/Gemini_Generated_Image_su0odtsu0odtsu0o (3).webp` | Salle médicale carrelée avec table métallique, matériel et escalier visible. | Salle d'autopsie ou espace médical comparable ; matériaux et équipements. L'étage exact n'est pas connu. |
+| `01_EXTERIEUR/VUE_GLOBALE/EXT_global_01_avant.webp` | Proposition de façade d'entrée vue de face. | Forme générale et accès principal ; à vérifier par rapport aux autres vues. |
+| `01_EXTERIEUR/VUE_GLOBALE/EXT_global_02_arriere.webp` | Proposition de façade arrière et d'accès de service. | Étude d'une face non visible dans la référence originale. |
+| `01_EXTERIEUR/VUE_GLOBALE/EXT_global_03_gauche.webp` | Proposition demandée comme vue de gauche. | Ambiance uniquement : la façade ressemble à une façade longue, pas à une élévation latérale validée. |
+| `01_EXTERIEUR/VUE_GLOBALE/EXT_global_04_droite.webp` | Proposition demandée comme vue de droite. | Ambiance uniquement : la façade ressemble à une façade longue, pas à une élévation latérale validée. |
+| `01_EXTERIEUR/VUE_GLOBALE/EXT_global_05_dessus.webp` | Vue aérienne haute montrant la toiture. | Étude de la toiture ; la caméra est inclinée, ce n'est pas un plan vertical. |
+| `01_EXTERIEUR/VUE_GLOBALE/EXT_global_06_perspective.webp` | Proposition de vue aérienne oblique du complexe, avec toiture et héliport. | Point de départ extérieur ; angle approximatif, pas une vue mesurée. |
+| `V2_REPRISE/02_REZ_DE_CHAUSSEE/VUE_GLOBALE/RDC_global_01_avant.webp` à `RDC_global_06_perspective.webp` | Six propositions de coupes aériennes du rez-de-chaussée. | Études d'ensemble indicatives ; les angles sont majoritairement obliques et certaines salles changent de forme ou de place entre images. |
 
-Dans `V2_REPRISE/02_REZ_DE_CHAUSSEE`, les fichiers `RDC_hall_01_avant.jpg`
-à `RDC_hall_06_perspective.jpg` montrent les six angles proposés pour le hall ;
-les fichiers `RDC_attente_01_avant.jpg` à `RDC_attente_06_perspective.jpg`
+Dans `V2_REPRISE/02_REZ_DE_CHAUSSEE`, les fichiers `RDC_hall_01_avant.webp`
+à `RDC_hall_06_perspective.webp` montrent les six angles proposés pour le hall ;
+les fichiers `RDC_attente_01_avant.webp` à `RDC_attente_06_perspective.webp`
 montrent ceux de la salle d'attente. De même, les séries
-`RDC_urgences_01_avant.jpg` à `RDC_urgences_06_perspective.jpg` et
-`RDC_pharmacie_01_avant.jpg` à `RDC_pharmacie_06_perspective.jpg` présentent
+`RDC_urgences_01_avant.webp` à `RDC_urgences_06_perspective.webp` et
+`RDC_pharmacie_01_avant.webp` à `RDC_pharmacie_06_perspective.webp` présentent
 ces deux pièces. Les vues de dessus V2 sont obliques et non des plans cotés ;
 certaines vues latérales sont également des perspectives.
-Les variantes `RDC_hall_07_escape.jpg`, `RDC_attente_07_escape.jpg`,
-`RDC_urgences_07_escape.jpg` et `RDC_pharmacie_07_escape.jpg`, dans leurs
+Les variantes `RDC_hall_07_escape.webp`, `RDC_attente_07_escape.webp`,
+`RDC_urgences_07_escape.webp` et `RDC_pharmacie_07_escape.webp`, dans leurs
 dossiers respectifs, proposent des éléments de la boucle d'escape room.
-`RDC_attente_08_detail_indice.jpg` montre le panneau des trois symboles et
-`RDC_urgences_08_detail_enigme.jpg` les lits avec leurs étiquettes et une
+`RDC_attente_08_detail_indice.webp` montre le panneau des trois symboles et
+`RDC_urgences_08_detail_enigme.webp` les lits avec leurs étiquettes et une
 armoire à combinaison ; ce sont des détails complémentaires, pas de nouveaux
 angles architecturaux.
 
@@ -194,10 +194,10 @@ Le numéro `01` correspond à la face avant, `02` à l'arrière, `03` à gauche,
 
 | Pièce et dossier | Images présentes | Contenu et repère d'échelle |
 | --- | --- | --- |
-| Hall, `02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL` | `RDC_hall_01_avant.jpg`, `RDC_hall_02_arriere.jpg`, `RDC_hall_03_gauche.jpg`, `RDC_hall_04_droite.jpg`, `RDC_hall_05_dessus.jpg`, `RDC_hall_06_perspective.jpg`, `RDC_hall_07_variante.jpg`, `RDC_hall_08_detaillee.jpg`. | Entrée, ascenseurs, réception et sécurité ; portes et fauteuils roulants. La variante `08` enrichit le décor. |
-| Attente, `02_REZ_DE_CHAUSSEE/SALLE_ATTENTE` | `RDC_attente_01_avant.jpg`, `RDC_attente_02_arriere.jpg`, `RDC_attente_03_gauche.jpg`, `RDC_attente_04_droite.jpg`, `RDC_attente_05_dessus.jpg`, `RDC_attente_06_perspective.jpg`, `RDC_attente_07_detaillee.jpg`. | Sièges, guichet et circulation ; portes et fauteuil roulant. La variante `07` enrichit le décor. |
-| Urgences, `02_REZ_DE_CHAUSSEE/URGENCES` | `RDC_urgences_01_avant.jpg`, `RDC_urgences_02_arriere.jpg`, `RDC_urgences_04_droite.jpg`, `RDC_urgences_05_dessus.jpg`, `RDC_urgences_06_perspective.jpg`, `RDC_urgences_07_detaillee.jpg`. | Triage, lits et équipements de soins ; lits et portes comme échelle. **Vue `03_gauche` manquante.** |
-| Pharmacie, `02_REZ_DE_CHAUSSEE/PHARMACIE` | `RDC_pharmacie_01_avant.jpg`, `RDC_pharmacie_02_arriere.jpg`, `RDC_pharmacie_03_gauche.jpg`, `RDC_pharmacie_04_droite.jpg`, `RDC_pharmacie_05_dessus.jpg`, `RDC_pharmacie_06_perspective.jpg`, `RDC_pharmacie_07_detaillee.jpg`. | Comptoir vitré, médicaments et bureau ; porte comme repère d'échelle. La variante `07` enrichit le décor. |
+| Hall, `02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL` | `RDC_hall_01_avant.webp`, `RDC_hall_02_arriere.webp`, `RDC_hall_03_gauche.webp`, `RDC_hall_04_droite.webp`, `RDC_hall_05_dessus.webp`, `RDC_hall_06_perspective.webp`, `RDC_hall_07_variante.webp`, `RDC_hall_08_detaillee.webp`. | Entrée, ascenseurs, réception et sécurité ; portes et fauteuils roulants. La variante `08` enrichit le décor. |
+| Attente, `02_REZ_DE_CHAUSSEE/SALLE_ATTENTE` | `RDC_attente_01_avant.webp`, `RDC_attente_02_arriere.webp`, `RDC_attente_03_gauche.webp`, `RDC_attente_04_droite.webp`, `RDC_attente_05_dessus.webp`, `RDC_attente_06_perspective.webp`, `RDC_attente_07_detaillee.webp`. | Sièges, guichet et circulation ; portes et fauteuil roulant. La variante `07` enrichit le décor. |
+| Urgences, `02_REZ_DE_CHAUSSEE/URGENCES` | `RDC_urgences_01_avant.webp`, `RDC_urgences_02_arriere.webp`, `RDC_urgences_04_droite.webp`, `RDC_urgences_05_dessus.webp`, `RDC_urgences_06_perspective.webp`, `RDC_urgences_07_detaillee.webp`. | Triage, lits et équipements de soins ; lits et portes comme échelle. **Vue `03_gauche` manquante.** |
+| Pharmacie, `02_REZ_DE_CHAUSSEE/PHARMACIE` | `RDC_pharmacie_01_avant.webp`, `RDC_pharmacie_02_arriere.webp`, `RDC_pharmacie_03_gauche.webp`, `RDC_pharmacie_04_droite.webp`, `RDC_pharmacie_05_dessus.webp`, `RDC_pharmacie_06_perspective.webp`, `RDC_pharmacie_07_detaillee.webp`. | Comptoir vitré, médicaments et bureau ; porte comme repère d'échelle. La variante `07` enrichit le décor. |
 
 Les variantes détaillées peuvent modifier certains accessoires par rapport aux
 autres angles. Les images générées séparément ne constituent pas une géométrie
@@ -302,18 +302,18 @@ dans chaque pièce.
 
 Pour chaque pièce ou zone, créer six **images distinctes** :
 
-Nommer les nouveaux fichiers `[ETAGE]_[piece]_[numero]_[vue].jpg`, par exemple
-`RDC_hall_01_avant.jpg` ou `SS_morgue_03_gauche.jpg`. Les quatre originaux
-conservent leurs noms d'origine.
+Nommer les nouveaux fichiers `[ETAGE]_[piece]_[numero]_[vue].webp`, par exemple
+`RDC_hall_01_avant.webp` ou `SS_morgue_03_gauche.webp`. Les quatre images de
+référence initiales conservent leurs noms, avec l'extension WebP.
 
 | Suffixe | Vue attendue |
 | --- | --- |
-| `01_avant.jpg` | Face avant, caméra perpendiculaire au mur de référence. |
-| `02_arriere.jpg` | Face opposée, caméra perpendiculaire au mur arrière. |
-| `03_gauche.jpg` | Face gauche de la pièce par rapport à la vue avant. |
-| `04_droite.jpg` | Face droite de la pièce par rapport à la vue avant. |
-| `05_dessus.jpg` | Vue verticale du dessus, toiture ou plafond masqué si nécessaire. |
-| `06_perspective.jpg` | Vue oblique montrant la profondeur et au moins deux faces. |
+| `01_avant.webp` | Face avant, caméra perpendiculaire au mur de référence. |
+| `02_arriere.webp` | Face opposée, caméra perpendiculaire au mur arrière. |
+| `03_gauche.webp` | Face gauche de la pièce par rapport à la vue avant. |
+| `04_droite.webp` | Face droite de la pièce par rapport à la vue avant. |
+| `05_dessus.webp` | Vue verticale du dessus, toiture ou plafond masqué si nécessaire. |
+| `06_perspective.webp` | Vue oblique montrant la profondeur et au moins deux faces. |
 
 Définir **une seule orientation avant** par zone avant de créer les vues.
 « Gauche » et « droite » sont les côtés de la pièce vus depuis l'avant ;
@@ -453,7 +453,7 @@ modèle 3D commun.
 - [ ] Six images distinctes par dossier de pièce ou zone, avec les six angles
       demandés et une orientation stable.
 - [ ] Six images représentatives pour chaque dossier parent, sans mélanger les
-      étages ; références originales conservées intactes dans le tableau maître.
+      étages ; références initiales conservées au format WebP dans le tableau maître.
 - [ ] Six plans de niveaux et coupes montrant l'alignement des accès.
 - [ ] Toit, héliport, extérieurs et vues techniques documentés.
 - [ ] Portes, fenêtres, escaliers, ascenseurs et passages techniques cohérents.

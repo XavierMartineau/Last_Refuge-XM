@@ -2,24 +2,24 @@
 
 ## Important pour Claude et l'artiste 3D
 
-Les images `*_couleur.jpg` sont des textures générées en prenant les images du
+Les images `*_couleur.webp` sont des textures générées en prenant les images du
 projet pour référence ; elles ne sont pas des matériaux extraits ou mesurés
 dans les scènes. Elles ne peuvent donc pas être garanties identiques aux
 matériaux originaux. Les photos de référence utilisées sont conservées dans
 `references_photos/` pour comparer les couleurs et les détails.
 
-`extraits_photos/` contient des recadrages directement issus de ces images :
-ils montrent les pixels d'origine, avec leur éclairage, leur perspective et
+`extraits_photos/` contient des recadrages issus de ces images :
+ils montrent leurs détails, avec leur éclairage, leur perspective et
 parfois des objets ou reflets. Ils servent à comparer les matériaux ; ce ne
 sont pas des textures PBR sans raccord.
 
-`planche_textures_couleur.jpg` présente les douze matériaux en une seule
-image. `planche_textures_complete.jpg` montre aussi les cartes normale,
+`planche_textures_couleur.webp` présente les douze matériaux en une seule
+image. `planche_textures_complete.webp` montre aussi les cartes normale,
 rugosité et AO de chaque matériau. Ces planches sont des **aperçus**, pas
 des atlas UV à utiliser directement sur les modèles : utiliser les fichiers
 individuels pour le rendu.
 
-Les images `*_normal.png`, `*_roughness.png` et `*_ao.png` sont des
+Les images `*_normal.webp`, `*_roughness.webp` et `*_ao.webp` sont des
 **estimations automatiques provisoires à partir de la couleur**, pas des
 cartes PBR acquises ou calculées depuis une géométrie réelle. Des taches
 peuvent être interprétées à tort comme du relief. Vérifier et retravailler ces
@@ -36,34 +36,34 @@ sans éclairage intense volontaire ; de petites ombres peuvent subsister.
 
 Chaque matériau est identifié par le même préfixe suivi de :
 
-- `_couleur.jpg` : couleur / base color, en sRGB.
-- `_normal.png` : normale tangentielle estimée, convention OpenGL, en données
+- `_couleur.webp` : couleur / base color, en sRGB.
+- `_normal.webp` : normale tangentielle estimée, convention OpenGL, en données
   non colorimétriques (Non-Color / linéaire). Inverser le canal vert pour une
   convention DirectX, notamment celle utilisée par défaut dans Unreal Engine.
-- `_roughness.png` : rugosité estimée, en données non colorimétriques :
+- `_roughness.webp` : rugosité estimée, en données non colorimétriques :
   noir = lisse, blanc = rugueux.
-- `_ao.png` : occlusion locale estimée, en données non colorimétriques :
+- `_ao.webp` : occlusion locale estimée, en données non colorimétriques :
   blanc = ouvert, noir = occlusion. Facultative ; ne pas l'utiliser comme
   couleur ou comme ombre portée de la pièce.
 
-Les cartes techniques sont en PNG sans perte afin d'éviter les artefacts JPEG
+Les cartes techniques sont en WebP sans perte afin d'éviter les artefacts
 sur les normales et les données de surface. Elles correspondent aux mêmes
 cadrages que leur image couleur.
 
 | Préfixe | Utilisation | Image de référence |
 |---|---|---|
-| `sol_damier` | Carrelage damier de la salle d'attente et, selon le choix artistique, du hall | `references_photos/RDC_salle_attente.jpg` |
-| `sol_hall_terrazzo` | Variante proche du sol moucheté visible dans le hall | `references_photos/RDC_hall.jpg` |
-| `mur_vert` | Peinture verte de la partie basse des murs | `references_photos/RDC_salle_attente.jpg` |
-| `mur_creme` | Enduit clair écaillé de la partie haute des murs | `references_photos/RDC_salle_attente.jpg` |
-| `mur_beton_gris` | Murs tachés de la pharmacie, urgences et escaliers | `references_photos/RDC_pharmacie.jpg` |
-| `plafond_beton` | Surfaces de plafond abîmé ; modéliser les poutres séparément | `references_photos/RDC_salle_attente.jpg` |
-| `facade_brique` | Parties en brique de la façade | `references_photos/exterieur_reference.jpg` |
-| `facade_beton` | Parties en béton de la façade, à combiner avec la brique | `references_photos/exterieur_reference.jpg` |
-| `sol_exterieur` | Cour et aérodrome en asphalte fissuré | `references_photos/exterieur_reference.jpg` |
-| `porte_metal_peint` | Surfaces peintes des portes métalliques | `references_photos/RDC_salle_attente.jpg` |
-| `bois_comptoir` | Bois du comptoir et du mobilier | `references_photos/RDC_salle_attente.jpg` |
-| `vinyle_banc` | Revêtement vert foncé des bancs | `references_photos/RDC_salle_attente.jpg` |
+| `sol_damier` | Carrelage damier de la salle d'attente et, selon le choix artistique, du hall | `references_photos/RDC_salle_attente.webp` |
+| `sol_hall_terrazzo` | Variante proche du sol moucheté visible dans le hall | `references_photos/RDC_hall.webp` |
+| `mur_vert` | Peinture verte de la partie basse des murs | `references_photos/RDC_salle_attente.webp` |
+| `mur_creme` | Enduit clair écaillé de la partie haute des murs | `references_photos/RDC_salle_attente.webp` |
+| `mur_beton_gris` | Murs tachés de la pharmacie, urgences et escaliers | `references_photos/RDC_pharmacie.webp` |
+| `plafond_beton` | Surfaces de plafond abîmé ; modéliser les poutres séparément | `references_photos/RDC_salle_attente.webp` |
+| `facade_brique` | Parties en brique de la façade | `references_photos/exterieur_reference.webp` |
+| `facade_beton` | Parties en béton de la façade, à combiner avec la brique | `references_photos/exterieur_reference.webp` |
+| `sol_exterieur` | Cour et aérodrome en asphalte fissuré | `references_photos/exterieur_reference.webp` |
+| `porte_metal_peint` | Surfaces peintes des portes métalliques | `references_photos/RDC_salle_attente.webp` |
+| `bois_comptoir` | Bois du comptoir et du mobilier | `references_photos/RDC_salle_attente.webp` |
+| `vinyle_banc` | Revêtement vert foncé des bancs | `references_photos/RDC_salle_attente.webp` |
 
 Le bas vert et le haut crème sont deux matériaux distincts à appliquer sur des
 zones distinctes du mur. La façade brique et béton est également à assembler
