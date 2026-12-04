@@ -1,5 +1,18 @@
 # Hôpital psychiatrique zombie — guide des références et de reconstruction 3D
 
+> **Mise à jour des références — partie 01 :** les anciennes images des dossiers
+> `01_EXTERIEUR/VUE_GLOBALE/`, `02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL/` et
+> `V2_REPRISE/02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL/` ont été remplacées. Ces
+> dossiers contiennent maintenant trois vues extérieures (façade, site, côté),
+> une vue intérieure du hall et une coupe 3D conceptuelle du hall. Le tableau
+> maître d'origine est conservé. Les anciens noms de fichiers, inventaires et
+> nombres d'images cités plus bas pour ces trois dossiers sont historiques et
+> ne décrivent plus leur contenu actuel. Les images sont des concepts non cotés.
+> Le hall est fermé par un plafond opaque, sans vue sur les étages supérieurs ;
+> le bâtiment conserve ses étages visibles depuis l'extérieur. Les dimensions
+> et consignes de la partie 01 sont dans `creation_zone_exterieur_01_interieur.txt`
+> à la racine du dépôt.
+
 ## 1. État du projet
 
 Ce dossier est une **base de travail incomplète**. Il contient les quatre images
