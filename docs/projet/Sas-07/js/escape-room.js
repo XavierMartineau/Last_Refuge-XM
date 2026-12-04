@@ -34,11 +34,15 @@ const loading = document.getElementById('game-loading');
 const loadingStatus = document.getElementById('game-load-status');
 const loadingProgress = document.getElementById('game-load-progress');
 function progress(label, done, total) {
-  loadingStatus.textContent = label;
+  const text = window.LastRefugeLangue ? window.LastRefugeLangue.t(label) : label;
   if (Number.isFinite(done) && Number.isFinite(total) && total > 0) {
+    loadingStatus.textContent = text + ' ' + Math.round(Math.min(done, total) / total * 100) + ' %';
     loadingProgress.max = total;
     loadingProgress.value = Math.min(done, total);
-  } else loadingProgress.removeAttribute('value');
+  } else {
+    loadingStatus.textContent = text;
+    loadingProgress.removeAttribute('value');
+  }
 }
 const waitForPaint = () => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
 function blockGameKeys(event) {
