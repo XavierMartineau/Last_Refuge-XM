@@ -76,7 +76,7 @@
   const listeners = [];
   let captureCb = null;
   let defaultDetach = null;
-  let running = false, padActive = false, prev = [], last = 0;
+  let running = false, padActive = false, prev = [], last = 0, lastPad = -1;
   const repeat = {};
 
   function key(code, type = "keydown") {
@@ -135,7 +135,22 @@
   function loop(now) {
     requestAnimationFrame(loop);
     const pad = firstPad();
-    if (!pad) { if (padActive) setActive(false); return; }
+    if (!pad) {
+      if (padActive) setActive(false);
+      prev = [];
+      last = 0;
+      chosen = -1;
+      lastPad = -1;
+      Object.keys(repeat).forEach((name) => { repeat[name].on = false; });
+      return;
+    }
+    // Les boutons et la répétition appartiennent à une manette, pas à l'ensemble des périphériques.
+    if (pad.index !== lastPad) {
+      prev = [];
+      last = 0;
+      lastPad = pad.index;
+      Object.keys(repeat).forEach((name) => { repeat[name].on = false; });
+    }
     const dt = Math.min(.05, (now - (last || now)) / 1000);
     last = now;
     updateModel(pad);
@@ -192,7 +207,16 @@
     document.documentElement.dataset.manette = e.gamepad.id;
     listeners.forEach((l) => l.onConnect && l.onConnect(e.gamepad));
   });
-  addEventListener("gamepaddisconnected", () => { delete document.documentElement.dataset.manette; setActive(false); });
+  addEventListener("gamepaddisconnected", (e) => {
+    if (e.gamepad.index !== chosen) return;
+    delete document.documentElement.dataset.manette;
+    setActive(false);
+    prev = [];
+    last = 0;
+    chosen = -1;
+    lastPad = -1;
+    Object.keys(repeat).forEach((name) => { repeat[name].on = false; });
+  });
   // revenir au clavier / à la souris dès qu’on s’en sert
   ["mousemove", "keydown", "pointerdown"].forEach((t) => addEventListener(t, (e) => { if (padActive && e.isTrusted) setActive(false); }, { passive: true }));
 
@@ -203,7 +227,10 @@
     }
     listeners.push(opts);
     if (!running && "getGamepads" in navigator) { running = true; requestAnimationFrame(loop); }
-    return () => listeners.splice(listeners.indexOf(opts), 1);
+    return () => {
+      const index = listeners.indexOf(opts);
+      if (index >= 0) listeners.splice(index, 1);
+    };
   }
 
   function vibrate(strong = .6, weak = .3, ms = 120) {
