@@ -13,15 +13,15 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Caveat:wght@500;700&family=Special+Elite&family=Rock+Salt&family=Stardos+Stencil:wght@400;700&family=VT323&display=swap">
 <link rel="stylesheet" href="../../menu-et-accueil/css/commun/reglages.css">
-<link rel="stylesheet" href="../css/escape-room.css?v=20261204c">
+<link rel="stylesheet" href="../css/escape-room.css?v=20261204e">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Share+Tech+Mono&display=swap">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.6/build/index.module.js"}}</script>
-<script src="../../menu-et-accueil/js/commun/langue.js?v=20261204d"></script>
+<script src="../../menu-et-accueil/js/commun/langue.js?v=20261204e"></script>
 <script src="../../menu-et-accueil/js/commun/preferences.js"></script>
-<script src="../../menu-et-accueil/js/commun/reglages.js?v=20261204d"></script>
+<script src="../../menu-et-accueil/js/commun/reglages.js?v=20261204e"></script>
 <script src="../../menu-et-accueil/js/commun/manette-menus.js?v=20261204d"></script>
 <script src="../js/rapport-crash.js?v=20261127a"></script>
-<script type="module" src="../js/escape-room.js?v=20261204d" onerror="document.getElementById('game-load-status').textContent='Chargement impossible. Vérifiez la connexion puis rechargez la page.';document.getElementById('game-load-retry').hidden=false;window.reportGameCrash(new Error('Impossible de charger le moteur 3D ou une de ses dépendances.'),'Chargement du moteur')"></script>
+<script type="module" src="../js/escape-room.js?v=20261204e" onerror="document.getElementById('game-load-status').textContent='Chargement impossible. Vérifiez la connexion puis rechargez la page.';document.getElementById('game-load-retry').hidden=false;window.reportGameCrash(new Error('Impossible de charger le moteur 3D ou une de ses dépendances.'),'Chargement du moteur')"></script>
 </head>
 <body>
 <div id="game-crash-notice" role="alert" hidden>
@@ -32,6 +32,7 @@
   <div class="game-loading__panel">
     <small>LAST REFUGE · SAS 07</small>
     <h1>Préparation de l’évasion</h1>
+    <p class="game-loading__subtitle">INITIALISATION DU SAS · 07</p>
     <p id="game-load-status">Chargement du moteur 3D…</p>
     <progress id="game-load-progress" aria-label="Progression de l’étape en cours"></progress>
     <p class="game-loading__hint">La Gate 4 et le bunker sont préparés avant le début de la partie.</p>
@@ -53,7 +54,14 @@
 
 <button class="hud" id="back">← Quitter le zoom</button>
 <button class="hud" id="menub" aria-label="Menu" title="Menu (Échap)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<div class="hud" id="fps-widget"><button id="fps-toggle" type="button" aria-pressed="true" title="Afficher ou masquer les images par seconde">FPS</button><output id="fps-value" aria-live="off">-- FPS</output><output id="perf-test-status" aria-live="polite" hidden></output></div>
+<div class="hud" id="fps-widget"><button id="fps-toggle" type="button" aria-pressed="true" title="Afficher ou masquer les images par seconde">FPS</button><output id="fps-value" aria-live="off">-- FPS</output></div>
+<section class="hud" id="perf-test" aria-label="Test de performance" hidden>
+  <strong>TEST DE PERFORMANCE</strong>
+  <output id="perf-test-status" aria-live="polite"></output>
+  <progress id="perf-test-progress" max="30" value="0" aria-label="Progression du test de performance"></progress>
+  <p id="perf-test-hardware"></p>
+  <small>Déplacez-vous pendant le test.</small>
+</section>
 <div class="modal" id="menu"><div class="box menu" role="dialog" aria-label="Options">
   <header><div><small>BUNKER 07 · SECTEUR NORD</small><h3>Options</h3></div><button id="menux" class="x" aria-label="Fermer">×</button></header>
   <section><h4>Jeu</h4>

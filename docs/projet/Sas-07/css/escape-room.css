@@ -6,11 +6,12 @@ html,body{margin:0;height:100%;background:var(--ink);color:var(--txt);font:500 1
 #game-crash-notice{position:fixed;z-index:10001;top:16px;left:50%;transform:translateX(-50%);width:min(520px,90vw);padding:14px;background:#1b1b19;border:1px solid #f2b705;color:#fff;text-align:center}
 #game-crash-notice[hidden],#game-crash-download[hidden]{display:none}
 #game-crash-notice p{margin:0 0 8px}#game-crash-download{color:#ffd23f}
-#game-loading{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:radial-gradient(ellipse at center,#1d2419,#080b08 72%);color:#e4e1cf}
+#game-loading{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:repeating-linear-gradient(0deg,#0002 0 2px,transparent 2px 5px),radial-gradient(ellipse at 50% 20%,#2b2e20,#080b08 72%);color:#e4e1cf}
 #game-loading[hidden]{display:none}
-.game-loading__panel{width:min(520px,100%);box-sizing:border-box;padding:28px;border:1px solid #6b5a3a;background:#0a0c0af2;box-shadow:0 20px 70px #000b}
+.game-loading__panel{width:min(560px,100%);box-sizing:border-box;padding:32px;border:1px solid #6b5a3a;border-top:6px solid #f2b705;background:linear-gradient(145deg,#191c16f7,#080a08f7);box-shadow:0 20px 70px #000b,inset 0 0 35px #0007}
 .game-loading__panel small{color:var(--amber);font-size:13px;letter-spacing:.16em}
-.game-loading__panel h1{margin:12px 0 20px;font-size:clamp(24px,5vw,36px);text-transform:uppercase}
+.game-loading__panel h1{margin:12px 0 4px;font-size:clamp(24px,5vw,36px);text-transform:uppercase}
+.game-loading__subtitle{margin:0 0 28px;color:#a6ac99;font-size:12px;letter-spacing:.18em}
 #game-load-status{min-height:1.5em;margin:0 0 12px}
 #game-load-progress{width:100%;height:10px;accent-color:var(--amber)}
 .game-loading__hint{margin:16px 0 0;color:#a6ac99;font-size:14px}
@@ -101,9 +102,17 @@ button.no{background:#3a4038;color:var(--txt)}
 #menub{pointer-events:auto;right:14px;top:calc(14px + env(safe-area-inset-top,0px));width:36px;height:36px;padding:0;display:grid;place-items:center;background:#0a0c0a8c;color:#b9bca8;border:1px solid #ffffff1c;border-radius:8px;backdrop-filter:blur(6px);transition:color .15s,border-color .15s}
 #menub:hover{color:var(--amber);border-color:#ffb34766}
 #fps-widget{right:14px;top:calc(96px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:6px;pointer-events:auto}
-#fps-toggle,#fps-value,#perf-test-status{padding:6px 8px;font:700 12px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.1em;color:#dfe2cc;background:#0a0c0ae6;border:1px solid #ffffff38;border-radius:6px}
+#fps-toggle,#fps-value{padding:6px 8px;font:700 12px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.1em;color:#dfe2cc;background:#0a0c0ae6;border:1px solid #ffffff38;border-radius:6px}
 #fps-toggle[aria-pressed="true"]{color:var(--amber);border-color:var(--amber)}
 #fps-value[hidden]{display:none}
+#perf-test{right:14px;top:calc(140px + env(safe-area-inset-top,0px));width:min(270px,calc(100vw - 28px));padding:12px;box-sizing:border-box;background:#0a0c0aee;border:1px solid #6b5a3a;border-top:3px solid #f2b705;box-shadow:0 8px 24px #0009;font:500 13px "Barlow Condensed","Arial Narrow",sans-serif}
+#perf-test[hidden]{display:none}
+#perf-test strong,#perf-test-status{display:block;letter-spacing:.08em}
+#perf-test strong{color:var(--amber)}
+#perf-test-status{margin:7px 0}
+#perf-test-progress{width:100%;height:8px;accent-color:var(--amber)}
+#perf-test-hardware{margin:6px 0;color:#b8bca9;overflow-wrap:anywhere}
+#perf-test small{color:#a6ac99}
 #menu{backdrop-filter:blur(7px);background:#02040299}
 .box.menu{width:min(540px,92vw);max-height:92dvh;overflow:auto;padding:0;text-align:left;border:1px solid #ffffff22;border-radius:14px;background:linear-gradient(180deg,#151915f2,#0b0e0bf7);box-shadow:0 30px 80px #000c,inset 0 1px 0 #ffffff14;position:relative}
 .box.menu::before{content:'';position:absolute;left:24px;right:24px;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--amber),transparent);opacity:.8}

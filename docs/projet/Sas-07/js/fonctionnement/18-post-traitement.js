@@ -133,14 +133,33 @@ const perf = {
   renderScale: 100,
   beforeLowEnd: null
 };
-const performanceTest = { active: false, elapsed: 0, frames: 0, skip: true, done: null };
+const BENCHMARK_DURATION = 30;
+const performanceTest = { active: false, elapsed: 0, phaseElapsed: 0, frames: 0, slowFrames: 0, skip: true, results: [] };
+const performanceTestPanel = document.getElementById('perf-test');
 const performanceTestStatus = document.getElementById('perf-test-status');
-function performanceTestStart(done) {
-  Object.assign(performanceTest, { active: true, elapsed: 0, frames: 0, skip: true, done });
-  performanceTestStatus.hidden = false;
-  performanceTestStatus.textContent = 'TEST · 120 s';
+const performanceTestProgress = document.getElementById('perf-test-progress');
+function performanceTestStart(profiles, applyProfile, done) {
+  Object.assign(performanceTest, { active: true, elapsed: 0, phaseElapsed: 0, frames: 0, slowFrames: 0, skip: true, results: [], profiles, applyProfile, done });
+  const hardware = document.getElementById('perf-test-hardware');
+  const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
+  const gpu = GPU_INFO.name || t('GPU non communiqué');
+  const cores = Number.isFinite(navigator.hardwareConcurrency) && navigator.hardwareConcurrency > 0
+    ? ' · ' + navigator.hardwareConcurrency + ' ' + t('cœurs logiques signalés') : '';
+  hardware.textContent = gpu + ' · ' + t('Texture max.') + ' ' + GPU_INFO.maxTexture + ' px' + cores;
+  performanceTestProgress.value = 0;
+  performanceTestPanel.hidden = false;
+  applyProfile(profiles[0]);
+  performanceTestStatus.textContent = t('Profil testé') + ' : ' + t(profiles[0].label) + ' · 30 s';
+}
+function performanceTestCancel() {
+  performanceTest.active = false;
+  performanceTestPanel.hidden = true;
 }
 function performanceTestPause() {
+  if (performanceTest.active) {
+    const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
+    performanceTestStatus.textContent = t('Test en pause');
+  }
   performanceTest.skip = true;
 }
 function performanceTestFrame(delta) {
@@ -150,14 +169,31 @@ function performanceTestFrame(delta) {
     return;
   }
   performanceTest.elapsed += delta;
+  performanceTest.phaseElapsed += delta;
   performanceTest.frames++;
-  const remaining = Math.max(0, Math.ceil(120 - performanceTest.elapsed));
-  performanceTestStatus.textContent = 'TEST · ' + remaining + ' s';
-  if (remaining === 0) {
-    const fps = performanceTest.frames / performanceTest.elapsed;
-    performanceTest.active = false;
-    performanceTestStatus.hidden = true;
-    performanceTest.done(fps);
+  if (delta > 0.05) performanceTest.slowFrames++;
+  const remaining = Math.max(0, Math.ceil(BENCHMARK_DURATION - performanceTest.elapsed));
+  const profile = performanceTest.profiles[performanceTest.results.length];
+  const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
+  const status = t('Profil testé') + ' : ' + t(profile.label) + ' · ' + remaining + ' s';
+  if (performanceTestStatus.textContent !== status) {
+    performanceTestStatus.textContent = status;
+    performanceTestProgress.value = Math.min(BENCHMARK_DURATION, performanceTest.elapsed);
+  }
+  if (performanceTest.phaseElapsed >= BENCHMARK_DURATION / performanceTest.profiles.length) {
+    performanceTest.results.push({
+      profile: profile.id, fps: performanceTest.frames / performanceTest.phaseElapsed,
+      frames: performanceTest.frames, slowFrames: performanceTest.slowFrames
+    });
+    if (performanceTest.results.length === performanceTest.profiles.length) {
+      const results = performanceTest.results;
+      performanceTestProgress.value = BENCHMARK_DURATION;
+      performanceTestCancel();
+      performanceTest.done(results);
+    } else {
+      Object.assign(performanceTest, { phaseElapsed: 0, frames: 0, slowFrames: 0, skip: true });
+      performanceTest.applyProfile(performanceTest.profiles[performanceTest.results.length]);
+    }
   }
 }
 const textureSources = new Map();
@@ -295,7 +331,7 @@ function perfTick() {
   const now = performance.now(),
     d = now - perf.last;
   perf.last = now;
-  if (document.hidden || d > 400 || modalOpen) return;
+  if (document.hidden || d > 400 || modalOpen || performanceTest.active) return;
   perf.acc += d;
   perf.n++;
   perf.cool -= d;

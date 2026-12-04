@@ -138,18 +138,34 @@
       say('Le test de performance est déjà en cours.', 5000);
       return;
     }
-    performanceTestStart((fps) => {
-      S = R.adjustedValues(R.load(), fps, GPU_INFO.software);
+    const profiles = [
+      { id: 'potato', label: 'Potato PC' },
+      { id: 'low', label: 'Faible' },
+      { id: 'normal', label: 'Normal' },
+      { id: 'high', label: 'Haut' }
+    ];
+    const testedProfiles = GPU_INFO.software ? profiles.slice(0, 1) : profiles;
+    performanceTestStart(testedProfiles, (profile) => {
+      setLowEndMode(false);
+      perf.s = 1;
+      perf.cut = false;
+      flash.castShadow = FL.shadows;
+      applyGraphics(R.benchmarkValues(R.load(), profile.id, GPU_INFO.maxTexture));
+    }, (results) => {
+      const selected = R.chooseBenchmarkResult(results);
+      S = R.adjustedValues(R.load(), results, GPU_INFO.maxTexture);
       const stored = R.save(S);
       applyGraphics(S);
       if (ui && stored) ui.refresh();
       const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
       say(stored
-        ? t('Test terminé : {fps} FPS en moyenne. Preset ajusté enregistré.').replace('{fps}', Math.round(fps))
+        ? t('Test terminé : profil {profil}, {fps} FPS. Preset ajusté enregistré.')
+          .replace('{profil}', t(profiles.find((profile) => profile.id === selected.profile).label))
+          .replace('{fps}', Math.round(selected.fps))
         : t('Test terminé, mais impossible d’enregistrer le preset ajusté.'), 9000);
     });
     const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
-    say(t('Test graphique : jouez pendant deux minutes. Le test se met en pause dans les menus.'), 7000);
+    say(t('Test graphique : jouez pendant 30 secondes. Le test se met en pause dans les menus.'), 7000);
   }
   window.startGraphicsBenchmark = startBenchmark;
   let ui = null;
@@ -199,7 +215,12 @@
       },
       onChange: (id, v, all) => {
         S = all;
-        if (id === 'graphicsPreset') applyGraphics(all);
+        if (performanceTest.active && (id === 'graphicsPreset' || R.graphicsKeys.includes(id))) {
+          performanceTestCancel();
+          applyGraphics(all);
+          const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
+          say(t('Test annulé : les réglages graphiques ont été modifiés.'), 6000);
+        } else if (id === 'graphicsPreset') applyGraphics(all);
         else apply(id, v);
       }
     });

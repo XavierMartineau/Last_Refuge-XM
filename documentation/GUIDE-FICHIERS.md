@@ -90,7 +90,7 @@ Chemins relatifs à `docs/projet/Sas-07/`. L'HTML fournit les éléments du HUD 
 | `js/fonctionnement/21-dev-mode.js` | Outils de test et préparation des ressources avant la partie. |
 | `js/commandes/22-reglages-manette.js` | Application des réglages, console en jeu et commandes manette. |
 
-Le test de performance mesure deux minutes de jeu actif ; les menus et l'onglet masqué ne comptent pas. Les images redimensionnables sont réduites en mémoire, sans modifier les fichiers officiels. Les textures techniques non prises en charge restent inchangées.
+Le test de performance compare les profils pendant 30 secondes de jeu actif ; les menus et l'onglet masqué ne comptent pas. Les images redimensionnables sont réduites en mémoire, sans modifier les fichiers officiels. Les textures techniques non prises en charge restent inchangées.
 
 ### Monde et générateurs
 

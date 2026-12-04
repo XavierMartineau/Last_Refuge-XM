@@ -194,17 +194,23 @@
     low: { textureSize: 1024, renderScale: 80, bloom: false, shadows: false, viewDistance: 120, lowEnd: false },
     potato: { textureSize: 512, renderScale: 50, bloom: false, shadows: false, viewDistance: 60, lowEnd: true }
   };
-  function adjustedValues(values, fps, software) {
-    const level = software || fps < 30 ? presets.potato : fps < 45 ? presets.low : fps < 55 ? presets.normal : null;
-    const result = Object.fromEntries(graphicsKeys.map((key) => [key, values[key]]));
-    if (level) {
-      result.textureSize = Math.min(result.textureSize || Infinity, level.textureSize);
-      result.renderScale = Math.min(result.renderScale, level.renderScale);
-      result.viewDistance = Math.min(result.viewDistance, level.viewDistance);
-      result.shadows = result.shadows && level.shadows;
-      result.bloom = result.bloom && level.bloom;
-      result.lowEnd = result.lowEnd || level.lowEnd;
+  function benchmarkValues(values, profile, maxTexture) {
+    const result = { ...presets[profile] };
+    if (Number.isFinite(maxTexture) && maxTexture > 0) {
+      result.textureSize = [4096, 2048, 1024, 512].find((size) => size <= result.textureSize && size <= maxTexture) || 512;
     }
+    return { ...values, ...result };
+  }
+  function chooseBenchmarkResult(results) {
+    const usable = results.filter((result) => result.frames > 0 && result.fps >= 50 && result.slowFrames / result.frames <= 0.05);
+    const selected = usable.length ? usable[usable.length - 1] : results[0];
+    if (!selected) throw new Error("Aucun résultat de test graphique disponible.");
+    return selected;
+  }
+  function adjustedValues(values, results, maxTexture) {
+    const selected = chooseBenchmarkResult(results);
+    const tested = benchmarkValues(values, selected.profile, maxTexture);
+    const result = Object.fromEntries(graphicsKeys.map((key) => [key, tested[key]]));
     return { ...values, ...result, graphicsPreset: "adjusted", adjustedGraphics: result };
   }
 
@@ -296,10 +302,10 @@
     const tabs = TABS.map((t) => ({ ...t, sections: t.sections.map((s) => ({ ...s, rows: s.rows.slice() })) })).concat(opts.extraTabs || []);
     if (opts.onBenchmark) {
       tabs.find((t) => t.id === "affichage").sections.find((s) => s.title === "Graphismes").rows.push({
-        type: "action", label: "Tester les paramètres", button: "Démarrer · 2 min",
+        type: "action", label: "Tester les paramètres", button: "Démarrer · 30 s",
         desc: context === "site"
-          ? "Ouvre le Sas 07 et mesure les images par seconde pendant deux minutes de jeu actif. Déplacez-vous pendant le test ; il se met en pause dans les menus ou si l’onglet est masqué."
-          : "Mesure les images par seconde pendant deux minutes de jeu actif, puis adapte automatiquement les réglages. Le test se met en pause dans les menus ou si l’onglet est masqué.",
+          ? "Ouvre le Sas 07 et teste plusieurs profils pendant 30 secondes de jeu actif. Déplacez-vous pour tester différentes zones. Le test se met en pause dans les menus ou si l’onglet est masqué."
+          : "Teste plusieurs profils pendant 30 secondes de jeu actif et choisit le plus élevé suffisamment fluide. Déplacez-vous pour tester différentes zones. Le test se met en pause dans les menus ou si l’onglet est masqué.",
         run: opts.onBenchmark
       });
     }
@@ -709,5 +715,5 @@
     return keyLabel([].concat(v || [])[0]);
   }
 
-  window.LastRefugeReglages = { mount, load, save, defaults, TABS, keyLabel, actionKey, graphicsKeys, adjustedValues };
+  window.LastRefugeReglages = { mount, load, save, defaults, TABS, keyLabel, actionKey, graphicsKeys, benchmarkValues, chooseBenchmarkResult, adjustedValues };
 })();
