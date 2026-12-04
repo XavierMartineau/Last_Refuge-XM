@@ -40,9 +40,9 @@ Avant toute modification :
 - Inspecte la structure du dépôt, les fichiers de démarrage du jeu, les scènes 3D, les chargeurs d’assets, les contrôles, les collisions, les matériaux, l’éclairage et les générateurs existants.
 - Identifie la manière normale de lancer et tester le projet. Réutilise le pipeline déjà en place ; ne crée pas de viewer isolé ou de second moteur.
 - Lis le guide de références :
-  a_integrer_avec_ia/claude_en_ligne/images-references/hopital_2.0/HOPITAL_PSYCHIATRIQUE_ZOMBIE_REFERENCE_MASTER/README.md
+  docs/assets/images/references/hopital_2.0/HOPITAL_PSYCHIATRIQUE_ZOMBIE_REFERENCE_MASTER/README.md
 - Lis le guide des textures :
-  a_integrer_avec_ia/claude_en_ligne/images-references/hopital_2.0/HOPITAL_PSYCHIATRIQUE_ZOMBIE_REFERENCE_MASTER/texture/README.md
+  docs/assets/images/references/hopital_2.0/HOPITAL_PSYCHIATRIQUE_ZOMBIE_REFERENCE_MASTER/texture/README.md
 - Examine les images pertinentes dans :
   00_MASTER_REFERENCE_BOARD/
   01_EXTERIEUR/VUE_GLOBALE/
