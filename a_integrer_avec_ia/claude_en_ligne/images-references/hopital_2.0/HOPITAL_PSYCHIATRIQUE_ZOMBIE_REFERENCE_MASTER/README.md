@@ -13,8 +13,7 @@
 > une même maquette, et les vues de toiture ou de côté ne sont pas des plans.
 > Le hall est fermé par un plafond opaque, sans vue sur les étages supérieurs ;
 > le bâtiment conserve ses étages visibles depuis l'extérieur. Les dimensions
-> et consignes de la partie 01 sont dans `creation_zone_exterieur_01_interieur.txt`
-> à la racine du dépôt.
+> et consignes de la partie 01 sont dans le [prompt de création](../../../creation_zone_exterieur_01_interieur.txt).
 >
 > Des séries de six concepts ont été ajoutées dans `02_REZ_DE_CHAUSSEE/ESCALIERS/`,
 > `02_REZ_DE_CHAUSSEE/ASCENSEURS/` et `01_EXTERIEUR/VEHICULES/AMBULANCE/`.
