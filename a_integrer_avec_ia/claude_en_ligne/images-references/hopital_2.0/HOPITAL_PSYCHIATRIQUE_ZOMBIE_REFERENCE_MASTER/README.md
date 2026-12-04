@@ -4,8 +4,8 @@
 > `01_EXTERIEUR/VUE_GLOBALE/`, `02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL/` et
 > `V2_REPRISE/02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL/` ont été remplacées. Ces
 > dossiers contiennent six premières vues extérieures et trois vues complémentaires
-> de l'arrière et des côtés. `11_TOIT_HELIPORT/` contient deux concepts montrant
-> l'héliport et son accès par l'escalier. Les six vues du hall sont réparties :
+> de l'arrière et des côtés. `11_TOIT_HELIPORT/` contient six concepts montrant
+> l'héliport, ses côtés et son accès par l'escalier. Les six vues du hall sont réparties :
 > cinq dans le premier dossier du hall et une coupe 3D dans le dossier V2. Le tableau
 > maître d'origine est conservé. Les anciens noms de fichiers, inventaires et
 > nombres d'images cités plus bas pour ces trois dossiers sont historiques et
@@ -16,6 +16,14 @@
 > le bâtiment conserve ses étages visibles depuis l'extérieur. Les dimensions
 > et consignes de la partie 01 sont dans `creation_zone_exterieur_01_interieur.txt`
 > à la racine du dépôt.
+>
+> Des séries de six concepts ont été ajoutées dans `02_REZ_DE_CHAUSSEE/ESCALIERS/`,
+> `02_REZ_DE_CHAUSSEE/ASCENSEURS/` et `01_EXTERIEUR/VEHICULES/AMBULANCE/`.
+> Pour l'ambulance, la vue de dessus figure sur une planche de plusieurs vues,
+> et non sur une image isolée. La vue de dessus des ascenseurs est une coupe
+> oblique, pas un plan orthographique. Les images d'une série ne représentent
+> pas forcément une géométrie identique : accès, volées, mobilier et proportions
+> doivent être harmonisés et confrontés au prompt avant la modélisation.
 
 ## 1. État du projet
 
