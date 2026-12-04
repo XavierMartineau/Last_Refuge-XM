@@ -72,6 +72,7 @@ LAST-REFUGE-XM/
     │   │   ├── lunettes/ · couvre-chefs/ · details-visage/ · especes/
     │   │   ├── corps/ · tenues/ · pantalons/ · bottes/ · gants/ · bras/
     │   │   ├── equipement/ · sacs-a-dos/ · armes/ · assemblage/
+    │   ├── images/references/        références classées par thème
     │   └── svg/                      illustrations (pénitencier, enceinte, bloc cellulaire, bunker, favicon)
     ├── css/      commun/ (site.css, reglages.css) + une feuille par page ; escape-room/Sas-07/
     ├── data/     content.json (textes des pages)
