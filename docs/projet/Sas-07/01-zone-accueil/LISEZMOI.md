@@ -19,6 +19,24 @@ Dans `z17_monde.glb`, le bunker est placé sous la falaise, dans le nœud `Bunke
 
 Le sol du sas est donc au niveau du sol du tunnel (y = 0) et la salle mère se trouve à y = −45.
 
+## Repères de taille pour refaire le personnage 3D
+
+Le jeu charge `z17_monde.glb` sans mise à l'échelle supplémentaire : dans le monde final, **1 unité correspond à 1 mètre**. Les mesures ci-dessous sont celles de la scène chargée dans le jeu, avec les portes dans leur état initial. Elles décrivent l'encombrement des modèles, pas nécessairement le passage libre.
+
+| Modèle | Dimensions approximatives | Remarque |
+|---|---|---|
+| Porte-coffre Gate 4 (`Vault_Gate4_Porte`) | 6,24 m × 6,09 m × 1,38 m | Boîte englobante mondiale X × Y × Z, détails et mécanismes de la porte inclus. Le disque principal est d'environ 5,80 m de diamètre. |
+| Porte automatique du tunnel (`Porte_Auto_Bunker`) | 4,50 m de large × 4,26 m de haut × 0,53 m de profondeur | Deux battants ; chacun mesure environ 2,24 m × 4,26 m. |
+| Porte du couloir (`Porte_Auto_Couloir`) | 1,95 m × 3,14 m × 0,93 m | Boîte englobante mondiale ; la porte est orientée dans le monde. |
+| Porte de décontamination (`Porte_Auto_Decon_Entree`) | 1,85 m × 2,44 m × 0,18 m | Dimensions mondiales dans la position initiale. |
+| Porte du poste Gate 4 (`Poste_Gate4_A_Porte`) | 1,19 m × 2,16 m × 0,11 m | Vantail ; le passage peut différer. |
+| Trappe de secours (`Trappe_Secours_Porte`) | 2,46 m × 2,46 m × 0,50 m | Porte ronde, boîte englobante avec ses détails. |
+| Portail de clôture, un battant | 3,02 m × 3,30 m × 7,56 m | Encombrement mondial X × Y × Z du battant dans sa position initiale, pas sa largeur de passage. |
+
+Le modèle humain actuel sans accessoires optionnels, mais avec tenue simple et chaussures par défaut, mesure environ **1,74 m** de haut. Les modèles masculin et féminin mesurés occupent respectivement environ 0,62 m et 0,51 m de large, bras compris. La caméra debout est à **1,60 m au-dessus des pieds** ; le rayon de collision indiqué dans les métadonnées du bunker est de 0,25 m. Les styles d'espèce, les cheveux et les équipements peuvent modifier l'encombrement visuel.
+
+La méthode, les repères du squelette existant et une proposition de base sans accessoires pour les nouveaux modèles sont dans [Grandeur_personnage_3d.txt](../../../../documentation/Grandeur_personnage_3d.txt). Ces cotes ne modifient pas le personnage actuel et devront être validées en jeu.
+
 ## Si tu charges les niveaux séparément (Z17Levels)
 
 | Depuis | Déclencheur | Niveau chargé | Point d'arrivée |

@@ -1,0 +1,67 @@
+LAST REFUGE · XM — Référence de grandeur pour les nouveaux personnages 3D
+
+OBJECTIF
+Préparer un nouveau corps 3D et les points d'attache des futurs vêtements,
+accessoires et armes. Les valeurs proposées ci-dessous sont des repères de
+travail, pas des dimensions déjà implémentées ni des modèles terminés.
+
+ÉCHELLE DU JEU
+- Monde utilisé : docs/projet/Sas-07/01-zone-accueil/z17_monde.glb.
+- 1 unité du monde final = 1 mètre. Axe Y vers le haut.
+- Origine conseillée : centre entre les pieds, au niveau du sol (Y = 0).
+- Conserver une échelle d'objet de 1, 1, 1 après export.
+- Dans le jeu, la caméra debout est à 1,60 m au-dessus du sol sous les pieds.
+  Ce repère est une position de caméra, pas une mesure de la taille totale.
+- La collision du joueur est distincte du maillage : le rayon documenté est
+  0,25 m. Vérifier les passages en jeu, pas seulement dans le logiciel 3D.
+
+RÉFÉRENCE MESURÉE SUR LES MODÈLES ACTUELS
+- Corps masculin et féminin avec cheveux, barbe, couvre-chef, lunettes,
+  sac, équipement et arme désactivés ; tenue simple et chaussures présentes :
+  hauteur environ 1,742 m, du point le plus bas au point le plus haut.
+- Largeur avec bras et mains : environ 0,615 m (masculin) et 0,514 m (féminin).
+  Profondeur mesurée : environ 0,351 m. Ce sont des boîtes englobantes de la
+  pose initiale, pas des mensurations anatomiques sans vêtements.
+- Le modèle courant n'a pas d'option de corps entièrement nu : ne pas
+  présenter ces valeurs comme les dimensions exactes d'un corps nu.
+- Les variantes « autres » peuvent avoir une échelle ou des particularités
+  différentes ; ne pas supposer que toutes mesurent 1,742 m.
+
+REPÈRES EXISTANTS POUR LE RIG HUMAIN (mètres depuis le sol)
+- Centre de la tête : Y = 1,58 m ; centre des yeux ordinaires : Y ≈ 1,595 m.
+- Articulations des épaules : Y = 1,31 m ; X ≈ ±0,20 m pour le modèle
+  masculin et ±0,155 m pour le modèle féminin.
+- Coudes : environ 0,30 m sous les épaules ; poignets : environ 0,275 m
+  sous les coudes avant application des rotations de la pose.
+- Articulations de hanches : Y = 0,93 m, X ≈ ±0,085 m ; genoux : Y ≈ 0,49 m.
+Ces repères proviennent du code de construction et non d'un squelette GLB.
+Les rotations, formes et variantes modifient les positions visibles.
+
+PROPOSITION POUR LE NOUVEAU CORPS, SANS ACCESSOIRES
+- Créer d'abord un corps neutre sans casque, sac, arme ni pièces rapportées.
+- Viser 1,74 m de la plante des pieds au sommet du crâne ; placer les yeux
+  près de 1,60 m pour rester cohérent avec la caméra existante.
+- Garder des pieds au sol et des bras proches du corps ; utiliser les repères
+  des épaules, hanches, coudes et genoux ci-dessus comme point de départ.
+- Prévoir des mains et doigts articulables ainsi que des points d'attache
+  main droite / main gauche. Les armes seront des modèles séparés : leur
+  position et leur échelle devront être ajustées aux mains et animations.
+- Prévoir des points d'attache séparés pour cheveux, vêtements et équipement,
+  sans compter leur épaisseur dans la taille du corps de base.
+- Vérifier le résultat en première et troisième personne, les pieds sur le
+  sol et les collisions, notamment à la porte du poste de 2,16 m de haut.
+
+REPÈRES DE LA SCÈNE
+- Disque principal de la porte-coffre Gate 4 : environ 5,80 m de diamètre.
+- Porte automatique du tunnel : environ 4,50 m de large et 4,26 m de haut.
+- Porte du poste Gate 4 : environ 1,19 m de large et 2,16 m de haut.
+- Trappe ronde : environ 2,46 m de diamètre.
+Voir docs/projet/Sas-07/01-zone-accueil/LISEZMOI.md pour les autres mesures
+et pour la différence entre encombrement des modèles et passage libre.
+
+MÉTHODE
+Les dimensions des portes sont des boîtes englobantes Three.js dans la scène
+du jeu après chargement du monde et application des transformations. Les
+mesures du personnage viennent de buildCharacter avec accessoires optionnels
+désactivés. Arrondis, poses, accessoires, animations et rotations peuvent
+modifier l'encombrement : revérifier après tout remplacement de modèle.
