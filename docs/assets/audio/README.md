@@ -1,7 +1,7 @@
 # Sons du Sas 07
 
 Enregistrements des effets sonores du jeu, tels qu’ils sont synthétisés en direct par
-`docs/js/escape-room/Sas-07/09-son.js` (Web Audio : filtres, écho et compresseur compris).
+`docs/projet/Sas-07/js/fonctionnement/09-son.js` (Web Audio : filtres, écho et compresseur compris).
 Le nom de chaque fichier correspond à l’identifiant utilisé dans le code : `SND.play('door')` → `door.wav`.
 
 Format : WAV PCM 16 bits, mono, 44,1 kHz. Les volumes sont ceux du jeu (non normalisés).

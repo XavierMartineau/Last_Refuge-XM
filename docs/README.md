@@ -6,6 +6,7 @@ Les médias restent dans `docs/assets/` :
 - `assets/creation-personnage/` : SVG classés par catégorie, manifest et données non graphiques du créateur.
 - `assets/svg/` regroupe les illustrations du site.
 - `assets/images/references/` classe les images par thème : lieux, sanitaires, véhicules et hôpital.
+
 Les pages avant le lancement et leurs ressources sont dans `docs/projet/menu-et-accueil/` :
 
 - `css/` : styles des pages et styles partagés dans `commun/`.
@@ -13,7 +14,10 @@ Les pages avant le lancement et leurs ressources sont dans `docs/projet/menu-et-
 - `html/` : choix du mode, hub solo, Options, DEV et créateur de personnage.
 - `js/` : scripts de ces pages et modules partagés avec le jeu dans `commun/`.
 
-Les fichiers restants du jeu sont encore dans `docs/css/escape-room/`,
-`docs/html/escape-room/` et `docs/js/escape-room/` en attendant la deuxième section.
+Les fichiers du jeu et du HUD sont dans `docs/projet/Sas-07/`, classés dans `css/`,
+`html/` et `js/`. Les dossiers des trois zones sont réservés aux niveaux.
+Dans `js/`, les scripts sont regroupés par rôle : `hud/`, `commandes/`,
+`fonctionnement/`, `personnage/` et `ancien-niveau/`. Le chargeur à la racine
+de `js/` conserve leur ordre d'exécution.
 
 Les pages `index.html` et `404.html` restent à la racine.

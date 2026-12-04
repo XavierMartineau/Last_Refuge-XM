@@ -18,7 +18,7 @@ three.js est chargé depuis le CDN jsDelivr (connexion Internet requise).
    - **01 Fiche d’écrou** : créateur 3D intégré ; son dernier bouton « Trouver sa salle d’évasion » débloque l’étape 02 ;
    - **02 Salle d’évasion** : ouvre `docs/projet/menu-et-accueil/html/choix-salle/choix-salle.html` (catalogue classé par difficulté, nombre de salles et durée, avec description et rapport de situation) ;
    - **03 Lancement** : débloquée quand une salle est choisie, prépare le bunker avant de lancer le jeu dans toute la fenêtre du navigateur.
-4. `docs/html/escape-room/Sas-07/escape-room.html` — escape room 3D « Sas 07 ». Le monde de départ Gate 4 et bunker a été retiré en attendant son remplacement : **le jeu n'est temporairement pas jouable**. L'archive `a_integrer_avec_ia/dans_le_projet/z17_bunker.zip` est conservée.
+4. `docs/projet/Sas-07/html/escape-room.html` — escape room 3D « Sas 07 ». Le monde de départ Gate 4 et bunker a été retiré en attendant son remplacement : **le jeu n'est temporairement pas jouable**. L'archive `a_integrer_avec_ia/dans_le_projet/z17_bunker.zip` est conservée.
 
 **Langues :** le site existe en français et en anglais. Le sélecteur FR / EN est en haut du menu principal (et dans Options › Affichage › Langue / Language) ; le choix est mémorisé avec les réglages. La traduction est faite à l’affichage par `docs/projet/menu-et-accueil/js/commun/langue.js` (dictionnaire français → anglais) : pour un nouveau texte, ajoutez sa traduction dans ce fichier.
 
@@ -64,19 +64,17 @@ LAST-REFUGE-XM/
 ├── index.html · 404.html            points d’entrée à la racine
 └── docs/
     ├── assets/                       médias et bibliothèque 3D du détenu
-    ├── projet/menu-et-accueil/
-    │   ├── css/                      styles des pages et styles communs
-    │   ├── data/                     textes des pages
-    │   ├── html/                     pages avant le lancement
-    │   └── js/                       scripts des pages et modules communs
-    ├── css/escape-room/              styles du jeu
-    ├── html/escape-room/             page du jeu
-    └── js/escape-room/               scripts du jeu
+    └── projet/
+        ├── menu-et-accueil/          pages, styles, données et scripts avant le jeu
+        └── Sas-07/
+            ├── css/ · html/          interface du jeu
+            ├── js/                   hud, commandes, fonctionnement, personnage, ancien niveau
+            └── zone-acceuil/ · zone bunker/ · zone hospital/
 ```
 
 Les modèles du détenu sont **générés par le code**, ce qui permet toutes les combinaisons de couleurs et de pièces. Les détenus enregistrés restent disponibles dans le navigateur.
 
-Les fichiers du Sas 07 partagent la même portée : `escape-room.js` les lit dans l’ordre de sa liste `FICHIERS` et les exécute comme un seul script. Pour ajouter du code au jeu, créez un fichier dans `docs/js/escape-room/Sas-07/` et ajoutez-le à cette liste.
+Les fichiers du Sas 07 partagent la même portée : `escape-room.js` les lit dans l’ordre de sa liste `FICHIERS` et les exécute comme un seul script. Pour ajouter du code au jeu, placez-le dans le dossier correspondant sous `docs/projet/Sas-07/js/` et ajoutez son chemin à cette liste.
 
 L’interface vise les ordinateurs, tablettes et consoles dès 768 px de largeur ; les animations respectent le réglage « Animations » et la préférence système de réduction du mouvement.
 

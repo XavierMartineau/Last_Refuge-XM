@@ -58,25 +58,25 @@ window.addEventListener('keydown', blockGameKeys, true);
 window.addEventListener('keyup', blockGameKeys, true);
 
 export const FICHIERS = [
-  '01-configuration.js',
-  '04-moteur.js',
-  '05-objets-interactifs.js',
-  '07-complexe-z17.js', // complexe Z-17
-  '07b-quetes-z17.js', // parcours de quêtes du complexe
+  'fonctionnement/01-configuration.js',
+  'fonctionnement/04-moteur.js',
+  'fonctionnement/05-objets-interactifs.js',
+  'ancien-niveau/07-complexe-z17.js', // complexe Z-17
+  'ancien-niveau/07b-quetes-z17.js', // parcours de quêtes du complexe
   '07c-monde-z17.js', // niveau de départ : Gate 4 + bunker (avant le complexe)
-  '08-camera.js',
-  '09-son.js',
-  '10-controles.js',
-  '11-lampe-torche.js',
-  '12-raycasting.js',
-  '13-hud.js',
-  '15-carnet-mission.js',
-  '17-personnage-joueur.js',
-  '18-post-traitement.js',
-  '19-boucle.js',
-  '20-visionneuse-objets.js',
-  '21-dev-mode.js',
-  '22-reglages-manette.js'
+  'fonctionnement/08-camera.js',
+  'fonctionnement/09-son.js',
+  'commandes/10-controles.js',
+  'fonctionnement/11-lampe-torche.js',
+  'fonctionnement/12-raycasting.js',
+  'hud/13-hud.js',
+  'hud/15-carnet-mission.js',
+  'personnage/17-personnage-joueur.js',
+  'fonctionnement/18-post-traitement.js',
+  'fonctionnement/19-boucle.js',
+  'hud/20-visionneuse-objets.js',
+  'fonctionnement/21-dev-mode.js',
+  'commandes/22-reglages-manette.js'
 ];
 
 try {

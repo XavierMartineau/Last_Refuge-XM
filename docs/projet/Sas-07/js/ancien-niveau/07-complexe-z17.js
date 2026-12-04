@@ -1,12 +1,7 @@
 /* LAST REFUGE · XM — Escape room « Sas 07 » · Complexe Z-17.
    Fichier chargé dans l’ordre par escape-room.js : il partage la portée globale des autres fichiers.
 
-   Le complexe (docs/assets/z17/complexe/hall_principal.glb) est chargé au lancement, dans un conteneur ramené
-   à l’échelle du joueur (le .glb est à l’échelle ×2). Ses énigmes (boîtiers électriques, codes, clés,
-   caméras, silo) sont gérées par docs/js/escape-room/Sas-07/z17/z17_interactions.js, branché ici sur
-   l’interface du jeu : survol / clic / touche E, pavé numérique, messages, inventaire, objectifs, sons.
-   Déplacement : collisions 3D sur la géométrie de la carte (three-mesh-bvh), gravité, marches.
-   Guide complet : docs/assets/z17/GUIDE-INTEGRATION.md */
+   Ancienne intégration conservée en attente du nouveau niveau ; ses modèles et modules ont été retirés. */
 'use strict';
 const Z17W = (() => {
   const OFFSET = new THREE.Vector3(0, 0, -2000), // position du complexe dans la scène

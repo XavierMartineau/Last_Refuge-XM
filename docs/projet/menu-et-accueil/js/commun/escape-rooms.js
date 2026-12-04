@@ -10,7 +10,7 @@ window.LAST_REFUGE_ESCAPE_ROOMS = [
     difficulty: 4,
     rooms: 3,
     minutes: [40, 60],
-    url: "../../../../html/escape-room/Sas-07/escape-room.html",
+    url: "../../../Sas-07/html/escape-room.html",
     tags: ["3D", "Énigmes", "Électricité"],
     description: "Forcez le porte-coffre de la Gate 4, descendez dans le bunker souterrain puis échappez-vous du complexe Z-17.",
     narration: "Vous reprenez conscience dans un sas plongé dans le noir. Les sirènes se sont tues depuis longtemps ; seul le grésillement d’une radio vous rappelle que le bunker de commandement devait servir de dernier refuge aux gardiens. Votre lampe torche fonctionne encore. Derrière la porte blindée, l’électricité est coupée, les cellules sont ouvertes et quelque chose gratte contre les murs. Pour rejoindre la sortie, il faudra rétablir le courant, trouver les codes des gardiens… et ne pas rester trop longtemps au même endroit."
