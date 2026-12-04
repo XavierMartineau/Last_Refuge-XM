@@ -3,9 +3,10 @@
 > **Mise à jour des références — partie 01 :** les anciennes images des dossiers
 > `01_EXTERIEUR/VUE_GLOBALE/`, `02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL/` et
 > `V2_REPRISE/02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL/` ont été remplacées. Ces
-> dossiers contiennent maintenant six vues extérieures (façade, arrière, deux
-> côtés, site et toiture) et six vues du hall : cinq dans le premier dossier
-> du hall et une coupe 3D dans le dossier V2. Le tableau
+> dossiers contiennent six premières vues extérieures et trois vues complémentaires
+> de l'arrière et des côtés. `11_TOIT_HELIPORT/` contient deux concepts montrant
+> l'héliport et son accès par l'escalier. Les six vues du hall sont réparties :
+> cinq dans le premier dossier du hall et une coupe 3D dans le dossier V2. Le tableau
 > maître d'origine est conservé. Les anciens noms de fichiers, inventaires et
 > nombres d'images cités plus bas pour ces trois dossiers sont historiques et
 > ne décrivent plus leur contenu actuel. Les images sont des concepts non cotés :
@@ -260,7 +261,7 @@ sans y placer d'images appartenant à un autre étage.
 | `08_ZONES_SPECIALES` | `CHAPELLE_ABANDONNEE`, `CAFETERIA`, `SALLE_SPORT_THERAPEUTIQUE`, `BIBLIOTHEQUE_PSYCHIATRIQUE`, `CENTRE_COMMANDEMENT_SURVIVANTS`. |
 | `09_PLANS_ARCHITECTURAUX` | Plans des six niveaux ; aucun plan présent. |
 | `10_COUPE_BATIMENT` | Coupes du bâtiment et circulations verticales ; une coupe conceptuelle des ascenseurs est présente dans `V2_REPRISE`. |
-| `11_TOIT_HELIPORT` | Toiture, héliport, accès et équipements ; aucune image présente. |
+| `11_TOIT_HELIPORT` | Deux concepts de toiture : vue de dessus de l'héliport et accès depuis une cage d'escalier. Dimensions, emplacement et dégagements à vérifier dans une maquette commune. |
 | `12_VUES_TECHNIQUES_3D` | Vues orthographiques, axonométries et vues éclatées ; aucune image présente. |
 
 Les dossiers parents et les dossiers de pièces sont actuellement vides, sauf
