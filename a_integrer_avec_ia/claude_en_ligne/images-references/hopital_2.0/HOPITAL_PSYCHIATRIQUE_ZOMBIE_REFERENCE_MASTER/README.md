@@ -1,14 +1,13 @@
 # Hôpital psychiatrique zombie — guide des références et de reconstruction 3D
 
 > **Mise à jour des références — partie 01 :** les anciennes images des dossiers
-> `01_EXTERIEUR/VUE_GLOBALE/`, `02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL/` et
-> `V2_REPRISE/02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL/` ont été remplacées. Ces
-> dossiers contiennent six premières vues extérieures et trois vues complémentaires
+> `01_EXTERIEUR/VUE_GLOBALE/` et `02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL/`
+> ont été remplacées. Les références extérieures comprennent six premières vues et trois vues complémentaires
 > de l'arrière et des côtés. `11_TOIT_HELIPORT/` contient six concepts montrant
-> l'héliport, ses côtés et son accès par l'escalier. Les six vues du hall sont réparties :
-> cinq dans le premier dossier du hall et une coupe 3D dans le dossier V2. Le tableau
+> l'héliport, ses côtés et son accès par l'escalier. Les six vues du hall sont réunies
+> dans son dossier, dont une coupe 3D. Le tableau
 > maître d'origine est conservé. Les anciens noms de fichiers, inventaires et
-> nombres d'images cités plus bas pour ces trois dossiers sont historiques et
+> nombres d'images cités plus bas pour ces dossiers sont historiques et
 > ne décrivent plus leur contenu actuel. Les images sont des concepts non cotés :
 > les angles, proportions et positions des éléments restent à harmoniser dans
 > une même maquette, et les vues de toiture ou de côté ne sont pas des plans.
@@ -28,9 +27,8 @@
 ## 1. État du projet
 
 Ce dossier est une **base de travail incomplète**. Il contient les quatre images
-originales de l'archive, six propositions extérieures et deux séries de vues du
-rez-de-chaussée. La première série n'a pas de vue gauche des urgences, car sa
-génération a expiré ; la reprise V2 en contient une proposition. Une première
+originales de l'archive, des propositions extérieures et des vues du
+rez-de-chaussée, dont une vue gauche des urgences. Une première
 série de concepts pour l'étage administratif a été commencée ; les autres
 niveaux et les plans techniques restent à produire. Les vues déjà produites
 doivent être vérifiées et harmonisées avant utilisation comme modèle commun.
@@ -57,18 +55,17 @@ Les cartes PBR sont déduites de la couleur, non mesurées ; elles doivent être
 vérifiées et retravaillées pour le rendu final. Les images 2048 × 2048 sont
 agrandies et leur répétition sans raccord n'est pas garantie.
 
-### Reprise V2 et escape room
+### Références du rez-de-chaussée et escape room
 
-`V2_REPRISE/02_REZ_DE_CHAUSSEE` est une nouvelle série séparée de la première,
-qui reste conservée. Elle contient six propositions de vues d'ensemble du
-rez-de-chaussée et six vues pour chacune des quatre pièces : hall, attente,
-urgences et pharmacie. Chaque pièce dispose aussi d'une variante `07_escape` ;
-deux vues de détail illustrent les indices de l'attente et des urgences. Le
-premier étage administratif est commencé ; les autres niveaux restent à créer.
+`02_REZ_DE_CHAUSSEE` regroupe les vues d'ensemble et les références par pièce.
+La salle d'attente, les urgences et la pharmacie comportent chacune six vues et
+une variante `07_escape` ; deux vues de détail illustrent les indices de
+l'attente et des urgences. Le hall dispose de cinq vues et d'une coupe 3D.
+Le premier étage administratif est commencé ; les autres niveaux restent à créer.
 
 ### Début de l'étage 1 administratif
 
-Dans `V2_REPRISE/03_ETAGE_1_ADMINISTRATION` :
+Dans `03_ETAGE_1_ADMINISTRATION` :
 
 | Dossier | Image existante | Contenu |
 | --- | --- | --- |
@@ -81,7 +78,7 @@ Dans `V2_REPRISE/03_ETAGE_1_ADMINISTRATION` :
 | `BUREAUX_ADMINISTRATIFS` | `E01_bureaux_06_perspective.webp` | Bureaux du personnel et équipements administratifs. |
 | `SALLE_REUNION` | `E01_reunion_06_perspective.webp` | Salle de réunion, table, chaises et accès fermé. |
 
-`V2_REPRISE/10_COUPE_BATIMENT/BATTERIE_ASCENSEURS/BAT_ascenseurs_01_coupe.webp`
+`10_COUPE_BATIMENT/BATTERIE_ASCENSEURS/BAT_ascenseurs_01_coupe.webp`
 illustre une coupe **conceptuelle** de deux gaines reliant deux niveaux.
 Les six angles par pièce et par zone ne sont pas encore disponibles pour cet
 étage. La vue globale est oblique et les différentes images présentent des
@@ -101,7 +98,7 @@ construction réels.
 La nouvelle proposition sert de point de départ à un **escape room géant** :
 les espaces accueilleront des énigmes intégrées aux équipements de l'hôpital, des
 indices lisibles, des points d'interaction et des passages explorables. La
-première boucle proposée figure ci-dessous. Les vues V2 sont des concepts ;
+première boucle proposée figure ci-dessous. Les vues sont des concepts ;
 leur géométrie et l'emplacement de leurs objets doivent être harmonisés dans
 une maquette 3D.
 
@@ -167,18 +164,16 @@ indice et les éléments interactifs qui se confondent avec les décors.
 | `01_EXTERIEUR/VUE_GLOBALE/EXT_global_04_droite.webp` | Proposition demandée comme vue de droite. | Ambiance uniquement : la façade ressemble à une façade longue, pas à une élévation latérale validée. |
 | `01_EXTERIEUR/VUE_GLOBALE/EXT_global_05_dessus.webp` | Vue aérienne haute montrant la toiture. | Étude de la toiture ; la caméra est inclinée, ce n'est pas un plan vertical. |
 | `01_EXTERIEUR/VUE_GLOBALE/EXT_global_06_perspective.webp` | Proposition de vue aérienne oblique du complexe, avec toiture et héliport. | Point de départ extérieur ; angle approximatif, pas une vue mesurée. |
-| `V2_REPRISE/02_REZ_DE_CHAUSSEE/VUE_GLOBALE/RDC_global_01_avant.webp` à `RDC_global_06_perspective.webp` | Six propositions de coupes aériennes du rez-de-chaussée. | Études d'ensemble indicatives ; les angles sont majoritairement obliques et certaines salles changent de forme ou de place entre images. |
+| `02_REZ_DE_CHAUSSEE/VUE_GLOBALE/RDC_global_01_avant.webp` à `RDC_global_06_perspective.webp` | Six propositions de coupes aériennes du rez-de-chaussée. | Études d'ensemble indicatives ; les angles sont majoritairement obliques et certaines salles changent de forme ou de place entre images. |
 
-Dans `V2_REPRISE/02_REZ_DE_CHAUSSEE`, les fichiers `RDC_hall_01_avant.webp`
-à `RDC_hall_06_perspective.webp` montrent les six angles proposés pour le hall ;
-les fichiers `RDC_attente_01_avant.webp` à `RDC_attente_06_perspective.webp`
-montrent ceux de la salle d'attente. De même, les séries
+Dans `02_REZ_DE_CHAUSSEE`, les fichiers `RDC_attente_01_avant.webp` à
+`RDC_attente_06_perspective.webp` montrent les vues de la salle d'attente. Les séries
 `RDC_urgences_01_avant.webp` à `RDC_urgences_06_perspective.webp` et
 `RDC_pharmacie_01_avant.webp` à `RDC_pharmacie_06_perspective.webp` présentent
-ces deux pièces. Les vues de dessus V2 sont obliques et non des plans cotés ;
+ces deux pièces. Les vues de dessus sont obliques et non des plans cotés ;
 certaines vues latérales sont également des perspectives.
-Les variantes `RDC_hall_07_escape.webp`, `RDC_attente_07_escape.webp`,
-`RDC_urgences_07_escape.webp` et `RDC_pharmacie_07_escape.webp`, dans leurs
+Les variantes `RDC_attente_07_escape.webp`, `RDC_urgences_07_escape.webp`
+et `RDC_pharmacie_07_escape.webp`, dans leurs
 dossiers respectifs, proposent des éléments de la boucle d'escape room.
 `RDC_attente_08_detail_indice.webp` montre le panneau des trois symboles et
 `RDC_urgences_08_detail_enigme.webp` les lits avec leurs étiquettes et une
@@ -188,30 +183,21 @@ angles architecturaux.
 ### Images du rez-de-chaussée
 
 Chaque fichier ci-dessous se trouve dans le sous-dossier de la pièce indiqué.
-Le numéro `01` correspond à la face avant, `02` à l'arrière, `03` à gauche,
-`04` à droite, `05` au dessus et `06` à la perspective. Les fichiers `07` et
-`08` sont des variantes de perspective, pas des angles supplémentaires.
+Pour les séries numérotées, `01` correspond à la face avant, `02` à l'arrière,
+`03` à gauche, `04` à droite, `05` au dessus et `06` à la perspective. Les
+fichiers `07` et `08` sont des variantes ou des détails, pas des angles supplémentaires.
 
 | Pièce et dossier | Images présentes | Contenu et repère d'échelle |
 | --- | --- | --- |
-| Hall, `02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL` | `RDC_hall_01_avant.webp`, `RDC_hall_02_arriere.webp`, `RDC_hall_03_gauche.webp`, `RDC_hall_04_droite.webp`, `RDC_hall_05_dessus.webp`, `RDC_hall_06_perspective.webp`, `RDC_hall_07_variante.webp`, `RDC_hall_08_detaillee.webp`. | Entrée, ascenseurs, réception et sécurité ; portes et fauteuils roulants. La variante `08` enrichit le décor. |
-| Attente, `02_REZ_DE_CHAUSSEE/SALLE_ATTENTE` | `RDC_attente_01_avant.webp`, `RDC_attente_02_arriere.webp`, `RDC_attente_03_gauche.webp`, `RDC_attente_04_droite.webp`, `RDC_attente_05_dessus.webp`, `RDC_attente_06_perspective.webp`, `RDC_attente_07_detaillee.webp`. | Sièges, guichet et circulation ; portes et fauteuil roulant. La variante `07` enrichit le décor. |
-| Urgences, `02_REZ_DE_CHAUSSEE/URGENCES` | `RDC_urgences_01_avant.webp`, `RDC_urgences_02_arriere.webp`, `RDC_urgences_04_droite.webp`, `RDC_urgences_05_dessus.webp`, `RDC_urgences_06_perspective.webp`, `RDC_urgences_07_detaillee.webp`. | Triage, lits et équipements de soins ; lits et portes comme échelle. **Vue `03_gauche` manquante.** |
-| Pharmacie, `02_REZ_DE_CHAUSSEE/PHARMACIE` | `RDC_pharmacie_01_avant.webp`, `RDC_pharmacie_02_arriere.webp`, `RDC_pharmacie_03_gauche.webp`, `RDC_pharmacie_04_droite.webp`, `RDC_pharmacie_05_dessus.webp`, `RDC_pharmacie_06_perspective.webp`, `RDC_pharmacie_07_detaillee.webp`. | Comptoir vitré, médicaments et bureau ; porte comme repère d'échelle. La variante `07` enrichit le décor. |
+| Hall, `02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL` | `hall_coupe_3d_variante.webp`, `hall_interieur_plafond_ferme.webp`, `hall_vue_laterale_01.webp`, `hall_vue_laterale_02.webp`, `hall_vue_vers_entree.webp`, `hall_plan_3d_plafond_ferme.webp`. | Entrée, ascenseurs, réception et sécurité ; cinq vues et une coupe 3D. |
+| Attente, `02_REZ_DE_CHAUSSEE/SALLE_ATTENTE` | `RDC_attente_01_avant.webp` à `RDC_attente_06_perspective.webp`, `RDC_attente_07_escape.webp`, `RDC_attente_08_detail_indice.webp`. | Sièges, guichet, circulation et indice de triage. |
+| Urgences, `02_REZ_DE_CHAUSSEE/URGENCES` | `RDC_urgences_01_avant.webp` à `RDC_urgences_06_perspective.webp`, `RDC_urgences_07_escape.webp`, `RDC_urgences_08_detail_enigme.webp`. | Triage, lits, équipements de soins et détail d'énigme. |
+| Pharmacie, `02_REZ_DE_CHAUSSEE/PHARMACIE` | `RDC_pharmacie_01_avant.webp` à `RDC_pharmacie_06_perspective.webp`, `RDC_pharmacie_07_escape.webp`. | Comptoir vitré, médicaments et bureau ; porte comme repère d'échelle. |
 
 Les variantes détaillées peuvent modifier certains accessoires par rapport aux
 autres angles. Les images générées séparément ne constituent pas une géométrie
 garantie : comparer fenêtres, portes, mobilier, colonnes et dimensions dans une
-maquette avant de les considérer comme définitifs. Les vues d'ensemble du
-rez-de-chaussée de cette première série restent à produire.
-
-`RDC_REFERENCES_PROVISOIRES.zip` contient les images actuellement disponibles
-du rez-de-chaussée, organisées par pièce. C'est un lot de test incomplet, et
-non une validation finale de l'étage. Les autres étages seront fournis
-séparément, chacun dans son propre ZIP.
-`RDC_V2_ESCAPE_PROVISOIRE.zip` contient la reprise V2 du rez-de-chaussée, avec
-ses portes de circulation représentées fermées. Les références originales et
-la première série restent inchangées.
+maquette avant de les considérer comme définitifs.
 
 Conserver les originaux intacts. Ne pas attribuer arbitrairement une pièce ou
 un étage aux images originales lorsque cette information n'est pas visible.
@@ -268,7 +254,7 @@ sans y placer d'images appartenant à un autre étage.
 | `07_SOUS_SOL` | `MORGUE`, `GENERATEURS`, `TUNNEL_SERVICE`, `RESERVOIR_EAU`. |
 | `08_ZONES_SPECIALES` | `CHAPELLE_ABANDONNEE`, `CAFETERIA`, `SALLE_SPORT_THERAPEUTIQUE`, `BIBLIOTHEQUE_PSYCHIATRIQUE`, `CENTRE_COMMANDEMENT_SURVIVANTS`. |
 | `09_PLANS_ARCHITECTURAUX` | Plans des six niveaux ; aucun plan présent. |
-| `10_COUPE_BATIMENT` | Coupes du bâtiment et circulations verticales ; une coupe conceptuelle des ascenseurs est présente dans `V2_REPRISE`. |
+| `10_COUPE_BATIMENT` | Coupes du bâtiment et circulations verticales ; une coupe conceptuelle des ascenseurs est présente dans `BATTERIE_ASCENSEURS`. |
 | `11_TOIT_HELIPORT` | Deux concepts de toiture : vue de dessus de l'héliport et accès depuis une cage d'escalier. Dimensions, emplacement et dégagements à vérifier dans une maquette commune. |
 | `12_VUES_TECHNIQUES_3D` | Vues orthographiques, axonométries et vues éclatées ; aucune image présente. |
 

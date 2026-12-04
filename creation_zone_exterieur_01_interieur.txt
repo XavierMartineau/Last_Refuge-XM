@@ -47,10 +47,10 @@ Avant toute modification :
   00_MASTER_REFERENCE_BOARD/
   01_EXTERIEUR/VUE_GLOBALE/
   02_REZ_DE_CHAUSSEE/
-  V2_REPRISE/02_REZ_DE_CHAUSSEE/
-  V2_REPRISE/03_ETAGE_1_ADMINISTRATION/
+  03_ETAGE_1_ADMINISTRATION/
+  10_COUPE_BATIMENT/
   11_TOIT_HELIPORT/
-- Pour la partie 01, les nouvelles vues de façade, site et côté se trouvent dans 01_EXTERIEUR/VUE_GLOBALE/. La vue intérieure du hall est dans 02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL/ et sa coupe conceptuelle dans V2_REPRISE/02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL/. Ces images sont des concepts, non des plans cotés ; les dimensions du présent prompt font foi.
+- Pour la partie 01, les nouvelles vues de façade, site et côté se trouvent dans 01_EXTERIEUR/VUE_GLOBALE/. La vue intérieure et la coupe conceptuelle du hall sont dans 02_REZ_DE_CHAUSSEE/HALL_PRINCIPAL/. Ces images sont des concepts, non des plans cotés ; les dimensions du présent prompt font foi.
 - Compare plusieurs vues d’une même pièce et distingue les photos de référence, concepts visuels, propositions de vues et éléments réellement définis dans le projet.
 - Les images générées sont parfois contradictoires et ne constituent pas des plans d’architecte. N’invente pas une certitude que les références ne donnent pas. Choisis une seule disposition cohérente, note les hypothèses, puis conserve-la dans toutes les vues et à tous les étages.
 - Vérifie l’état actuel du dépôt et préserve tout changement préexistant. Ne remplace, ne supprime et ne modifie pas les références d’origine.
