@@ -21,6 +21,7 @@ document.addEventListener('visibilitychange', () => {
   fpsFrames = 0;
   fpsElapsed = 0;
   fpsSkip = true;
+  performanceTestPause();
 });
 function updateFps(delta) {
   if (fpsValue.hidden || document.hidden) {
@@ -35,7 +36,9 @@ function updateFps(delta) {
   fpsFrames++;
   fpsElapsed += delta;
   if (fpsElapsed >= 1) {
-    fpsValue.textContent = Math.round(fpsFrames / fpsElapsed) + ' FPS';
+    const fps = Math.round(fpsFrames / fpsElapsed);
+    const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
+    fpsValue.textContent = fps + ' FPS · ' + t(fps < 30 ? 'FAIBLE' : fps < 50 ? 'MOYEN' : 'FLUIDE');
     fpsFrames = 0;
     fpsElapsed = 0;
   }
@@ -47,6 +50,7 @@ function loop() {
   const delta = clock.getDelta();
   // menu ouvert ou onglet caché : rien à dessiner, le temps de jeu est figé
   if (loopMenu.classList.contains('on') || document.hidden) {
+    performanceTestPause();
     clock.elapsedTime -= delta;
     fpsFrames = 0;
     fpsElapsed = 0;
@@ -54,10 +58,13 @@ function loop() {
   }
   // dev mode ouvert : partie en pause, mais la scène reste dessinée (téléportations visibles)
   if (DEV.paused()) {
+    performanceTestPause();
     clock.elapsedTime -= delta;
     applyRig(clock.elapsedTime);
     avatarFrame(0, clock.elapsedTime);
     renderGame();
+    if (modalOpen) performanceTestPause();
+    else performanceTestFrame(delta);
     updateFps(delta);
     return;
   }
@@ -76,13 +83,11 @@ function loop() {
   }
   updateControls(dt, t);
   MONDE.update(dt, t);
-  Z17W.update(dt, t);
   applyRig(t);
   avatarFrame(dt, t);
   updateFlash(dt, t);
   SND.update(t, dt);
   perfTick();
-  selFrame(t);
   {
     const bk = loopBack,
       sh = State.focus && !State.releasing ? 'block' : 'none';

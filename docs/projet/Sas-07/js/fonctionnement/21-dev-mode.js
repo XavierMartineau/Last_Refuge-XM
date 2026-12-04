@@ -21,10 +21,7 @@ const DEV = (function () {
   };
   const A = {
     tp: () => LVL().toStart(),
-    // Gate 4 : ouvre le porte-coffre · complexe : boîtiers alimentés, verrous ouverts, quêtes résolues
-    mech: () => (MONDE.active ? MONDE.devOpen() : Z17W.devUnlockAll()),
-    // Gate 4 : passe au complexe · complexe : ouvre la grande porte de sortie
-    door: () => (MONDE.active ? MONDE.toComplex() : Z17W.devOpenExit())
+    mech: () => MONDE.devOpen()
   };
   // — Interface —
   const css = document.createElement('style');
@@ -92,8 +89,8 @@ const DEV = (function () {
     const h =
       '<header><b>DEV MODE</b><span>secteur ' +
       State.room +
-      '</span><button data-a="close" style="padding:2px 8px">×</button></header><div class="body"><h6>' + (MONDE.active ? 'GATE 4 · BUNKER' : 'COMPLEXE Z-17') + '</h6><div class="g">' +
-      '<button class="full" data-a="mech">⚡ ' + (MONDE.active ? 'Ouvrir le porte-coffre' : 'Tout débloquer') + '</button><button data-a="tp">Revenir au départ</button><button data-a="door">' + (MONDE.active ? 'Aller au complexe Z-17' : 'Ouvrir la sortie') + '</button></div>';
+      '</span><button data-a="close" style="padding:2px 8px">×</button></header><div class="body"><h6>GATE 4 · BUNKER</h6><div class="g">' +
+      '<button class="full" data-a="mech">⚡ Ouvrir le porte-coffre</button><button data-a="tp">Revenir au départ</button></div>';
     p.innerHTML = h + '</div>';
     p.querySelector('.body').scrollTop = sc;
   }
@@ -173,11 +170,17 @@ window.prepareSas07 = async (progress) => {
   modalOpen = true;
   progress('Préparation du personnage…');
   await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
-  await MONDE.enter(); // le jeu commence à la Gate 4 (le bunker mène ensuite au complexe Z-17)
+  await MONDE.enter(progress);
   document.getElementById('game-loading').hidden = false;
   modalOpen = true;
+  if (perf.lowEnd) {
+    progress('Optimisation des textures pour le mode performance…');
+    await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+    applyTextureQuality(true);
+  }
   applyRig(0);
   avatarFrame(0, 0);
+  progress('Préparation des shaders du personnage…');
   await renderer.compileAsync(FP.scene, FP.camera);
   // toutes les textures envoyées à la carte graphique maintenant, pas pendant la partie
   const textures = new Set();

@@ -43,6 +43,17 @@
       case 'brightness':
         renderer.toneMappingExposure = (baseExposure * v) / 100;
         break;
+      case 'viewDistance':
+        setViewDistance(v);
+        break;
+      case 'shadows':
+        if (perf.lowEnd) perf.beforeLowEnd.shadows = !!v;
+        else renderer.shadowMap.enabled = !!v;
+        renderer.shadowMap.needsUpdate = true;
+        scene.traverse((object) => {
+          if (object.material) [].concat(object.material).forEach((material) => { material.needsUpdate = true; });
+        });
+        break;
       case 'uiScale':
         document.documentElement.style.setProperty('--ui-scale', String(v / 100));
         break;
@@ -79,7 +90,7 @@
   } catch (e) {
     console.warn('textes des touches', e);
   }
-  ['master', 'music', 'sfx', 'sensitivity', 'invertY', 'fov', 'brightness', 'uiScale'].forEach(
+  ['master', 'music', 'sfx', 'sensitivity', 'invertY', 'fov', 'brightness', 'uiScale', 'viewDistance'].forEach(
     (k) => S[k] !== undefined && apply(k, S[k])
   );
   if (S.view) AV.tp = S.view !== 'fp';
@@ -145,6 +156,25 @@
       handleEscape: false,
       isOpen: menuOn,
       onBack: () => $g('menuok').click(),
+      onBenchmark: () => {
+        performanceTestStart((fps) => {
+          S = R.load();
+          if (fps < 45 || GPU_INFO.software) {
+            S.lowEnd = true;
+            S.viewDistance = Math.min(S.viewDistance, 60);
+          } else if (fps < 55) {
+            S.viewDistance = Math.min(S.viewDistance, 120);
+          }
+          R.save(S);
+          apply('viewDistance', S.viewDistance);
+          apply('lowEnd', S.lowEnd || GPU_INFO.software);
+          const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
+          say(t('Test terminé : {fps} FPS en moyenne. Réglages adaptés si nécessaire.').replace('{fps}', Math.round(fps)), 9000);
+        });
+        $g('menuok').click();
+        const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
+        say(t('Test graphique : jouez pendant deux minutes. Le test se met en pause dans les menus.'), 7000);
+      },
       onChange: (id, v, all) => {
         S = all;
         apply(id, v);
@@ -194,7 +224,7 @@
     const clickAt = (x, y) => {
       const e = { clientX: x, clientY: y };
       hover(e);
-      click(e);
+      interact(pick(e), true);
     };
 
     const topModal = () =>
@@ -281,12 +311,7 @@
           }
           // actions
           if (hit('interact', 'A') && free()) {
-            const cx = innerWidth / 2,
-              cy = innerHeight / 2,
-              o = pick({ clientX: cx, clientY: cy });
-            if (o && o.userData.actionType === 'pickup') takeNearest();
-            else if (o) clickAt(cx, cy);
-            else takeNearest();
+            clickAt(innerWidth / 2, innerHeight / 2);
           }
           if (hit('crouch', 'B')) touchCrouch = !touchCrouch;
           if (hit('flashlight', 'Y') && !modalOpen) toggleFlash();
@@ -439,8 +464,8 @@
     }
     cross.classList.toggle('on', on && freeLook());
     hint.classList.toggle('on', auto() && !on && freeLook() && !document.body.classList.contains('pad'));
-    // survol rafraîchi ~30 fois par seconde : au centre (curseur capturé / manette) ou sous la souris quand on marche
-    if (freeLook() && t - hoverT > 33) {
+    // La visée est recalculée dix fois par seconde pour limiter le coût du raycasting.
+    if (freeLook() && t - hoverT > 100) {
       if (on || (window.LastRefugeManette && window.LastRefugeManette.active)) {
         hoverT = t;
         hover(center());

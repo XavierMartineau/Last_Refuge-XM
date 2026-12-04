@@ -1,8 +1,8 @@
-/* LAST REFUGE · XM — Escape room « Sas 07 » · Raycasting : survol, contour, infobulle et clic.
+/* LAST REFUGE · XM — Escape room « Sas 07 » · Raycasting : survol, infobulle et clic.
    Fichier chargé dans l’ordre par escape-room.js : il partage la portée globale des autres fichiers. */
 'use strict';
 /* ════════════════════════════════════════════════════════════════
-   8. RAYCASTING : hover (contour + infobulle + curseur) et clic
+   8. RAYCASTING : hover (infobulle + curseur) et clic
    ════════════════════════════════════════════════════════════════ */
 const PICK_FAR = 8; // au-delà, rien n'est survolé : rayon plus court = survol moins coûteux
 const ray = new THREE.Raycaster(),
@@ -25,14 +25,13 @@ function tooFar() {
   SND.play('click');
   say(TEXTS.msg.tooFar.replace('{d}', String(CONFIG.interactReach).replace('.', ',')), 1800);
 }
-function interactionLabel(pickup = false) {
+function interactionLabel() {
   const pad = window.LastRefugeManette, settings = window.LastRefugeReglages;
   if (pad && pad.active) {
     const binding = settings ? settings.load().pb_interact : 'A';
     return pad.label(binding || 'A');
   }
-  if (pickup) return settings ? settings.actionKey('take') : 'E';
-  return TOUCH ? 'Toucher' : 'Clic gauche';
+  return settings ? settings.actionKey('take') : 'E';
 }
 function pick(e) {
   const r = gameCanvasRect();
@@ -40,6 +39,11 @@ function pick(e) {
   ray.setFromCamera(mv, camera);
   ray.far = State.focus ? Infinity : PICK_FAR;
   for (const h of ray.intersectObjects(scene.children, true)) {
+    let visible = true;
+    for (let p = h.object; p; p = p.parent) {
+      if (!p.visible) { visible = false; break; }
+    }
+    if (!visible) continue;
     // 1er objet touché = occultation respectée
     let o = h.object;
     while (o) {
@@ -56,42 +60,37 @@ function hover(e) {
     return;
   }
   let o = pick(e);
-  if (onZoomCooldown(o)) o = null; // objet qu’on vient de quitter : ni contour ni infobulle pendant 2 s
+  if (onZoomCooldown(o) || (State.focus && State.focus !== o)) o = null;
   setHover(o);
   if (o) {
     const near = inReach(o);
     tip.classList.toggle('far', !near);
-    tip.textContent =
-      '[' + (near ? interactionLabel(o.userData.actionType === 'pickup') : 'Approchez-vous') + '] ' + o.userData.hint;
+    const t = window.LastRefugeLangue ? window.LastRefugeLangue.t : (text) => text;
+    const prompt = near
+      ? t('Appuyez sur {touche} pour interagir').replace('{touche}', interactionLabel())
+      : t('Approchez-vous');
+    tip.textContent = prompt + ' — ' + t(o.userData.hint || '');
     tip.style.transform = `translate3d(${e.clientX + 16}px,${e.clientY + 14}px,0)`;
   }
 }
 function takeNearest() {
-  // touche E : prend l’objet visé (ou pointé), s’il est à portée
   const r = gameCanvasRect();
-  let o =
-    hovered && hovered.userData.actionType === 'pickup'
-      ? hovered
-      : pick({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
-  if (!o || o.userData.actionType !== 'pickup' || onZoomCooldown(o)) return;
-  if (!inReach(o)) return tooFar();
-  actObj = o;
-  if (o.userData.monde) return MONDE.use(o); // objet de la Gate 4 / du bunker
-  if (o.userData.z17 || o.userData.z17Level) return Z17W.use(o); // objet du complexe Z-17
-  (Actions.handlers[o.userData.id] || (() => {}))(o);
+  const center = document.pointerLockElement === el || (window.LastRefugeManette && window.LastRefugeManette.active);
+  const o = (!center && hovered) || pick({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
+  interact(o, true);
 }
 function setHover(o) {
   if (o === hovered) return;
   hovered = o;
   if (o && SOUND.hoverTick) SND.play('tick');
-  outline.selectedObjects = o && o !== State.focus ? [o] : [];
-  if (o) outline.visibleEdgeColor.set(0x22d3ee);
   el.style.cursor = o ? 'var(--curh)' : 'var(--cur)';
   tip.classList.toggle('on', !!o);
 }
 function click(e) {
+  interact(pick(e), false);
+}
+function interact(o, take) {
   if (rig.locked || modalOpen) return;
-  const o = pick(e);
   if (onZoomCooldown(o)) return; // objet quitté il y a moins de 2 s
   if (!o) return;
   if (State.focus && State.focus !== o) {
@@ -103,13 +102,9 @@ function click(e) {
     actObj = o;
     return MONDE.use(o); // objet de la Gate 4 / du bunker
   }
-  if ((o.userData.z17 || o.userData.z17Level) && o.userData.actionType !== 'pickup') {
-    actObj = o;
-    return Z17W.use(o); // objet du complexe Z-17
-  }
-  if (o.userData.actionType === 'pickup') {
+  if (o.userData.actionType === 'pickup' && !take) {
     SND.play('click');
-    return say('Appuyez sur ' + interactionLabel(true) + ' pour le prendre.', 2200);
+    return say('Appuyez sur ' + interactionLabel() + ' pour le prendre.', 2200);
   } // les objets se prennent avec la touche E
   actObj = o;
   const fn =

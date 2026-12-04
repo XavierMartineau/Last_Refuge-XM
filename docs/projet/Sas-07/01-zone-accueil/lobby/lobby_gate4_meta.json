@@ -1,0 +1,62 @@
+{
+ "fichier": "lobby_gate4.glb",
+ "unites": "metres, Y vers le haut, echelle x2 (comme la base)",
+ "spawn": {
+  "depart": "Spawn_Lobby",
+  "retour_complexe": "Spawn_Retour_Complexe"
+ },
+ "vers_bunker": {
+  "declencheur": "Declencheur_Bunker",
+  "porte": "Porte_Auto_Bunker",
+  "condition": "Vault_Gate4_Porte ouverte",
+  "niveau_cible": "bunker_z17",
+  "spawn_cible": "Spawn_Depuis_Lobby"
+ },
+ "interactifs": [
+  "Vault_Gate4_Porte (volant + ouverture)",
+  "Vault_Gate4_Panneau",
+  "Trappe_Secours_Porte",
+  "Barriere_Gate4",
+  "Poste_Gate4_A_Porte",
+  "Poste_Gate4_B_Porte",
+  "Portail_Cloture_G/D"
+ ],
+ "cameras": [
+  "Vue_L01_Perimetre_Gate4",
+  "Vue_L02_Checkpoint_Gate4",
+  "Vue_L03_Depot_Chars",
+  "Vue_L04_Parc_Vehicules",
+  "Vue_L05_Porte_Coffre",
+  "Vue_L06_Rampe_Contre_Plongee",
+  "Vue_L07_Postes_Controle",
+  "Vue_L08_Mecanisme_Coffre",
+  "Vue_L09_Epaves_Aerodrome",
+  "Vue_L10_Hangar_Maintenance",
+  "Vue_L11_Antennes_Comms",
+  "Vue_L12_Trappe_Secours",
+  "Vue_L13_Bureau_Trappe",
+  "Vue_L14_Tunnel_Coffre"
+ ],
+ "lumieres": [
+  "Spot_Vault_G",
+  "Spot_Vault_C",
+  "Spot_Vault_D",
+  "Point_Tunnel_Coffre",
+  "Poste_Gate4_A_Lumiere",
+  "Poste_Gate4_B_Lumiere",
+  "Point_Feu_Cargo",
+  "Point_Hangar_1",
+  "Point_Hangar_2",
+  "Point_Antennes",
+  "Point_Trappe",
+  "Point_Bureau_Trappe",
+  "Spot_Mat_1",
+  "Spot_Mat_2",
+  "Spot_Mat_3",
+  "Spot_Mat_4",
+  "Spot_Mat_5",
+  "Spot_Mat_6",
+  "Lune_Orage"
+ ],
+ "colliders": 83
+}

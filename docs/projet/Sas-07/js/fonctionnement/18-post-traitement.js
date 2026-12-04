@@ -1,8 +1,8 @@
-/* LAST REFUGE · XM — Escape room « Sas 07 » · Post-traitement : contour, bloom, sortie.
+/* LAST REFUGE · XM — Escape room « Sas 07 » · Post-traitement : bloom et sortie.
    Fichier chargé dans l’ordre par escape-room.js : il partage la portée globale des autres fichiers. */
 'use strict';
 /* ════════════════════════════════════════════════════════════════
-   11. POST-PROCESSING : rendu → contour → bloom → sortie (tone mapping)
+   11. POST-PROCESSING : rendu → bloom → sortie (tone mapping)
    ════════════════════════════════════════════════════════════════ */
 const rt = new THREE.WebGLRenderTarget(innerWidth, innerHeight, {
   type: THREE.HalfFloatType,
@@ -10,14 +10,6 @@ const rt = new THREE.WebGLRenderTarget(innerWidth, innerHeight, {
 }); // MSAA dans le composer
 const composer = new EffectComposer(renderer, rt);
 composer.addPass(new RenderPass(scene, camera));
-const outline = new OutlinePass(new THREE.Vector2(innerWidth, innerHeight), scene, camera);
-outline.edgeStrength = 5;
-outline.edgeGlow = 0;
-outline.edgeThickness = 2.5;
-outline.pulsePeriod = 0;
-outline.visibleEdgeColor.set(0x22d3ee);
-outline.hiddenEdgeColor.set(0x0a4a5a); // bordure cyan FIXE (aucun pulsement)
-composer.addPass(outline);
 const firstPersonPass = new RenderPass(FP.scene, FP.camera);
 firstPersonPass.clear = false;
 firstPersonPass.clearDepth = true;
@@ -62,93 +54,6 @@ addEventListener('resize', resize);
 resize();
 var invOpen = false,
   INV_LAST = [];
-/* ── Cadre de visée autour de l'objet survolé (coins pulsés), lisible de près comme de loin.
-   Le cadre glisse en douceur d'un objet à l'autre et apparaît / disparaît en fondu. ── */
-const _sb = new THREE.Box3(),
-  _st = new THREE.Box3(),
-  _sv = new THREE.Vector3();
-function selBox(o) {
-  _sb.makeEmpty();
-  o.traverse((m) => {
-    if (!m.isMesh || m.userData.hit || !m.geometry || !m.visible) return;
-    if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
-    _st.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
-    _sb.union(_st);
-  });
-  return _sb;
-}
-const SEL = { el: null, on: false, x: 0, y: 0, w: 0, h: 0, last: 0, cls: '', obj: null, box: new THREE.Box3(), n: 0 };
-function selHide() {
-  if (SEL.on) {
-    SEL.on = false;
-    SEL.el.classList.remove('on');
-  }
-}
-function selFrame() {
-  const s = SEL.el || (SEL.el = document.getElementById('sel'));
-  if (!s) return;
-  const now = performance.now(),
-    dt = Math.min(0.1, (now - (SEL.last || now)) / 1000);
-  SEL.last = now;
-  if (!hovered || modalOpen || State.focus) return selHide();
-  // boîte de l'objet : recalculée au changement d'objet puis toutes les 6 images (objets animés)
-  if (SEL.obj !== hovered || ++SEL.n % 6 === 0) {
-    SEL.obj = hovered;
-    SEL.box.copy(selBox(hovered));
-  }
-  const b = SEL.box;
-  if (b.isEmpty()) return selHide();
-  let x0 = 1e9,
-    y0 = 1e9,
-    x1 = -1e9,
-    y1 = -1e9,
-    front = 0;
-  const r = gameCanvasRect();
-  for (let i = 0; i < 8; i++) {
-    _sv.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(camera);
-    if (_sv.z > 1) {
-      // coin derrière la caméra (objet tout proche) : le cadre s'étend jusqu'au bord de l'écran de ce côté
-      x0 = Math.min(x0, _sv.x < 0 ? r.right : r.left);
-      x1 = Math.max(x1, _sv.x < 0 ? r.right : r.left);
-      continue;
-    }
-    front++;
-    const px = (_sv.x * 0.5 + 0.5) * r.width + r.left,
-      py = (-_sv.y * 0.5 + 0.5) * r.height + r.top;
-    x0 = Math.min(x0, px);
-    x1 = Math.max(x1, px);
-    y0 = Math.min(y0, py);
-    y1 = Math.max(y1, py);
-  }
-  if (!front) return selHide();
-  // objet très proche (il peut remplir l'écran) : le cadre reste visible, collé aux bords de l'écran
-  const m = 10;
-  x0 = Math.max(r.left + m, x0);
-  y0 = Math.max(r.top + m, y0);
-  x1 = Math.min(r.right - m - 14, x1);
-  y1 = Math.min(r.bottom - m - 14, y1);
-  if (x1 <= x0 || y1 <= y0) return selHide();
-  const w = Math.max(46, x1 - x0 + 14),
-    h = Math.max(46, y1 - y0 + 14),
-    x = (x0 + x1) / 2 - w / 2,
-    y = (y0 + y1) / 2 - h / 2;
-  if (!SEL.on) {
-    // apparition : le cadre se place directement sur l'objet
-    Object.assign(SEL, { x, y, w, h, on: true });
-    s.classList.add('on');
-  } else {
-    const k = 1 - Math.exp(-dt * 22); // lissage indépendant du nombre d'images par seconde
-    SEL.x += (x - SEL.x) * k;
-    SEL.y += (y - SEL.y) * k;
-    SEL.w += (w - SEL.w) * k;
-    SEL.h += (h - SEL.h) * k;
-  }
-  s.style.width = SEL.w.toFixed(1) + 'px';
-  s.style.height = SEL.h.toFixed(1) + 'px';
-  s.style.transform = 'translate3d(' + SEL.x.toFixed(1) + 'px,' + SEL.y.toFixed(1) + 'px,0)';
-  const cls = 'hud on ' + (hovered.userData.actionType || 'inspect') + (inReach(hovered) ? '' : ' far');
-  if (cls !== SEL.cls) s.className = SEL.cls = cls;
-}
 const INVD = [
   ['Carnet de mission', '📖', 'Mission en cours. Touche O pour l’ouvrir ou le fermer.'],
   ['Carte', '🪪', 'Carte magnétique : ouvre un lecteur du complexe.'],
@@ -223,11 +128,78 @@ const perf = {
   last: performance.now(),
   cool: 3000,
   cut: false,
-  outlineCut: false,
-  outlineRetry: 0,
   lowEnd: false,
   beforeLowEnd: null
 };
+const performanceTest = { active: false, elapsed: 0, frames: 0, skip: true, done: null };
+const performanceTestStatus = document.getElementById('perf-test-status');
+function performanceTestStart(done) {
+  Object.assign(performanceTest, { active: true, elapsed: 0, frames: 0, skip: true, done });
+  performanceTestStatus.hidden = false;
+  performanceTestStatus.textContent = 'TEST · 120 s';
+}
+function performanceTestPause() {
+  performanceTest.skip = true;
+}
+function performanceTestFrame(delta) {
+  if (!performanceTest.active) return;
+  if (performanceTest.skip) {
+    performanceTest.skip = false;
+    return;
+  }
+  performanceTest.elapsed += delta;
+  performanceTest.frames++;
+  const remaining = Math.max(0, Math.ceil(120 - performanceTest.elapsed));
+  performanceTestStatus.textContent = 'TEST · ' + remaining + ' s';
+  if (remaining === 0) {
+    const fps = performanceTest.frames / performanceTest.elapsed;
+    performanceTest.active = false;
+    performanceTestStatus.hidden = true;
+    performanceTest.done(fps);
+  }
+}
+const textureSources = new Map();
+function applyTextureQuality(low) {
+  const textures = new Set();
+  scene.traverse((object) => {
+    for (const material of [].concat(object.material || []))
+      for (const value of Object.values(material)) if (value && value.isTexture) textures.add(value);
+  });
+  for (const texture of textures) {
+    let sources = textureSources.get(texture);
+    if (low && !sources) {
+      const image = texture.image;
+      const drawable = image instanceof HTMLImageElement || image instanceof HTMLCanvasElement ||
+        (typeof ImageBitmap !== 'undefined' && image instanceof ImageBitmap) ||
+        (typeof OffscreenCanvas !== 'undefined' && image instanceof OffscreenCanvas);
+      if (!drawable || texture.isRenderTargetTexture ||
+          !image.width || !image.height || Math.max(image.width, image.height) <= 512) continue;
+      const scale = 512 / Math.max(image.width, image.height);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Impossible de réduire les textures : canevas 2D indisponible.');
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      sources = { original: texture.source, reduced: new THREE.Source(canvas) };
+      textureSources.set(texture, sources);
+    }
+    if (sources) {
+      const source = low ? sources.reduced : sources.original;
+      if (texture.source !== source) {
+        texture.source = source;
+        texture.dispose();
+        texture.needsUpdate = true;
+      }
+    }
+  }
+}
+function setViewDistance(distance) {
+  const far = Math.max(40, Math.min(420, Number(distance) || 180));
+  if (perf.lowEnd) perf.beforeLowEnd.cameraFar = far;
+  camera.far = perf.lowEnd ? Math.min(far, 60) : far;
+  camera.updateProjectionMatrix();
+}
 function perfApply() {
   const pr = perf.base * perf.s;
   renderer.setPixelRatio(pr);
@@ -245,7 +217,7 @@ function setLowEndMode(enabled) {
   if (enabled) {
     perf.beforeLowEnd = {
       s: perf.s, cut: perf.cut, flashShadow: flash.castShadow,
-      shadows: renderer.shadowMap.enabled, bloom: bloom.enabled, outline: outline.enabled,
+      shadows: renderer.shadowMap.enabled, bloom: bloom.enabled,
       cameraFar: camera.far,
       localLights: scene.children.filter((object) => object.isLight && object.distance > 0)
     };
@@ -254,7 +226,6 @@ function setLowEndMode(enabled) {
     perfApply();
     renderer.shadowMap.enabled = false;
     bloom.enabled = false;
-    outline.enabled = false;
     camera.far = Math.min(camera.far, 60);
   } else {
     const previous = perf.beforeLowEnd;
@@ -265,10 +236,10 @@ function setLowEndMode(enabled) {
     flash.castShadow = previous.flashShadow;
     renderer.shadowMap.enabled = previous.shadows;
     bloom.enabled = previous.bloom;
-    outline.enabled = previous.outline;
     camera.far = previous.cameraFar;
     perf.beforeLowEnd = null;
   }
+  applyTextureQuality(enabled);
   camera.updateProjectionMatrix();
   scene.traverse((object) => {
     if (object.material) [].concat(object.material).forEach((material) => { material.needsUpdate = true; });
@@ -321,7 +292,6 @@ function perfTick() {
   perf.acc += d;
   perf.n++;
   perf.cool -= d;
-  perf.outlineRetry = Math.max(0, perf.outlineRetry - d);
   if (perf.n >= (perf.lowEnd ? 30 : 90)) {
     const avg = perf.acc / perf.n;
     perf.acc = 0;
@@ -336,12 +306,7 @@ function perfTick() {
           perfApply();
         }
       } else if (avg > 21) {
-        if (!perf.outlineCut && outline.enabled) {
-          outline.enabled = false;
-          perf.outlineCut = true;
-          perf.outlineRetry = 30000;
-          perf.cool = 3500;
-        } else if (perf.s > 0.4) {
+        if (perf.s > 0.4) {
           perf.s = Math.max(0.4, perf.s - 0.2);
           perfApply();
         }
@@ -349,10 +314,6 @@ function perfTick() {
         if (perf.s < 1) {
           perf.s = Math.min(1, perf.s + 0.1);
           perfApply();
-        } else if (perf.outlineCut && perf.outlineRetry === 0) {
-          outline.enabled = true;
-          perf.outlineCut = false;
-          perf.cool = 3500;
         }
       }
     }

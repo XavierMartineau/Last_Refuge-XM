@@ -15,7 +15,8 @@ Les pages avant le lancement et leurs ressources sont dans `docs/projet/menu-et-
 - `js/` : scripts de ces pages et modules partagés avec le jeu dans `commun/`.
 
 Les fichiers du jeu et du HUD sont dans `docs/projet/Sas-07/`, classés dans `css/`,
-`html/` et `js/`. Les dossiers des trois zones sont réservés aux niveaux.
+`html/` et `js/`. `01-zone-accueil/` contient le monde extrait Gate 4 et bunker ;
+les deux autres dossiers sont réservés aux futures zones.
 Dans `js/`, les scripts sont regroupés par rôle : `hud/`, `commandes/`,
 `fonctionnement/` et `personnage/`. Le chargeur à la racine
 de `js/` conserve leur ordre d'exécution.

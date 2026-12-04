@@ -18,7 +18,7 @@ three.js est chargé depuis le CDN jsDelivr (connexion Internet requise).
    - **01 Fiche d’écrou** : créateur 3D intégré ; son dernier bouton « Trouver sa salle d’évasion » débloque l’étape 02 ;
    - **02 Salle d’évasion** : ouvre `docs/projet/menu-et-accueil/html/choix-salle/choix-salle.html` (catalogue classé par difficulté, nombre de salles et durée, avec description et rapport de situation) ;
    - **03 Lancement** : débloquée quand une salle est choisie, prépare le bunker avant de lancer le jeu dans toute la fenêtre du navigateur.
-4. `docs/projet/Sas-07/html/escape-room.html` — escape room 3D « Sas 07 ». Le monde de départ Gate 4 et bunker a été retiré en attendant son remplacement : **le jeu n'est temporairement pas jouable**. L'archive `a_integrer_avec_ia/dans_le_projet/z17_bunker.zip` est conservée.
+4. `docs/projet/Sas-07/html/escape-room.html` — escape room 3D « Sas 07 » : exploration de la Gate 4 et du bunker souterrain. Les zones suivantes et les énigmes sont encore en préparation. L'archive `a_integrer_avec_ia/dans_le_projet/z17_bunker.zip` est conservée.
 
 **Langues :** le site existe en français et en anglais. Le sélecteur FR / EN est en haut du menu principal (et dans Options › Affichage › Langue / Language) ; le choix est mémorisé avec les réglages. La traduction est faite à l’affichage par `docs/projet/menu-et-accueil/js/commun/langue.js` (dictionnaire français → anglais) : pour un nouveau texte, ajoutez sa traduction dans ce fichier.
 
@@ -34,12 +34,11 @@ Par défaut : **WASD** pour marcher, souris pour regarder (un clic initial autor
 
 Dans le créateur, « Continuer » déverrouille l’étape suivante ; les étapes déjà visitées restent accessibles. La croix ou le stick gauche navigue entre les choix, A valide, B revient et le stick droit tourne l’aperçu. Les manettes compatibles avec la disposition standard de l’API Gamepad sont prises en charge ; leur disponibilité dépend du navigateur et de la console.
 
-Si le jeu ralentit, le contour lumineux des objets peut être temporairement désactivé avant de réduire la résolution ; le cadre de sélection reste visible.
-
 Le menu des réglages met la partie en pause : le temps, les animations et leurs délais reprennent à sa fermeture.
 
-**Options → Affichage → Mode PC peu puissant** adapte la résolution et réduit la distance d’affichage, les lumières ; il désactive les ombres, le halo et le contour 3D en jeu. La sélection des objets reste visible ; désactiver ce mode rétablit les réglages graphiques précédents.
-Le compteur **FPS** s’affiche dès le lancement ; le bouton **FPS** en jeu ou **Échap → Partie → Compteur FPS** permet de le masquer temporairement.
+**Options → Affichage → Mode performance** réduit la résolution et les textures, limite la distance visible à 60 m et désactive les ombres et le halo. La distance d’affichage est aussi réglable de 40 à 420 m ; en mode performance, elle reste plafonnée à 60 m. Désactiver le mode rétablit les réglages précédents.
+En jeu, **Affichage → Tester les paramètres** mesure les FPS pendant deux minutes de jeu actif puis réduit automatiquement les réglages si nécessaire. Le test se met en pause dans les menus et lorsque l’onglet est masqué ; il mesure les performances du jeu, pas toutes les caractéristiques du matériel. Il ne garantit pas une fluidité donnée.
+Le compteur **FPS** s’affiche dès le lancement avec une indication de fluidité ; le bouton **FPS** en jeu ou **Échap → Partie → Compteur FPS** permet de le masquer temporairement.
 En cas d’erreur non gérée, d’échec de chargement ou de perte du contexte WebGL, le jeu tente de télécharger localement `crash.txt` avec les détails disponibles ; un lien permet de le télécharger si le navigateur bloque l’opération automatique. Vérifiez son contenu avant de le partager. Un arrêt complet du navigateur ou de la console ne permet pas de produire ce rapport.
 Le moteur demande au navigateur un GPU haute performance. Le choix du GPU reste toutefois contrôlé par le navigateur et le système.
 
@@ -49,7 +48,7 @@ Les réglages d’accessibilité proposent une correction ou une simulation des 
 
 Le HUD affiche le portrait et le nom du détenu, avec la police, la couleur et le style choisis.
 
-Un objet n’est activable (clic, E ou A) que si le corps du détenu est à moins de **3 m** de lui (`CONFIG.interactReach`) ; plus loin, l’indice affiche « Approchez-vous » et le cadre de sélection devient gris. Le cadre suit l’objet visé en douceur.
+Un objet n’est activable (clic, E ou A) que si le corps du détenu est à moins de **3 m** de lui (`CONFIG.interactReach`) ; plus loin, l’indice affiche « Approchez-vous ». À portée, il indique la touche d’interaction configurée.
 
 En première personne, les mains reprennent l'apparence et les accessoires du personnage. Le Sas 07 ne comporte ni arme ni combat.
 

@@ -6,11 +6,13 @@ import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutlinePass } from 'three/addons/postprocessing/OutlinePass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { acceleratedRaycast, computeBoundsTree } from 'three-mesh-bvh';
+import { AutoDoors } from '../01-zone-accueil/src/z17_autodoors.js';
 import * as CL from '../../../assets/creation-personnage/personnage_armes.js?v=20261126l';
 
 Object.assign(window, {
@@ -18,26 +20,16 @@ Object.assign(window, {
   EffectComposer,
   RenderPass,
   UnrealBloomPass,
-  OutlinePass,
   OutputPass,
   ShaderPass,
   RoomEnvironment,
   RoundedBoxGeometry,
+  GLTFLoader,
+  AutoDoors,
+  acceleratedRaycast,
+  computeBoundsTree,
   CL
 });
-// Niveaux Z-17 (Gate 4 + bunker, puis complexe) : modules chargés au lancement
-window.loadZ17Lib = async () => {
-  const [scn, draco, bvh, utils, gltf, doors] = await Promise.all([
-    import('./z17/z17_scene.js'),
-    import('three/addons/loaders/DRACOLoader.js'),
-    import('three-mesh-bvh'),
-    import('three/addons/utils/BufferGeometryUtils.js'),
-    import('three/addons/loaders/GLTFLoader.js'),
-    import('./z17/z17_autodoors.js')
-  ]);
-  return { loadZ17: scn.loadZ17, DRACOLoader: draco.DRACOLoader, MeshBVH: bvh.MeshBVH, mergeGeometries: utils.mergeGeometries, GLTFLoader: gltf.GLTFLoader, AutoDoors: doors.AutoDoors };
-};
-
 const loading = document.getElementById('game-loading');
 const loadingStatus = document.getElementById('game-load-status');
 const loadingProgress = document.getElementById('game-load-progress');
@@ -61,7 +53,7 @@ export const FICHIERS = [
   'fonctionnement/01-configuration.js',
   'fonctionnement/04-moteur.js',
   'fonctionnement/05-objets-interactifs.js',
-  '07c-monde-z17.js', // niveau de départ : Gate 4 + bunker (avant le complexe)
+  '../01-zone-accueil/integration.js',
   'fonctionnement/08-camera.js',
   'fonctionnement/09-son.js',
   'commandes/10-controles.js',

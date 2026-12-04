@@ -31,7 +31,7 @@ el.addEventListener('pointermove', (e) => {
       drag.x = e.clientX;
       drag.y = e.clientY;
     }
-  } else hover(e);
+  } else if (document.pointerLockElement !== el) hover(e);
 });
 el.addEventListener('pointerup', (e) => {
   if (e.button !== 0) return;
@@ -47,7 +47,7 @@ addEventListener('keydown', (e) => {
   if (K.exitZoom.includes(e.code)) release(true);
   if (K.mute.includes(e.code) && !e.repeat) SND.toggle();
   if (K.flashlight.includes(e.code) && !e.repeat && !modalOpen) toggleFlash();
-  if (K.take.includes(e.code) && !e.repeat && !modalOpen && !State.focus && !rig.locked && !State.doorExit)
+  if (K.take.includes(e.code) && !e.repeat && !modalOpen && !rig.locked && !State.doorExit)
     takeNearest();
   if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
 });
@@ -58,6 +58,13 @@ document.getElementById('back').onclick = () => release(true);
 if (TOUCH) {
   document.body.classList.add('touch');
   const ts = document.getElementById('touchui');
+  const updateTakeLabel = () => {
+    const settings = window.LastRefugeReglages;
+    ts.querySelector('[data-a="take"]').textContent = settings ? settings.actionKey('take') : 'E';
+  };
+  updateTakeLabel();
+  addEventListener('lastrefuge-reglages', updateTakeLabel);
+  document.addEventListener('lastrefuge-layout', updateTakeLabel);
   ts.style.setProperty('--stick', CONFIG.device.stickSize + 'px');
   ts.style.setProperty('--btn', CONFIG.device.buttonSize + 'px');
   const joy = document.getElementById('joy'),

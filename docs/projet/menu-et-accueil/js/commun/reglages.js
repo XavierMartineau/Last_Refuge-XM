@@ -67,9 +67,11 @@
         { id: "brightness", label: "Luminosité", type: "slider", def: 100, min: 60, max: 150, step: 5, format: pct, scope: "jeu",
           desc: "Exposition générale de la scène 3D. Augmentez-la si les couloirs du bunker sont trop sombres sur votre écran." },
         { id: "shadows", label: "Ombres", type: "choice", def: true, options: [[false, "Non"], [true, "Oui"]], scope: "jeu",
-          desc: "Ombres portées en temps réel. Désactivez-les si le jeu manque de fluidité (pris en compte au prochain lancement)." },
-        { id: "lowEnd", label: "Mode PC peu puissant", type: "choice", def: false, options: [[false, "Non"], [true, "Oui"]], scope: "jeu",
-          desc: "Réduit fortement et adapte la résolution, la distance d’affichage, le relief des textures, les lumières et les caméras ; désactive ombres, halo et contour 3D. Les réglages précédents sont rétablis à la désactivation." }
+          desc: "Ombres portées en temps réel. Désactivez-les si le jeu manque de fluidité." },
+        { id: "viewDistance", label: "Distance d’affichage (tronçons)", type: "slider", def: 180, min: 40, max: 420, step: 10, format: (v) => `${v} m`, scope: "jeu",
+          desc: "Distance maximale visible dans le jeu. Une distance plus courte peut améliorer les performances." },
+        { id: "lowEnd", label: "Mode performance", type: "choice", def: false, options: [[false, "Non"], [true, "Oui"]], scope: "jeu",
+          desc: "Réduit la résolution et les textures, limite la distance à 60 m et désactive les ombres et le halo. Les réglages précédents sont rétablis à la désactivation." }
       ]}
     ]},
     { id: "audio", label: "Audio", sections: [
@@ -258,7 +260,14 @@
   /* ---------- Interface ---------- */
   function mount(host, opts = {}) {
     const context = opts.context || "site";
-    const tabs = TABS.map((t) => ({ ...t })).concat(opts.extraTabs || []);
+    const tabs = TABS.map((t) => ({ ...t, sections: t.sections.map((s) => ({ ...s, rows: s.rows.slice() })) })).concat(opts.extraTabs || []);
+    if (context === "jeu" && opts.onBenchmark) {
+      tabs.find((t) => t.id === "affichage").sections.find((s) => s.title === "Graphismes").rows.push({
+        type: "action", label: "Tester les paramètres", button: "Démarrer · 2 min",
+        desc: "Mesure les images par seconde pendant deux minutes de jeu actif, puis adapte automatiquement les réglages. Le test se met en pause dans les menus ou si l’onglet est masqué.",
+        run: opts.onBenchmark
+      });
+    }
     let values = load();
     let tabIndex = Math.max(0, tabs.findIndex((t) => t.id === opts.tab));
     let rowIndex = 0;
