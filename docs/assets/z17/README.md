@@ -1,18 +1,7 @@
 # Complexe Z-17 — niveau du Sas 07
 
-Le jeu démarre à la **Gate 4** (`monde/z17_monde.glb` : lobby en surface + bunker souterrain, déjà raccordés,
-chargé par `07c-monde-z17.js`). Au fond du couloir principal du bunker, le déclencheur `Declencheur_Complexe`
-libère la mémoire du monde et charge le complexe : le joueur arrive dans le hall, devant la porte « RETOUR »
-(condamnée : on ne revient pas en arrière).
-
-## Monde de départ (Gate 4 + bunker)
-
-- `monde/z17_monde.glb` : compressé en Draco (12 Mo → 7 Mo, nœuds conservés) ; `monde/*_meta.json` ;
-  `monde/README-generateur.md` (guide d’origine) ; générateur Python dans `generateur/monde/` ;
-  portes automatiques : `docs/js/escape-room/Sas-07/z17/z17_autodoors.js` (ouverture à 2,5 m, fermeture 0,5 m après le passage).
-- Interactions : volant, pavé ou mécanisme du porte-coffre, trappe de secours, portes des postes, portillons, barrière.
-- Collisions : décor fixe dans un BVH ; portes coulissantes, portes-coffres, portillons et barrière testés dans leur
-  propre repère (les collisions suivent leur mouvement).
+Le monde de départ Gate 4 et bunker a été retiré en attendant son remplacement.
+Le Sas 07 n'est pas jouable dans cet état. L'archive `a_integrer_avec_ia/dans_le_projet/z17_bunker.zip` est conservée.
 Le guide d’origine du générateur est dans [GUIDE-INTEGRATION.md](GUIDE-INTEGRATION.md).
 
 ## Rangement
