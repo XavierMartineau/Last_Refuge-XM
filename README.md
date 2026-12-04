@@ -90,3 +90,99 @@ Les fichiers du Sas 07 partagent la même portée : `escape-room.js` les lit dan
 L’interface vise les ordinateurs, tablettes et consoles dès 768 px de largeur ; les animations respectent le réglage « Animations » et la préférence système de réduction du mouvement.
 
 La documentation de conception se trouve dans [documentation/AFTERLOCK-ESCAPE-ROOM-XM.md](documentation/AFTERLOCK-ESCAPE-ROOM-XM.md).
+
+## Crédits et références
+
+Références de toilettes utilisées pour le projet :
+
+- [Rote Toilette — Europosters](https://www.europosters.fr/rote-toilette-f134582774)
+- [Toilette allongée HOROW — Home Depot Canada](https://www.homedepot.ca/produit/horow-toilette-allongee-21-po-2-pieces-extra-haute-chasse-simple-1-28-gpf-siege-inclus/1001920681)
+
+Références de matériaux et ressources utilisées pour le projet :
+
+- [Three.js](https://threejs.org/)
+- [GLTF Loader](https://threejs.org/docs/#examples/en/loaders/GLTFLoader)
+- [GLTF Exporter](https://threejs.org/docs/#examples/en/exporters/GLTFExporter)
+- [Orbit Controls](https://threejs.org/docs/#examples/en/controls/OrbitControls)
+- [dat.GUI](https://github.com/dataarts/dat.gui)
+
+Références de modèles 3D utilisées pour le projet :
+
+- [Sketchfab](https://sketchfab.com/)
+- [Poly Haven](https://polyhaven.com/)
+- [CGTrader](https://www.cgtrader.com/)
+- [TurboSquid](https://www.turbosquid.com/)
+
+Références de textures utilisées pour le projet :
+
+- [Poly Haven Textures](https://polyhaven.com/textures)
+- [CC0 Textures](https://cc0textures.com/)
+
+Références de sons utilisées pour le projet :
+
+- [Freesound](https://freesound.org/)
+- [ZapSplat](https://www.zapsplat.com/)
+
+Références de polices utilisées pour le projet :
+
+- [Google Fonts](https://fonts.google.com/)
+
+Références de logiciels utilisées pour le projet :
+
+- [Blender](https://www.blender.org/)
+- [Visual Studio Code](https://code.visualstudio.com/)
+- [Git](https://git-scm.com/)
+- [Node.js](https://nodejs.org/)
+- [npm](https://www.npmjs.com/)
+- [GitHub](https://github.com/)
+
+Références de navigateurs utilisées pour le projet :
+
+- [Google Chrome](https://www.google.com/chrome/)
+- [Mozilla Firefox](https://www.mozilla.org/firefox/)
+- [Microsoft Edge](https://www.microsoft.com/edge)
+- [Safari](https://www.apple.com/safari/)
+- [Opera](https://www.opera.com/)
+
+Références de frameworks utilisées pour le projet :
+
+- [Three.js](https://threejs.org/)
+
+références de bibliothèques utilisées pour le projet :
+
+- [Three.js](https://threejs.org/)
+- [dat.GUI](https://github.com/dataarts/dat.gui)
+- [GLTF Loader](https://threejs.org/docs/#examples/en/loaders/GLTFLoader)
+- [GLTF Exporter](https://threejs.org/docs/#examples/en/exporters/GLTFExporter)
+- [Orbit Controls](https://threejs.org/docs/#examples/en/controls/OrbitControls)
+
+- [Stats.js](https://github.com/mrdoob/stats.js/)
+
+Références de plugins utilisées pour le projet :
+
+- [Three.js Plugins](https://threejs.org/docs/#manual/en/introduction/Plugins)
+- [Three.js Examples](https://threejs.org/examples/)
+- [Three.js Extensions](https://threejs.org/docs/#manual/en/introduction/Extensions)
+
+Références de ressources en ligne utilisées pour le projet :
+
+- [MDN Web Docs](https://developer.mozilla.org/)
+- [Stack Overflow](https://stackoverflow.com/)
+- [Three.js Documentation](https://threejs.org/docs/)
+
+référence dimages utilisées pour le projet :
+
+- [Unsplash](https://unsplash.com/)
+- [Pexels](https://www.pexels.com/)
+- [Pixabay](https://pixabay.com/)
+- [FreeImages](https://www.freeimages.com/)
+- [StockSnap](https://stocksnap.io/)
+- [Burst](https://burst.shopify.com/)
+- [Reshot](https://www.reshot.com/)
+- [Flickr](https://www.flickr.com/)
+- [Getty Images](https://www.gettyimages.com/)
+- [Adobe Stock](https://stock.adobe.com/)
+- [Shutterstock](https://www.shutterstock.com/)
+- [Depositphotos](https://depositphotos.com/)
+- [123RF](https://www.123rf.com/)
+- [Alamy](https://www.alamy.com/)
