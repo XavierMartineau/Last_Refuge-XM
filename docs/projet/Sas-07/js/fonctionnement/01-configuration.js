@@ -86,6 +86,7 @@ const CONTROLS = {
     sprintDuration: 15,
     sprintRecoveryDelay: 3,
     sprintRecoveryTime: 5,
+    jumpSpeed: 2.4, // impulsion verticale (environ 0,29 m de hauteur)
     crouchEye: 0.85, // hauteur des yeux accroupi (debout = 1.6)
     crouchSpeed: 0.45, // multiplicateur de vitesse accroupi
     radius: 0.25, // « épaisseur » du joueur pour les collisions
@@ -103,6 +104,7 @@ const CONTROLS = {
     lookUp: ['PageUp'],
     lookDown: ['PageDown'],
     sprint: ['ShiftLeft', 'ShiftRight'],
+    jump: ['Space'],
     crouch: ['ControlLeft', 'ControlRight', 'KeyC'],
     inventory: ['KeyH'],
     objectives: ['KeyO'],
@@ -137,7 +139,7 @@ const SOUND = {
 const TEXTS = {
   ui: {
     objective: 'OBJECTIF',
-    help: 'Clic-glisser : regarder · ZQSD / WASD : marcher · ← → : tourner · Maj : courir · Ctrl / C : s’accroupir · H : inventaire · O : objectifs · F : lampe torche · V : vue 1re/3e personne · Clic : interagir · Échap : quitter le zoom · M : son',
+    help: 'Clic-glisser : regarder · ZQSD / WASD : marcher · ← → : tourner · Maj : courir · Espace : sauter · Ctrl / C : s’accroupir · H : inventaire · O : objectifs · F : lampe torche · V : vue 1re/3e personne · Clic : interagir · Échap : quitter le zoom · M : son',
     back: '← Quitter le zoom',
     validate: 'Valider',
     cancel: 'Annuler',

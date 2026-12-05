@@ -50,6 +50,10 @@ addEventListener('keydown', (e) => {
   if (K.flashlight.includes(e.code) && !e.repeat && !modalOpen) toggleFlash();
   if (K.take.includes(e.code) && !e.repeat && !modalOpen && !rig.locked && !State.doorExit)
     takeNearest();
+  if (K.jump.includes(e.code) && !e.repeat && CONTROLS.walk.enabled &&
+      !modalOpen && !rig.locked && !State.focus && !State.doorExit &&
+      !State.crouch && !down('crouch') && !DEV.paused() && LVL().active)
+    LVL().jump();
   if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
 });
 addEventListener('keyup', (e) => keysDown.delete(e.code));

@@ -219,6 +219,7 @@ function applyRig(t) {
     ['Marcher', ['ZQSD']],
     ['Tourner', ['←', '→']],
     ['Courir', ['Maj']],
+    ['Sauter', ['Espace']],
     ['Interagir', ['Clic']],
     ['Prendre un objet', ['E']],
     ['Lampe torche', ['F']],

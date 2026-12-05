@@ -122,6 +122,7 @@
         kb("turnLeft", "Tourner à gauche", ["ArrowLeft"]),
         kb("turnRight", "Tourner à droite", ["ArrowRight"]),
         kb("sprint", "Courir (maintenir)", ["ShiftLeft", "ShiftRight"]),
+        kb("jump", "Sauter", ["Space"]),
         kb("crouch", "S’accroupir (maintenir)", ["ControlLeft", "KeyC"])
       ]},
       { title: "Actions", rows: [

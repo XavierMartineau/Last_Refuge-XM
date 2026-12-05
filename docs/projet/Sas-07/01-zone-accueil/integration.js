@@ -174,21 +174,41 @@ const MONDE = (() => {
       if (result) feet.addScaledVector(direction, -(CONTROLS.walk.radius - result.distance));
     }
     const floor = floorAt(feet.x, feet.y + 0.5, feet.z, 0.5 + Math.max(0.3, -velocityY * dt + 0.05));
-    if (floor !== null && (grounded || velocityY <= 0) && feet.y - floor <= 0.32 - velocityY * dt) {
+    if (floor !== null && grounded && feet.y - floor <= 0.32) {
       feet.y = floor;
       velocityY = 0;
       grounded = true;
     } else {
       grounded = false;
       velocityY -= 9.81 * dt;
-      feet.y += velocityY * dt;
-      if (floor !== null && feet.y < floor) {
+      let vertical = velocityY * dt;
+      if (vertical > 0) {
+        const height = State.crouch ? 0.95 : 1.74;
+        direction.set(0, 1, 0);
+        for (const [x, z] of [[0, 0], [0.18, 0], [-0.18, 0], [0, 0.18], [0, -0.18]]) {
+          origin.set(feet.x + x, feet.y + height, feet.z + z);
+          const ceiling = hit(origin, direction, vertical + 0.01);
+          if (ceiling) {
+            vertical = Math.min(vertical, Math.max(0, ceiling.distance - 0.01));
+            velocityY = 0;
+          }
+        }
+      }
+      const previousY = feet.y;
+      feet.y += vertical;
+      if (floor !== null && previousY >= floor - 1e-5 && feet.y <= floor) {
         feet.y = floor;
         velocityY = 0;
         grounded = true;
       }
       if (feet.y < -80) reset();
     }
+  };
+  api.jump = () => {
+    if (!grounded) return false;
+    grounded = false;
+    velocityY = CONTROLS.walk.jumpSpeed;
+    return true;
   };
   api.feet = () => feet;
   api.eyeY = (dip) => feet.y + 1.6 - dip;

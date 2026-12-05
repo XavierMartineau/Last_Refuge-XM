@@ -42,6 +42,7 @@
 
   /* ─────────── Dictionnaire français → anglais ─────────── */
   const EN = {
+    "Sauter": "Jump",
     "ENDURANCE": "STAMINA",
     "Endurance du sprint": "Sprint stamina",
     "Courir": "Sprint",

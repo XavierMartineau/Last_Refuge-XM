@@ -100,7 +100,7 @@
     TEXTS.ui.flashOn = `🔦 Lampe : ON (${K('flashlight')})`;
     TEXTS.ui.flashOff = `🔦 Lampe : OFF (${K('flashlight')})`;
     TEXTS.msg.pressE = `Appuyez sur ${K('take')} (ou A à la manette) pour le prendre.`;
-    TEXTS.ui.help = `Souris : regarder · ${move} : marcher · ${K('turnLeft')} ${K('turnRight')} : tourner · ${K('sprint')} : courir · ${K('crouch')} : s’accroupir · ${K('inventory')} : inventaire · ${K('objectives')} : objectifs · ${K('flashlight')} : lampe torche · ${K('view')} : vue 1re/3e personne · Clic : interagir · Échap : menu`;
+    TEXTS.ui.help = `Souris : regarder · ${move} : marcher · ${K('turnLeft')} ${K('turnRight')} : tourner · ${K('sprint')} : courir · ${K('jump')} : sauter · ${K('crouch')} : s’accroupir · ${K('inventory')} : inventaire · ${K('objectives')} : objectifs · ${K('flashlight')} : lampe torche · ${K('view')} : vue 1re/3e personne · Clic : interagir · Échap : menu`;
   }
   try {
     keyTexts();
