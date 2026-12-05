@@ -52,7 +52,7 @@ test('seul le mouvement réel debout consomme et un menu fige la barre', () => {
   vm.createContext(game);
   vm.runInContext(code + source.slice(source.indexOf('function updateControls')), game);
   game.updateControls(0.05, 0, 1);
-  assert.ok(Math.abs(feet.z + 4.5 * 0.05) < 1e-9);
+  assert.ok(Math.abs(feet.z + 4.95 * 0.05) < 1e-9);
   assert.equal(game.sprintState.remaining, 14);
   blocked = true;
   game.updateControls(0.05, 0, 1);
@@ -69,7 +69,7 @@ test('seul le mouvement réel debout consomme et un menu fige la barre', () => {
   game.modalOpen = false;
   const before = feet.z;
   game.updateControls(0.05, 0, 1);
-  assert.ok(Math.abs((before - feet.z) - 3 * 0.05) < 1e-9);
+  assert.ok(Math.abs((before - feet.z) - 3.3 * 0.05) < 1e-9);
 });
 
 test('le temps restant après épuisement et les grosses images comptent correctement', () => {

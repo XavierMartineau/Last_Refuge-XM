@@ -81,12 +81,12 @@ const CONTROLS = {
   }, // regard haut/bas au clavier
   walk: {
     enabled: true, // false = pas de marche (regard et clic seulement)
-    speed: 3.0, // mètres par seconde
+    speed: 3.3, // mètres par seconde
     sprintMultiplier: 1.5, // multiplicateur de la vitesse de marche
     sprintDuration: 15,
     sprintRecoveryDelay: 3,
     sprintRecoveryTime: 5,
-    jumpSpeed: 2.4, // impulsion verticale (environ 0,29 m de hauteur)
+    jumpSpeed: 2.8, // impulsion verticale (environ 0,40 m de hauteur)
     crouchEye: 0.85, // hauteur des yeux accroupi (debout = 1.6)
     crouchSpeed: 0.45, // multiplicateur de vitesse accroupi
     radius: 0.25, // « épaisseur » du joueur pour les collisions

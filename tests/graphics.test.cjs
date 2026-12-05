@@ -61,3 +61,57 @@ test('le test mesure quatre profils pendant 30 secondes actives et ignore les pa
   assert.ok(elements['perf-test-progress'].value >= 30);
   assert.equal(elements['perf-test'].hidden, true);
 });
+
+test('la sélection des lumières calcule chaque distance une fois et suit les déplacements', () => {
+  const file = path.join(__dirname, '..', 'docs', 'projet', 'Sas-07', '01-zone-accueil', 'integration.js');
+  const full = fs.readFileSync(file, 'utf8');
+  const code = full.slice(full.indexOf('  api.update ='), full.indexOf('  return api;'));
+  let calls = 0;
+  const lights = Array.from({ length: 10 }, (_, x) => ({
+    x, isPointLight: true, visible: false,
+    getWorldPosition(vector) { calls++; vector.x = this.x; return vector; }
+  })).concat(Array.from({ length: 8 }, (_, x) => ({
+    x, isSpotLight: true, visible: false,
+    getWorldPosition(vector) { calls++; vector.x = this.x; return vector; }
+  })));
+  const context = {
+    api: { active: true }, doors: { update() {} }, feet: { x: 0, y: 0, z: 0 },
+    effects: { beacons: [], spinning: [], dishes: [], animated: [], materials: {}, scanners: [], lights, sky: [], suns: [] },
+    origin: { x: 0, distanceToSquared(feet) { return (this.x - feet.x) ** 2; } },
+    lightTimer: 0, scene: { background: { setHex() {} }, fog: { color: { setHex() {} } } }
+  };
+  vm.createContext(context);
+  vm.runInContext(code, context);
+  context.api.update(0.25, 0);
+  assert.equal(calls, lights.length);
+  assert.deepEqual(lights.filter((light) => light.visible).map((light) => light.x),
+    [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5]);
+  context.feet.x = 9;
+  context.api.update(0.25, 1);
+  assert.equal(calls, lights.length * 2);
+  assert.deepEqual(lights.filter((light) => light.visible).map((light) => light.x),
+    [2, 3, 4, 5, 6, 7, 8, 9, 2, 3, 4, 5, 6, 7]);
+});
+
+test('adapter la résolution ne redimensionne chaque cible de rendu qu’une fois', () => {
+  const file = path.join(__dirname, '..', 'docs', 'projet', 'Sas-07', 'js', 'fonctionnement', '18-post-traitement.js');
+  const full = fs.readFileSync(file, 'utf8');
+  const code = full.slice(full.indexOf('function perfApply()'), full.indexOf('function setLowEndMode'));
+  const sizes = [];
+  const target = (name) => ({
+    setPixelRatio(value) { this.ratio = value; this.setSize(); },
+    setSize() { sizes.push(name); }
+  });
+  const context = {
+    perf: { base: 2, renderScale: 80, s: 0.6, lowEnd: false, cut: false },
+    renderer: target('renderer'), composer: target('composer'), flash: { castShadow: true },
+    resize() { context.renderer.setSize(); context.composer.setSize(); }
+  };
+  vm.createContext(context);
+  vm.runInContext(code, context);
+  context.perfApply();
+  assert.deepEqual(sizes, ['renderer', 'composer']);
+  assert.equal(context.renderer.ratio, 0.96);
+  assert.equal(context.composer.ratio, 0.96);
+  assert.equal(context.flash.castShadow, false);
+});

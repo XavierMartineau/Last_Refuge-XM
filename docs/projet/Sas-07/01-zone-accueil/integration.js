@@ -354,10 +354,12 @@ const MONDE = (() => {
     lightTimer -= dt;
     if (lightTimer <= 0) {
       lightTimer = 0.25;
-      const nearest = effects.lights.slice().sort((a, b) =>
-        a.getWorldPosition(origin).distanceToSquared(feet) - b.getWorldPosition(normal).distanceToSquared(feet));
+      const nearest = effects.lights.map((light) => ({
+        light,
+        distance: light.getWorldPosition(origin).distanceToSquared(feet)
+      })).sort((a, b) => a.distance - b.distance);
       let point = 0, spot = 0;
-      nearest.forEach((light) => {
+      nearest.forEach(({ light }) => {
         if (light.isPointLight) light.visible = point++ < 8;
         else light.visible = spot++ < 6;
       });

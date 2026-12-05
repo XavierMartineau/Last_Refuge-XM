@@ -7,6 +7,8 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '..', 'docs', 'projet', 'Sas-07', '01-zone-accueil', 'integration.js'), 'utf8');
 const code = source.slice(source.indexOf('  api.walk ='), source.indexOf('  api.feet ='));
 const controls = fs.readFileSync(path.join(__dirname, '..', 'docs', 'projet', 'Sas-07', 'js', 'commandes', '10-controles.js'), 'utf8');
+const configuration = fs.readFileSync(path.join(__dirname, '..', 'docs', 'projet', 'Sas-07', 'js', 'fonctionnement', '01-configuration.js'), 'utf8');
+const walk = vm.runInNewContext(configuration.slice(configuration.indexOf('const CONTROLS ='), configuration.indexOf('/* ───────── SON')) + '\nCONTROLS.walk');
 
 function world(ceiling = Infinity) {
   class Vector {
@@ -20,7 +22,7 @@ function world(ceiling = Infinity) {
   }
   const context = {
     api: {}, feet: new Vector(), movement: new Vector(), direction: new Vector(), origin: new Vector(),
-    CONTROLS: { walk: { radius: 0.25, jumpSpeed: 2.4 } }, State: { crouch: false },
+    CONTROLS: { walk }, State: { crouch: false },
     nearTimer: 1, velocityY: 0, grounded: true,
     refreshNear() {}, reset() { throw new Error('unexpected reset'); },
     floorAt: (x, y, z, distance) => y >= 0 && y <= distance ? 0 : null,
@@ -41,7 +43,7 @@ test('un petit saut retombe au sol et ne permet pas de double saut', () => {
     w.api.walk(0, 0, 1 / 120);
     max = Math.max(max, w.feet.y);
   }
-  assert.ok(max > 0.25 && max < 0.32, `hauteur : ${max}`);
+  assert.ok(max > 0.37 && max < 0.41, `hauteur : ${max}`);
   assert.equal(w.feet.y, 0);
   assert.equal(w.api.jump(), true);
 });

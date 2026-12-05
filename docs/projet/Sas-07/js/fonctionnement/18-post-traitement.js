@@ -249,7 +249,6 @@ function perfApply() {
   const pr = perf.base * (perf.renderScale / 100) * perf.s;
   renderer.setPixelRatio(pr);
   composer.setPixelRatio(pr);
-  resize();
   perf.cool = perf.lowEnd ? 2000 : 3500;
   if (perf.s <= 0.6 && !perf.cut) {
     perf.cut = true;
