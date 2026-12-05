@@ -15,7 +15,7 @@ three.js est chargé depuis le CDN jsDelivr (connexion Internet requise).
 1. `index.html` — portail du pénitencier.
 2. `docs/projet/menu-et-accueil/html/mode/mode.html` — choix du plan d’évasion (solo ; multijoueur à venir).
 3. `docs/projet/menu-et-accueil/html/info/info.html` — plan d’évasion en 3 étapes verrouillées :
-   - **01 Fiche d’écrou** : créateur 3D intégré ; son dernier bouton « Trouver sa salle d’évasion » débloque l’étape 02 ;
+   - **01 Fiche d’écrou** : aperçu du personnage provisoire ; « Continuer avec le modèle provisoire » débloque l’étape 02 ;
    - **02 Salle d’évasion** : ouvre `docs/projet/menu-et-accueil/html/choix-salle/choix-salle.html` (catalogue classé par difficulté, nombre de salles et durée, avec description et rapport de situation) ;
    - **03 Lancement** : débloquée quand une salle est choisie, prépare le bunker avant de lancer le jeu dans toute la fenêtre du navigateur.
 4. `docs/projet/Sas-07/html/escape-room.html` — escape room 3D « Sas 07 » : exploration de la Gate 4 et du bunker souterrain. Les zones suivantes et les énigmes sont encore en préparation. L'archive `a_integrer_avec_ia/dans_le_projet/z17_bunker.zip` est conservée.
@@ -32,7 +32,7 @@ La progression (fiche terminée, salle choisie) est enregistrée dans le navigat
 
 Par défaut : **WASD** pour marcher, souris pour regarder (un clic initial autorise la capture du curseur, puis il n’est plus nécessaire de maintenir le clic ; Échap libère le curseur). F allume ou éteint la lampe. Le navigateur doit autoriser le verrouillage du pointeur. À la manette : sticks pour marcher / regarder, A interagir, B s’accroupir, Y lampe, L3 courir, LB inventaire, RB carnet, R3 vue, Menu réglages. `docs/projet/menu-et-accueil/js/commun/manette-menus.js` gère la navigation des menus à la manette.
 
-Dans le créateur, « Continuer » déverrouille l’étape suivante ; les étapes déjà visitées restent accessibles. La croix ou le stick gauche navigue entre les choix, A valide, B revient et le stick droit tourne l’aperçu. Les manettes compatibles avec la disposition standard de l’API Gamepad sont prises en charge ; leur disponibilité dépend du navigateur et de la console.
+La personnalisation du personnage et des armes est temporairement indisponible pendant leur refonte. Un modèle simple de 1,74 m de haut et 0,62 m de large sert d'aperçu et de personnage jouable ; les anciennes sauvegardes du navigateur ne sont pas modifiées. Les anciens modèles et leur code sont conservés dans [personnages_archive.zip](a_integrer_avec_ia/dans_le_projet/personnages_archive.zip) et [armes_archive.zip](a_integrer_avec_ia/dans_le_projet/armes_archive.zip). Les deux archives contiennent aussi des copies des fichiers communs d'intégration d'origine ; ne pas les écraser aveuglément lors d'une restauration. Dans l'aperçu, la souris ou le stick droit tourne la caméra ; la manette permet de valider ou revenir. Les manettes compatibles avec la disposition standard de l’API Gamepad sont prises en charge ; leur disponibilité dépend du navigateur et de la console.
 
 Le menu des réglages met la partie en pause : le temps, les animations et leurs délais reprennent à sa fermeture.
 
@@ -44,11 +44,11 @@ Le moteur demande au navigateur un GPU haute performance. Le choix du GPU reste 
 
 **Options → Affichage → Mode d’affichage du jeu** propose Fenêtré, Plein écran et Sans bordure. Sur le Web, Sans bordure utilise le même plein écran du navigateur : une véritable fenêtre native sans bordure n'est pas accessible au site. Le mode Automatique demande le plein écran sur Xbox lorsque la console est identifiable, sinon il reste fenêtré. Le navigateur peut refuser le plein écran ou exiger une interaction ; au lancement direct, choisissez « Démarrer en plein écran » ou « Continuer en fenêtre ». Échap peut quitter le plein écran selon le navigateur.
 
-Dans le Sas 07, la marche est à 1,5 m/s et le sprint à 1,875 m/s. Maintenez Maj ou le bouton tactile de sprint, ou activez L3 à la manette : la barre d'endurance permet 15 secondes de course effective. Elle se recharge en 5 secondes après 3 secondes sans courir ; après épuisement, relâchez puis réactivez le sprint. La course immobile, contre un mur ou accroupi ne consomme pas d'endurance. Les pauses figent la barre. La respiration et les autres effets respectent les volumes et la coupure du son.
+Dans le Sas 07, la marche est à 3 m/s et le sprint à 4,5 m/s. Maintenez Maj ou le bouton tactile de sprint, ou activez L3 à la manette : la barre d'endurance permet 15 secondes de course effective. Elle se recharge en 5 secondes après 3 secondes sans courir ; après épuisement, relâchez puis réactivez le sprint. La course immobile, contre un mur ou accroupi ne consomme pas d'endurance. Les pauses figent la barre. La respiration et les autres effets respectent les volumes et la coupure du son.
 
 Les menus proposent une ambiance sonore générée en direct. Si le navigateur bloque la lecture automatique, elle démarre à la première interaction. **Options → Audio → Ambiance des menus** permet de la couper ; les volumes général et musique s’appliquent également.
 
-Les réglages d’accessibilité proposent une correction ou une simulation des couleurs et une intensité ajustable. Les planches proposées sont des repères visuels, pas un test médical. Les coiffures longues se balancent pendant les mouvements du personnage ; cet effet est réduit avec la préférence de réduction des animations.
+Les réglages d’accessibilité proposent une correction ou une simulation des couleurs et une intensité ajustable. Les planches proposées sont des repères visuels, pas un test médical.
 
 Le HUD affiche le portrait et le nom du détenu, avec la police, la couleur et le style choisis.
 

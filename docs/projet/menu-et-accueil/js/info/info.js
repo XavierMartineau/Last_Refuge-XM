@@ -47,8 +47,7 @@
     // Étape 1 : toujours ouverte
     stepOne.classList.toggle("is-done", progress.characterDone);
     badge(stepOne, progress.characterDone ? "<i></i> TERMINÉE" : "<i></i> DISPONIBLE", "active");
-    $("open-creator").querySelector(".open-creator__label").textContent =
-      progress.characterDone ? "Modifier mon détenu" : "Créer mon détenu";
+    $("open-creator").querySelector(".open-creator__label").textContent = "Voir le personnage provisoire";
 
     // Étape 2 : ouverte quand la fiche d’écrou est terminée
     setLocked(stepTwo, !progress.characterDone, "Terminez votre fiche d’écrou");

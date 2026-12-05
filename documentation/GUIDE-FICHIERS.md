@@ -40,10 +40,10 @@ Les chemins ci-dessous sont relatifs à `docs/projet/menu-et-accueil/`. Les HTML
 | `html/mode/mode.html` | `css/mode/mode.css` | `js/mode/mode.js` | Choix du mode d'évasion. |
 | `html/info/info.html` | `css/info/info.css` | `js/info/info.js` | Parcours solo et étapes de progression. |
 | `html/choix-salle/choix-salle.html` | `css/choix-salle/choix-salle.css` | `js/choix-salle/choix-salle.js` | Catalogue et sélection d'une salle. |
-| `html/createur-personnage/createur-personnage.html` | `css/createur-personnage/createur-personnage.css` | `js/createur-personnage/createur-personnage.js` | Fiche d'écrou : scène 3D, choix et aperçu du détenu. |
+| `html/createur-personnage/createur-personnage.html` | `css/createur-personnage/createur-personnage.css` | `js/createur-personnage/createur-personnage.js` | Fiche d'écrou et aperçu du personnage provisoire. |
 | `html/options/options.html` | `css/options/options.css` | `js/options/index.js` | Héberge la console commune et ouvre le test dans le Sas 07. |
 | `html/dev/dev.html` | `css/dev/dev.css` | `js/dev/index.js` | Poste de garde et informations de développement. |
-| `html/dev/export-glb.html` | Styles intégrés | Script intégré | Outil manuel d'export des modèles de personnage en GLB. |
+| `html/dev/export-glb.html` | — | — | Avis d'indisponibilité de l'ancien export des modèles. |
 
 ### Éléments partagés des menus
 
@@ -118,46 +118,10 @@ Les visionneuses autonomes et le jeu sont des entrées différentes : une modifi
 
 ## Bibliothèque du personnage 3D
 
-Chemins relatifs à `docs/assets/creation-personnage/`. `personnage_armes.js` est le point d'entrée partagé par le créateur et le jeu. Les modules construisent les modèles par code ; leurs indices et données de sélection doivent rester compatibles avec les personnages enregistrés.
-
-| Fichier | Fonction |
-|---|---|
-| `personnage_armes.js` | Exporte l'API commune de données, validation, personnage et armes. |
-| `donnees/donnees.js` | Charge les palettes et définit les choix, noms, valeurs par défaut et étapes. |
-| `donnees/palettes.json` | Palettes et données utilisées par le créateur. |
-| `donnees/selection.js` | Règles de sélection, validation et noms des choix. |
-| `assemblage/personnage.js` | Assemble un personnage complet à partir de son état. |
-| `outils/outils-3d.js` | Primitives, outils de construction, textures et aléatoire reproductible. |
-| `materiaux/materiaux.js` | Matériaux procéduraux de peau, tissu, cuir, métal et autres surfaces. |
-| `corps/corps.js` | Torse, cou, bras, mains et jambes. |
-| `tete/tete.js` | Forme de la tête et coques adaptées au crâne. |
-| `tete/decalques.js` | Décalques et marques peints sur le visage. |
-| `visage/yeux.js` | Yeux et paupières. |
-| `visage/nez.js` | Variantes de nez. |
-| `visage/bouche.js` | Variantes de bouche. |
-| `visage/sourcils.js` | Variantes de sourcils. |
-| `visage/oreilles.js` | Oreilles humaines et non humaines. |
-| `barbes/barbes.js` | Barbes et moustaches. |
-| `cheveux/cheveux.js` | Coiffures du personnage. |
-| `details-visage/details-visage.js` | Cicatrices, masques et autres détails du visage. |
-| `couvre-chefs/couvre-chefs.js` | Chapeaux et autres couvre-chefs. |
-| `lunettes/lunettes.js` | Lunettes et visières. |
-| `bras/details-bras.js` | Bandages, brassards, montres et détails des bras. |
-| `gants/gants.js` | Mains et gants. |
-| `tenues/hauts.js` | Hauts et tenues. |
-| `pantalons/pantalons.js` | Pantalons et jambes. |
-| `bottes/bottes.js` | Bottes et chaussures. |
-| `equipement/equipement.js` | Ceintures, holsters, sangles et harnais. |
-| `sacs-a-dos/sacs-a-dos.js` | Sacs à dos. |
-| `especes/especes.js` | Particularités associées aux styles d'espèces. |
-| `especes/particularites.js` | Géométrie des ailes, cornes, queues et marques spéciales. |
-| `armes/donnees-armes.js` | Choix et propriétés des armes et pièces. |
-| `armes/modeles-armes.js` | Modèles des armes et accessoires. |
-| `armes/prise-en-main.js` | Construction de l'arme tenue et poses des bras. |
+`docs/assets/creation-personnage/personnage-base.js` construit le modèle provisoire partagé par l'aperçu et le jeu. Les anciens modèles GLB et leurs modules sont conservés dans `a_integrer_avec_ia/dans_le_projet/personnages_archive.zip` et `armes_archive.zip` ; les deux archives comprennent aussi des copies des fichiers d'intégration originaux. Les sauvegardes existantes dans le navigateur ne sont pas modifiées.
 
 ## Ressources non textuelles
 
-- `docs/assets/creation-personnage/**/modeles/` : exports GLB classés par catégorie ; ils sont distincts des modules qui génèrent les modèles.
 - `docs/assets/audio/` : ambiances et effets WAV ; [sa notice](../docs/assets/audio/README.md) décrit leur organisation.
 - `docs/assets/images/references/` : images de référence classées par thème. Les guides de l'hôpital et de ses textures se trouvent dans ce dossier.
 - `docs/assets/svg/` : illustrations et favicon du site.

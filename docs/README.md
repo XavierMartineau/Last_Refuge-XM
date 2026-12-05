@@ -3,7 +3,7 @@
 Les médias restent dans `docs/assets/` :
 
 - `assets/audio/`, `assets/images/` et `assets/svg/` : médias du jeu.
-- `assets/creation-personnage/` : SVG classés par catégorie, manifest et données non graphiques du créateur.
+- `assets/creation-personnage/` : modèle de personnage provisoire partagé par le jeu et son aperçu ; anciens modèles archivés dans `a_integrer_avec_ia/dans_le_projet/`.
 - `assets/svg/` regroupe les illustrations du site.
 - `assets/images/references/` classe les images par thème : lieux, sanitaires, véhicules et hôpital.
 

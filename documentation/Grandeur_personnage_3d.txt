@@ -15,19 +15,19 @@ travail, pas des dimensions déjà implémentées ni des modèles terminés.
 - La collision du joueur est distincte du maillage : le rayon documenté est
   0,25 m. Vérifier les passages en jeu, pas seulement dans le logiciel 3D.
 
-RÉFÉRENCE MESURÉE SUR LES MODÈLES ACTUELS
+RÉFÉRENCE MESURÉE SUR LES ANCIENS MODÈLES ARCHIVÉS
 - Corps masculin et féminin avec cheveux, barbe, couvre-chef, lunettes,
   sac, équipement et arme désactivés ; tenue simple et chaussures présentes :
   hauteur environ 1,742 m, du point le plus bas au point le plus haut.
 - Largeur avec bras et mains : environ 0,615 m (masculin) et 0,514 m (féminin).
   Profondeur mesurée : environ 0,351 m. Ce sont des boîtes englobantes de la
   pose initiale, pas des mensurations anatomiques sans vêtements.
-- Le modèle courant n'a pas d'option de corps entièrement nu : ne pas
+- L'ancien modèle n'avait pas d'option de corps entièrement nu : ne pas
   présenter ces valeurs comme les dimensions exactes d'un corps nu.
 - Les variantes « autres » peuvent avoir une échelle ou des particularités
   différentes ; ne pas supposer que toutes mesurent 1,742 m.
 
-REPÈRES EXISTANTS POUR LE RIG HUMAIN (mètres depuis le sol)
+REPÈRES DE L'ANCIEN RIG HUMAIN (mètres depuis le sol)
 - Centre de la tête : Y = 1,58 m ; centre des yeux ordinaires : Y ≈ 1,595 m.
 - Articulations des épaules : Y = 1,31 m ; X ≈ ±0,20 m pour le modèle
   masculin et ±0,155 m pour le modèle féminin.
@@ -36,6 +36,8 @@ REPÈRES EXISTANTS POUR LE RIG HUMAIN (mètres depuis le sol)
 - Articulations de hanches : Y = 0,93 m, X ≈ ±0,085 m ; genoux : Y ≈ 0,49 m.
 Ces repères proviennent du code de construction et non d'un squelette GLB.
 Les rotations, formes et variantes modifient les positions visibles.
+Le modèle provisoire actuel mesure 1,74 m de haut et 0,62 m de large au
+repos ; son rig simplifié ne reprend pas toutes ces articulations.
 
 PROPOSITION POUR LE NOUVEAU CORPS, SANS ACCESSOIRES
 - Créer d'abord un corps neutre sans casque, sac, arme ni pièces rapportées.

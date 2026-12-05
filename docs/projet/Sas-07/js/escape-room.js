@@ -13,7 +13,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { acceleratedRaycast, computeBoundsTree } from 'three-mesh-bvh';
 import { AutoDoors } from '../01-zone-accueil/src/z17_autodoors.js';
-import * as CL from '../../../assets/creation-personnage/personnage_armes.js?v=20261126l';
+import * as CL from '../../../assets/creation-personnage/personnage-base.js?v=20261204h';
 
 Object.assign(window, {
   THREE,

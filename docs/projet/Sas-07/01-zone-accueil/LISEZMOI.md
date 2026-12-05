@@ -33,7 +33,7 @@ Le jeu charge `z17_monde.glb` sans mise à l'échelle supplémentaire : dans le 
 | Trappe de secours (`Trappe_Secours_Porte`) | 2,46 m × 2,46 m × 0,50 m | Porte ronde, boîte englobante avec ses détails. |
 | Portail de clôture, un battant | 3,02 m × 3,30 m × 7,56 m | Encombrement mondial X × Y × Z du battant dans sa position initiale, pas sa largeur de passage. |
 
-Le modèle humain actuel sans accessoires optionnels, mais avec tenue simple et chaussures par défaut, mesure environ **1,74 m** de haut. Les modèles masculin et féminin mesurés occupent respectivement environ 0,62 m et 0,51 m de large, bras compris. La caméra debout est à **1,60 m au-dessus des pieds** ; le rayon de collision indiqué dans les métadonnées du bunker est de 0,25 m. Les styles d'espèce, les cheveux et les équipements peuvent modifier l'encombrement visuel.
+Les anciens modèles humains archivés, sans accessoires optionnels mais avec tenue simple et chaussures, mesuraient environ **1,74 m** de haut et respectivement 0,62 m et 0,51 m de large, bras compris. Le modèle provisoire mesure 1,74 m × 0,62 m dans sa pose initiale. La caméra debout est à **1,60 m au-dessus des pieds** ; le rayon de collision indiqué dans les métadonnées du bunker est de 0,25 m.
 
 La méthode, les repères du squelette existant et une proposition de base sans accessoires pour les nouveaux modèles sont dans [Grandeur_personnage_3d.txt](../../../../documentation/Grandeur_personnage_3d.txt). Ces cotes ne modifient pas le personnage actuel et devront être validées en jeu.
 

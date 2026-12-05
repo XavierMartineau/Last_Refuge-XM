@@ -48,10 +48,6 @@ function updatePortrait(avatar, state) {
   const name = state.name;
   const label = document.getElementById('player-name');
   label.textContent = name.trim() || 'DÉTENU';
-  label.style.fontFamily = CL.D.NFONTS[state.nameFont][1];
-  label.style.color = CL.D.NCOL[state.nameColor];
-  label.style.fontSize = [12, 14, 16, 18][state.nameSize] + 'px';
-  label.dataset.style = String(state.nameStyle);
   canvas.setAttribute('aria-label', 'Portrait de ' + (name.trim() || 'votre détenu'));
   const portraitScene = new THREE.Scene();
   portraitScene.background = new THREE.Color(0x252a22);
@@ -98,7 +94,7 @@ function loadAvatar(json) {
         AV.obj.userData.dispose && AV.obj.userData.dispose();
       } catch (e) {}
     }
-    const o = CL.buildCharacter({ ...st, weapon: 0 }); // pas d’arme dans le Sas 07
+    const o = CL.buildCharacter();
     const env = charEnv();
     o.traverse((m) => {
       m.castShadow = false;
