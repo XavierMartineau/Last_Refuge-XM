@@ -81,8 +81,8 @@ const CONTROLS = {
   }, // regard haut/bas au clavier
   walk: {
     enabled: true, // false = pas de marche (regard et clic seulement)
-    speed: 1.5, // 0,75 fois l'ancienne vitesse de marche, en mètres par seconde
-    sprintMultiplier: 1.25, // multiplicateur de la vitesse de marche
+    speed: 3.0, // mètres par seconde
+    sprintMultiplier: 1.5, // multiplicateur de la vitesse de marche
     sprintDuration: 15,
     sprintRecoveryDelay: 3,
     sprintRecoveryTime: 5,

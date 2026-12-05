@@ -6,6 +6,8 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'docs', 'projet', 'Sas-07', 'js', 'commandes', '10-controles.js'), 'utf8');
 const code = source.slice(source.indexOf('function updateSprintStamina'), source.indexOf('const staminaBar'));
+const configuration = fs.readFileSync(path.join(__dirname, '..', 'docs', 'projet', 'Sas-07', 'js', 'fonctionnement', '01-configuration.js'), 'utf8');
+const walk = vm.runInNewContext(configuration.slice(configuration.indexOf('const CONTROLS ='), configuration.indexOf('/* ───────── SON')) + '\nCONTROLS.walk');
 const context = { CONTROLS: { walk: { sprintDuration: 15, sprintRecoveryDelay: 3, sprintRecoveryTime: 5 } } };
 vm.createContext(context);
 vm.runInContext(code, context);
@@ -36,7 +38,7 @@ test('seul le mouvement réel debout consomme et un menu fige la barre', () => {
   };
   const game = {
     CONTROLS: {
-      walk: { ...context.CONTROLS.walk, enabled: true, speed: 1.5, sprintMultiplier: 1.25, crouchSpeed: 0.5, crouchEye: 1, bob: false },
+      walk: { ...walk, bob: false },
       look: { keyTurnSpeed: 1, keyPitchSpeed: 1, inertia: 0.8, pitchLimit: 1 }
     },
     sprintState: { remaining: 15, cooldown: 0, exhausted: false },
@@ -50,7 +52,7 @@ test('seul le mouvement réel debout consomme et un menu fige la barre', () => {
   vm.createContext(game);
   vm.runInContext(code + source.slice(source.indexOf('function updateControls')), game);
   game.updateControls(0.05, 0, 1);
-  assert.ok(Math.abs(feet.z + 1.875 * 0.05) < 1e-9);
+  assert.ok(Math.abs(feet.z + 4.5 * 0.05) < 1e-9);
   assert.equal(game.sprintState.remaining, 14);
   blocked = true;
   game.updateControls(0.05, 0, 1);
@@ -67,7 +69,7 @@ test('seul le mouvement réel debout consomme et un menu fige la barre', () => {
   game.modalOpen = false;
   const before = feet.z;
   game.updateControls(0.05, 0, 1);
-  assert.ok(Math.abs((before - feet.z) - 1.5 * 0.05) < 1e-9);
+  assert.ok(Math.abs((before - feet.z) - 3 * 0.05) < 1e-9);
 });
 
 test('le temps restant après épuisement et les grosses images comptent correctement', () => {
