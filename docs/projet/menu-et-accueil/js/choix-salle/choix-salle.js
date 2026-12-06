@@ -28,7 +28,7 @@
     $("er-list").innerHTML = [...rooms].sort(sorters[sortKey]).map((room) => `
       <button type="button" role="radio" class="er-item${room.url ? "" : " er-item--soon"}" data-id="${esc(room.id)}" aria-checked="${room.id === focusedId}">
         <span class="er-item__code">${esc(room.code)}</span>
-        <span class="er-item__name">${esc(room.name)}${room.id === progress.roomId ? " <em>✔ CHOISIE</em>" : ""}</span>
+        <span class="er-item__name">${esc(room.name)}${room.url && room.id === progress.roomId ? " <em>✔ CHOISIE</em>" : ""}</span>
         <span class="er-item__stats">
           <span class="er-skulls" title="Difficulté ${room.difficulty}/5">${skulls(room.difficulty)}</span>
           <span title="Nombre de salles">▦ ${room.rooms} salles</span>
@@ -42,7 +42,7 @@
   function renderDetail() {
     const room = rooms.find((r) => r.id === focusedId);
     if (!room) { $("er-detail").innerHTML = ""; return; }
-    const chosen = room.id === progress.roomId;
+    const chosen = Boolean(room.url && room.id === progress.roomId);
     let action;
     if (!room.url) action = `<div class="er-locked">🔒︎ Dossier en préparation — bientôt disponible</div>`;
     else if (!progress.characterDone) action = `<div class="er-locked">🔒︎ Terminez votre fiche d’écrou pour choisir cette salle</div>`;

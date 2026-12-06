@@ -10,7 +10,7 @@ window.LAST_REFUGE_ESCAPE_ROOMS = [
     difficulty: 4,
     rooms: 3,
     minutes: [40, 60],
-    url: "../../../Sas-07/html/escape-room.html",
+    url: null,
     tags: ["3D", "Exploration"],
     description: "Explorez la Gate 4, ouvrez le porte-coffre et descendez dans le bunker. Les zones suivantes sont en préparation.",
     narration: "Les portes du pénitencier se sont ouvertes. Traversez le poste de contrôle de la Gate 4 et explorez le bunker souterrain."

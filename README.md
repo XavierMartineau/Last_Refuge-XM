@@ -1,6 +1,6 @@
 # LAST-REFUGE-XM
 
-Escape room de survie dans un **pénitencier militaire tombé aux mains des infectés** (thème prison / bunker / zombie post-apocalyptique). Le site prépare l’évasion (fiche d’écrou 3D, choix de la salle) puis lance l’escape room 3D en immersion complète, jouable au **clavier / souris** et à la **manette Xbox**.
+Escape room de survie dans un **pénitencier militaire tombé aux mains des infectés** (thème prison / bunker / zombie post-apocalyptique). Le site permet de préparer l’évasion ; le lancement du jeu est temporairement indisponible pendant la reconstruction du Sas 07.
 
 ## Lancer le projet
 
@@ -17,8 +17,8 @@ three.js est chargé depuis le CDN jsDelivr (connexion Internet requise).
 3. `docs/projet/menu-et-accueil/html/info/info.html` — plan d’évasion en 3 étapes verrouillées :
    - **01 Fiche d’écrou** : aperçu du personnage provisoire ; « Continuer avec le modèle provisoire » débloque l’étape 02 ;
    - **02 Salle d’évasion** : ouvre `docs/projet/menu-et-accueil/html/choix-salle/choix-salle.html` (catalogue classé par difficulté, nombre de salles et durée, avec description et rapport de situation) ;
-   - **03 Lancement** : débloquée quand une salle est choisie, prépare le bunker avant de lancer le jeu dans toute la fenêtre du navigateur.
-4. `docs/projet/Sas-07/html/escape-room.html` — escape room 3D « Sas 07 » : exploration de la Gate 4 et du bunker souterrain. Les zones suivantes et les énigmes sont encore en préparation. L'archive `a_integrer_avec_ia/dans_le_projet/z17_bunker.zip` est conservée.
+   - **03 Lancement** : temporairement verrouillé, aucune salle n'étant disponible.
+4. `docs/projet/Sas-07/html/escape-room.html` — avis d'indisponibilité du Sas 07 pendant sa reconstruction. L'archive `a_integrer_avec_ia/dans_le_projet/z17_bunker.zip` est conservée.
 
 **Langues :** le site existe en français et en anglais. Le sélecteur FR / EN est en haut du menu principal (et dans Options › Affichage › Langue / Language) ; le choix est mémorisé avec les réglages. La traduction est faite à l’affichage par `docs/projet/menu-et-accueil/js/commun/langue.js` (dictionnaire français → anglais) : pour un nouveau texte, ajoutez sa traduction dans ce fichier.
 
@@ -37,7 +37,7 @@ La personnalisation du personnage et des armes est temporairement indisponible p
 Le menu des réglages met la partie en pause : le temps, les animations et leurs délais reprennent à sa fermeture.
 
 **Options → Affichage → Graphismes** propose les profils Personnalisé, Haut, Normal, Faible, Potato PC et Preset ajusté. Modifier un réglage individuel sélectionne Personnalisé. La taille maximale des textures redimensionne les images utilisables en mémoire sans modifier les fichiers officiels ; les textures techniques non redimensionnables restent intactes. La résolution maximale, le halo, les ombres et la distance sont également réglables. Le mode performance réduit davantage la résolution, limite les textures à 512 px et la distance à 60 m, et désactive les ombres et le halo ; le désactiver rétablit les réglages précédents.
-**Affichage → Tester les paramètres**, dans les options ou en jeu, teste les profils Potato PC, Faible, Normal et Haut pendant 30 secondes de jeu actif, puis enregistre le profil le plus élevé ayant atteint 50 FPS en moyenne et au plus 5 % d'images lentes (plus de 50 ms). Si aucun profil ne réussit, Potato PC est retenu. En rendu logiciel, seul Potato PC est testé. Depuis les options, le bouton ouvre directement le Sas 07 ; déplacez-vous pour tester différentes zones. Le test se met en pause dans les menus et lorsque l’onglet est masqué ; modifier les réglages graphiques l'annule. Il mesure le rendu réel dans les zones visitées, sans garantir une fluidité donnée. Le navigateur peut masquer ou réduire les informations matérielles ; le nom exact du processeur, la mémoire vidéo et la puissance du PC ne sont pas inventés.
+**Affichage → Tester les paramètres** est temporairement indisponible avec le Sas 07. Lorsqu'il sera rétabli, il testera les profils Potato PC, Faible, Normal et Haut pendant 30 secondes de jeu actif, puis enregistrera le profil le plus élevé ayant atteint 50 FPS en moyenne et au plus 5 % d'images lentes (plus de 50 ms). Si aucun profil ne réussit, Potato PC est retenu. En rendu logiciel, seul Potato PC est testé. Le test se met en pause dans les menus et lorsque l’onglet est masqué ; modifier les réglages graphiques l'annule. Il mesure le rendu réel dans les zones visitées, sans garantir une fluidité donnée. Le navigateur peut masquer ou réduire les informations matérielles ; le nom exact du processeur, la mémoire vidéo et la puissance du PC ne sont pas inventés.
 Le test affiche le moteur WebGL, la taille maximale des textures et, lorsqu'ils sont communiqués, le nombre de cœurs logiques et la mémoire RAM approximative (valeur arrondie et limitée par le navigateur). Le compteur **FPS** s’affiche dès le lancement avec une indication de fluidité ; le bouton **FPS** en jeu ou **Échap → Partie → Compteur FPS** permet de le masquer temporairement.
 En cas d’erreur non gérée, d’échec de chargement ou de perte du contexte WebGL, le jeu tente de télécharger localement `crash.txt` avec les détails disponibles ; un lien permet de le télécharger si le navigateur bloque l’opération automatique. Vérifiez son contenu avant de le partager. Un arrêt complet du navigateur ou de la console ne permet pas de produire ce rapport.
 Le moteur demande au navigateur un GPU haute performance. Le choix du GPU reste toutefois contrôlé par le navigateur et le système.

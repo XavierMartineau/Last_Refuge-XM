@@ -10,20 +10,31 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Caveat:wght@500;700&family=Special+Elite&family=Rock+Salt&family=Stardos+Stencil:wght@400;700&family=VT323&display=swap">
 <link rel="stylesheet" href="../../menu-et-accueil/css/commun/reglages.css">
+<link rel="stylesheet" href="../../menu-et-accueil/css/commun/en-correction.css">
 <link rel="stylesheet" href="../css/escape-room.css?v=20261204g">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Share+Tech+Mono&display=swap">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.6/build/index.module.js"}}</script>
-<script src="../../menu-et-accueil/js/commun/langue.js?v=20261204i"></script>
+<script src="../../menu-et-accueil/js/commun/langue.js?v=20261206a"></script>
 <script src="../../menu-et-accueil/js/commun/preferences.js"></script>
 <script src="../../menu-et-accueil/js/commun/reglages.js?v=20261204i"></script>
 <script src="../../menu-et-accueil/js/commun/manette-menus.js?v=20261204d"></script>
 <script src="../js/rapport-crash.js?v=20261127a"></script>
+<!-- EN CORRECTION : réactiver le moteur lorsque le Sas 07 sera reconstruit.
 <script type="module" src="../js/escape-room.js?v=20261204j" onerror="document.getElementById('game-load-status').textContent='Chargement impossible. Vérifiez la connexion puis rechargez la page.';document.getElementById('game-load-retry').hidden=false;window.reportGameCrash(new Error('Impossible de charger le moteur 3D ou une de ses dépendances.'),'Chargement du moteur')"></script>
+-->
 </head>
 <body>
+<main class="en-correction">
+  <div class="en-correction__panel">
+    <small>LAST REFUGE · SAS 07</small>
+    <h1>Escape room temporairement indisponible</h1>
+    <p>Le Sas 07 est en cours de reconstruction. Le jeu et le test de performance sont temporairement indisponibles.</p>
+    <a class="en-correction__back" href="../../menu-et-accueil/html/info/info.html">← Retour au plan d’évasion</a>
+  </div>
+</main>
+<div hidden>
 <div id="game-crash-notice" role="alert" hidden>
   <p>Une erreur a été détectée. Si le téléchargement automatique est bloqué, utilisez ce lien :</p>
   <a id="game-crash-download" download="crash.txt" hidden>Télécharger le rapport</a>
@@ -83,5 +94,6 @@
 <div id="invfull"><div class="ibox"><header><div><small>ÉQUIPEMENT · BRIEFING</small><h3>Sac &amp; missions</h3></div><span id="ifc"></span><button class="x" id="ifx">✕</button></header><div class="ibody"><section><h4>Équipement</h4><div id="ifg"></div></section><section id="ifm"></section></div><footer>H ou Échap pour fermer</footer></div></div>
 <div class="modal" id="keypad"><div class="kp"><button class="kx" id="kno" aria-label="Fermer">✕</button><div class="kmain"><div class="kscr"><div id="kt"></div><div class="digs" id="digs"></div><div id="kst"></div></div><div id="kgrid"></div></div><aside id="kside"></aside></div></div>
 <div class="modal" id="end"><div class="box"><h3 id="endt"></h3><p id="endp"></p><button id="endb" onclick="location.reload()"></button></div></div>
+</div>
 </body>
 </html>

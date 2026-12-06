@@ -58,7 +58,7 @@
     $("choose-room-label").textContent = room ? "Changer de salle" : "Trouver ma salle d’évasion";
 
     // Étape 3 : barrée tant qu’aucune salle n’est choisie
-    setLocked(stepThree, !room, progress.characterDone ? "Choisissez une salle d’évasion" : "Étapes 1 et 2 requises");
+    setLocked(stepThree, !room, !rooms.some((r) => r.url) ? "Aucune salle disponible pour le moment" : progress.characterDone ? "Choisissez une salle d’évasion" : "Étapes 1 et 2 requises");
     if (room) badge(stepThree, "<i></i> PRÊT AU LANCEMENT", "test");
     else badge(stepThree, "🔒︎ VERROUILLÉE", "locked");
     $("launch-summary").innerHTML = room ? summary(room) : "Aucune salle d’évasion sélectionnée.";
