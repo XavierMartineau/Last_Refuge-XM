@@ -5,7 +5,7 @@ Les médias restent dans `docs/assets/` :
 - `assets/audio/`, `assets/images/` et `assets/svg/` : médias du jeu.
 - `assets/creation-personnage/` : modèle de personnage provisoire partagé par le jeu et son aperçu ; anciens modèles archivés dans `a_integrer_avec_ia/dans_le_projet/`.
 - `assets/svg/` regroupe les illustrations du site.
-- `assets/images/references/` classe les images par thème : lieux, sanitaires, véhicules et hôpital.
+- `assets/images/references/` classe les images par thème, dont les concepts du hangar militaire.
 
 Les pages avant le lancement et leurs ressources sont dans `docs/projet/menu-et-accueil/` :
 
@@ -15,8 +15,9 @@ Les pages avant le lancement et leurs ressources sont dans `docs/projet/menu-et-
 - `js/` : scripts de ces pages et modules partagés avec le jeu dans `commun/`.
 
 Les fichiers du jeu et du HUD sont dans `docs/projet/Sas-07/`, classés dans `css/`,
-`html/` et `js/`. `01-zone-accueil/` contient le monde extrait Gate 4 et bunker ;
-les deux autres dossiers sont réservés aux futures zones.
+`html/` et `js/`. `01-zone-accueil/` est réservé à l'accueil,
+`02-zone-hangar/` contient le cahier de construction du hangar et
+`03-zone-bunker/` est réservé au futur bunker. Le jeu reste indisponible.
 Dans `js/`, les scripts sont regroupés par rôle : `hud/`, `commandes/`,
 `fonctionnement/` et `personnage/`. Le chargeur à la racine
 de `js/` conserve leur ordre d'exécution.

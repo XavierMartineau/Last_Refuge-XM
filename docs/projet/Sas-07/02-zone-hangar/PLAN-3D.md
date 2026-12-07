@@ -1,0 +1,179 @@
+# Zone 02 — hangar militaire souterrain : cahier de construction 3D
+
+## Objectif
+
+Construire une zone d'escape room militaire souterraine, immense, blindée,
+fonctionnelle et intacte malgré la fin du monde à l'extérieur. Elle relie
+l'accueil de la zone 01 au bunker de la zone 03. Les images dans
+[`zone-02_hangar`](../../../assets/images/references/zone-02_hangar/) sont des
+références d'ambiance générées séparément : leurs portes, véhicules, pièces et
+proportions ne constituent pas des vues garanties d'un même modèle. Ce document
+fait foi pour la géométrie ; adapter les images au plan et non l'inverse.
+
+Il s'agit d'une **spécification**, pas d'un modèle 3D déjà construit. Les
+dimensions ci-dessous sont des propositions de conception, en mètres, à
+valider en jeu. Le complexe comprend un grand hangar, 36 pièces numérotées,
+une salle d'aviation supplémentaire, quatre voies de circulation et un accès
+souterrain depuis la rue. La route de conduite est un bloc distinct et ne fait
+pas partie des 36 pièces.
+
+## Repère et enveloppe
+
+- Utiliser un repère horizontal X/Z, le sol fini à Y = 0 ; nord = Z négatif.
+- Enveloppe intérieure : X de 0 à 160 m et Z de 0 à 128 m.
+- Hangar central : X 24 à 136 m, Z 32 à 96 m, soit **112 × 64 m** ;
+  hauteur libre 20 m. Voûte en béton renforcé, nervures d'acier, chemins de
+  câbles, conduites, passerelles et ponts roulants.
+- Circulations : couloir nord X 8–152, Z 24–32 ; couloir sud X 8–152,
+  Z 96–104 ; voie ouest X 8–24, Z 32–96 ; voie est X 136–152, Z 32–96.
+  Les quatre se raccordent aux angles et entourent le hangar.
+- Une salle d'aviation supplémentaire `37`, plus grande encore, prolonge le
+  complexe à l'est : X 160–400 m et Z -16–144 m, soit **240 × 160 m** avec
+  55 m de hauteur libre. Elle est reliée à la voie est par une porte de
+  service véhicules de 8 × 6 m, centrée sur Z = 64.
+- Les pièces occupent deux rangées de part et d'autre : nord extérieur
+  Z 0–12, nord intérieur Z 12–24 ; sud intérieur Z 104–116, sud extérieur
+  Z 116–128. Chaque rangée comporte neuf cellules de 16 × 12 m :
+  colonne 1 X 8–24, colonne 2 X 24–40, etc., jusqu'à colonne 9 X 136–152.
+  Hauteur libre des pièces : 5 m ; les épaisseurs de murs et dégagements sont
+  à prévoir **à l'intérieur** des cellules, sans modifier l'emprise du plan.
+- Au nord, chaque pièce intérieure 10–18 possède une porte vers le couloir
+  nord et une porte vers la pièce extérieure 01–09 de la même colonne. Au sud,
+  chaque pièce intérieure 19–27 possède une porte vers le couloir sud et une
+  porte vers la pièce extérieure 28–36 de la même colonne. Aucun accès ne
+  traverse une pièce voisine : 10 relie 01, 11 relie 02, etc. ; 19 relie 28,
+  20 relie 29, etc. Les portes intérieures font 1,4 × 2,5 m de passage libre.
+- Entre hangar et circulations : deux portes piétonnes sur chacun des quatre
+  côtés ; placer leurs ouvertures à au moins 4 m des angles. Une porte
+  véhicules de 8 × 6 m relie le hangar à chacune des voies est et ouest.
+  Aucune ouverture ne doit tomber sur une colonne ou un rayonnage.
+
+## Carte schématique
+
+```text
+                         NORD : Z = 0
+ X=8   | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | X=152
+       | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
+       +---------------- COULOIR NORD -----------------+ Z=24–32
+       | VOIE |                                   | VOIE |
+       | OUEST|       00 GRAND HANGAR             | EST  |── 37 AVIATION
+       |      |       112 × 64 × 20 m             |      |
+       +---------------- COULOIR SUD ------------------+ Z=96–104
+       | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 |
+       | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 |
+                         SUD : Z = 128
+```
+
+Le schéma ne représente pas les épaisseurs, portes ou détails. L'origine et
+les coordonnées ci-dessus déterminent les positions. Prévoir des plaques
+numérotées lisibles dans le jeu et une carte avec légende, sans considérer les
+textes générés dans les images comme une signalétique fiable.
+
+## Inventaire des espaces
+
+Dans chaque ligne du tableau, les deux pièces sont superposées dans la même
+colonne ; la seconde s'ouvre sur le couloir et donne accès à la première.
+
+| Col. | Extérieur nord | Intérieur nord, accès au couloir | Usage et éléments à construire |
+|---|---|---|---|
+| 1 | 01 Stock blindé | 10 Réception du matériel | Rayonnages, caisses fermées, table de contrôle et lecteur de badge. |
+| 2 | 02 Réserve d'équipement | 11 Atelier de maintenance | Établis, outils de décor, armoires et chaises ; accès depuis le hangar. |
+| 3 | 03 Réserve sécurisée | 12 Armurerie | Armoires verrouillées et caisses militaires fermées ; accès contrôlé. |
+| 4 | 04 Réserve de combinaisons | 13 Vestiaire de protection | Casier vitré, mannequin et combinaison spéciale, bancs, rangements. |
+| 5 | 05 Filtration | 14 Sas de décontamination | Deux portes étanches, grilles de sol, conduites, commandes de décor. |
+| 6 | 06 Salle de serveurs | 15 Poste de surveillance | Racks, consoles, sièges et écrans montrant les accès. |
+| 7 | 07 Archives | 16 Salle de commandement | Consoles, chaises, tableau et appareils radio. |
+| 8 | 08 Réserve de documents | 17 Salle de briefing | Table, chaises, écran et carte du complexe. |
+| 9 | 09 Réserve technique | 18 Contrôle de sécurité | Comptoir, lecteur de badge, caméras et rangement. |
+
+| Col. | Intérieur sud, accès au couloir | Extérieur sud | Usage et éléments à construire |
+|---|---|---|---|
+| 1 | 19 Atelier véhicules | 28 Magasin de pièces | Établis, roues, armoires, caisse et porte vers la voie ouest. |
+| 2 | 20 Salle électrique | 29 Batteries de secours | Armoires, chemins de câbles, grilles de sol et éclairage de service. |
+| 3 | 21 Centrale de contrôle | 30 Générateurs | Groupes industriels, gaines, garde-corps et passage de maintenance. |
+| 4 | 22 Poste ventilation | 31 Filtres et ventilateurs | Grandes gaines, filtres, ventilateurs et panneaux de contrôle. |
+| 5 | 23 Poste de pompage | 32 Réservoirs d'eau | Pompes, tuyaux, réservoirs et voies d'entretien. |
+| 6 | 24 Infirmerie du personnel | 33 Réserve médicale | Lit, chaise, casiers et matériel de secours non abandonné. |
+| 7 | 25 Réfectoire | 34 Cuisine et réserves | Tables, chaises, comptoir, rangements et équipement utilitaire. |
+| 8 | 26 Salle commune | 35 Dortoir | Table, sièges, lits superposés et casiers personnels. |
+| 9 | 27 Poste d'accès au bunker | 36 Sas vers zone 03 | Consoles, deux portes de sécurité et transition vers le bunker. |
+
+Dans la pièce 36, placer la sortie vers la zone 03 au sud, à travers le mur
+extérieur. La pièce 19 dispose aussi d'un passage de service de 1,4 m vers la
+voie ouest, en plus de sa porte sur le couloir sud. Ces deux ouvertures sont
+des exceptions explicites au schéma général des portes.
+
+## Accès depuis la rue
+
+- À la surface, la rue de la zone 01 mène à une entrée militaire protégée :
+  portail, poste de garde, éclairage, caméras et début de la rampe couverte.
+  La rue se poursuit en pente dans la terre ; aucun saut ni coupure entre la
+  route extérieure et le tunnel.
+- Pour la conception, placer la rue 30 m au-dessus du sol du hangar. Prévoir
+  une rampe droite de 120 m de longueur horizontale, large de 8 m, descendant
+  de 14,4 m (pente de 12 %), puis un palier horizontal avant l'ascenseur.
+  Béton, murs de soutènement, câbles, drainage et lampes de sécurité ; hauteur
+  libre minimale de 6 m. Les altitudes sont relatives au sol du hangar, Y = 0.
+- Au pied de la rampe, un **ascenseur pour véhicules** descend les 15,6 m
+  restants jusqu'au niveau du hangar. Cabine utile 18 × 8 m, hauteur libre
+  7 m, portes blindées de passage libre 8 × 6 m sur ses deux niveaux. Prévoir
+  espace pour un véhicule à chenilles, circulation piétonne protégée, rails,
+  commandes, voyants, portes palières et éclairage. L'ascenseur est un élément
+  de décor et de jeu fictif ; sa mécanique devra être conçue et testée pour le
+  moteur 3D, sans prétendre fournir un plan d'ingénierie réel.
+- En bas, le tunnel blindé horizontal rejoint la voie ouest. Maintenir une
+  largeur libre d'au moins 8 m et une hauteur libre d'au moins 6 m sur tout le
+  trajet véhicule. Les emprises de la rampe et de la gaine d'ascenseur sont
+  extérieures au rectangle de la carte ; ajuster leur tracé au terrain de la
+  zone 01 sans modifier les coordonnées du hangar.
+
+## Hangar et transitions
+
+- Relier l'ascenseur à la voie ouest par un tunnel blindé. Son raccordement
+  entre par le mur ouest, centré en Z = 64, avec un passage de 8 × 6 m.
+  Continuer une voie de circulation dégagée jusqu'à la porte véhicules ouest
+  du hangar. Positionner cette dernière dans le mur X = 24, centrée en Z = 64.
+- Placer la porte véhicules est dans le mur X = 136, centrée en Z = 64. La voie
+  est reste praticable et rejoint le couloir nord et le couloir sud.
+- Réserver dans le hangar une allée de 10 m de large entre les deux portes
+  véhicules, centrée en Z = 64. Sur les côtés : véhicules militaires intacts,
+  rangements de caisses fermées, zone de maintenance, grues, garde-corps,
+  caméras et zones de stationnement. Ne pas obstruer les accès aux pièces.
+- Placer au moins deux ponts roulants et une passerelle technique sécurisée ;
+  les rampes et escaliers doivent laisser les voies de circulation libres.
+- À l'extrémité est, la salle `37` accueille un immense avion à **12 moteurs :
+  six sous chaque aile**, avec échelles, plateformes d'entretien et engins de
+  service. Pour la maquette : longueur 120 m, envergure 120 m, hauteur 25 m ;
+  prévoir les dégagements de circulation et modéliser les moteurs comme des
+  objets séparés. Le design exact reste fictif et à harmoniser avant production.
+- La salle d'aviation est intacte et très sécurisée : postes de garde, caméras,
+  clôtures, barrières, lampes rouges, passerelles, projecteurs et béton blindé.
+  Une porte blindée monumentale de 140 × 40 m occupe le mur est X = 400,
+  centrée sur Z = 64. Son débouché et sa liaison avec la surface restent à
+  concevoir : ne pas représenter cette porte comme une sortie déjà praticable.
+  Ne pas inventer d'accès aérien direct à travers la salle du hangar principal.
+- La sortie du sas 36 rejoint le bunker de la zone 03 ; le raccord et
+  l'aménagement de ce dernier restent à concevoir séparément.
+- Le bloc de conduite est une **transition distincte à définir** : longue
+  route blindée, épaves de voitures brûlées et véhicule militaire réaliste à
+  chenilles. Laisser un parcours praticable. Les images ne fixent pas encore
+  son emplacement exact dans la succession des zones.
+
+## Modélisation et vérifications
+
+1. Construire d'abord la maquette grise à l'échelle, sol, murs, plafonds et
+   toutes les ouvertures ; identifier `00` et `01` à `36`.
+2. Vérifier les 36 accès aux couloirs et aux pièces extérieures, les huit
+   portes piétonnes du hangar, les deux portes véhicules et les deux
+   transitions. Vérifier que les portes ne se superposent pas aux murs.
+3. Tester le chemin rue → rampe → ascenseur → tunnel → hangar → couloir sud
+   → 27 → 36 → bunker, et l'accès hangar → voie est → salle d'aviation,
+   les rayons de circulation et le dégagement du véhicule. Les verrouillages
+   d'énigme ne doivent pas empêcher définitivement la progression.
+4. Ajouter ensuite les réseaux, mobilier, véhicules, éclairage et détails
+   d'après les images. Béton, acier peint, signalisation jaune, éclairage
+   industriel lisible : l'installation principale reste intacte.
+5. Produire une vue de dessus légendée et vérifier la concordance avec le
+   modèle réel. Les images de face, de côté et de dos de la combinaison ou du
+   véhicule sont des variantes de concept, **pas** des plans orthographiques
+   cohérents ; choisir un seul design et établir ses cotes avant modélisation.
