@@ -13,7 +13,7 @@ fois, dans cet ordre :
    transition, lis les consignes disponibles et examine les références de la
    piste de départ.
 4. **`zone-02c-piste-bunker`** : au moment de construire l'arrivée, lis son
-   README, puis `consignes/zone-02c-parcours.md`, et examine ses images.
+   README, puis le `README.md` à la racine de l'archive, et examine ses images.
 
 Pour chaque étape, utilise les images comme références d'ambiance, pas comme
 plans cotés. Vérifie la cohérence avec les plans et les accès déjà construits.
