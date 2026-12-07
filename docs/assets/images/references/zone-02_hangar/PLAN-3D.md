@@ -160,6 +160,9 @@ extérieur. Cette ouverture est une exception au schéma général des portes.
   commandes, voyants, portes palières et éclairage. L'ascenseur est un élément
   de décor et de jeu fictif ; sa mécanique devra être conçue et testée pour le
   moteur 3D, sans prétendre fournir un plan d'ingénierie réel.
+- La descente appartient à la scène 01. À l'arrivée à −1 000 m, devant la
+  porte blindée d'entrée du complexe, charger la scène 02 hangar et conserver
+  le joueur, le véhicule et leur orientation au point d'arrivée.
 - En bas, le tunnel blindé horizontal rejoint la voie ouest. Maintenir une
   largeur libre d'au moins 8 m et une hauteur libre d'au moins 6 m sur tout le
   trajet véhicule. Les emprises de la rampe et de la gaine d'ascenseur sont

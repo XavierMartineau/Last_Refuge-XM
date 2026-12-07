@@ -22,6 +22,26 @@ qui changerait le parcours. Les zones ne sont pas encore construites : ne
 présente pas leurs mécaniques comme jouables avant de les avoir réalisées et
 testées.
 
+## Chargement des scènes
+
+Chaque zone est une scène distincte à charger à la fin de la précédente :
+
+- **01 → 02 hangar** : la zone 01 comprend la descente complète du monte-charge
+  du véhicule. Une fois arrivé à −1 000 m, devant la porte blindée d'entrée du
+  complexe, charger la scène 02 hangar ; le joueur et le véhicule reprennent
+  au même endroit et poursuivent vers le tunnel et le hangar.
+- **02 → 02B** : après la montée de l'avion entier jusqu'à la surface, charger
+  la scène de piste de départ.
+- **02B → 02C** : après le décollage, charger la scène d'arrivée avant
+  l'atterrissage automatique.
+- **02C → 03** : après l'arrivée de l'ascenseur piéton au vestibule d'entrée
+  du bunker Z-17, charger la scène du bunker.
+
+Préserver la position et l'orientation pertinentes, l'état du joueur et du
+véhicule ou de l'avion, les portes et la progression des objectifs. Prévoir un
+chargement lisible et un message explicite en cas d'échec ; ne pas perdre la
+progression. Ces transitions sont à construire et à tester.
+
 Construis de vrais environnements et objets 3D avec des matériaux réalistes ;
 les images WebP sont des références, pas des textures prêtes à l'emploi. Les
 textures du jeu doivent respecter son réglage de taille. Optimise dès le début

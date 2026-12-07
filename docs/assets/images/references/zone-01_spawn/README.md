@@ -17,3 +17,7 @@ indépendants ne représentent pas nécessairement les mêmes bâtiments ou
 véhicules. Le trajet et les dimensions figurent dans le
 [plan du hangar](../zone-02_hangar/PLAN-3D.md) ; l'emplacement précis du
 départ reste à définir.
+
+La scène 01 comprend la descente complète de l'ascenseur du véhicule. À son
+arrivée à −1 000 m, devant la porte blindée d'entrée du complexe, charger la
+scène 02 hangar en conservant le joueur et le véhicule au même endroit.

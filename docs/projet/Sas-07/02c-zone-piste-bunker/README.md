@@ -11,7 +11,8 @@ destination du vol depuis la piste de départ 02B, sur un site distinct.
    descend avec l'avion et le joueur jusqu'au hangar souterrain de destination.
 3. Le joueur quitte l'avion par un accès praticable, rejoint à pied un
    ascenseur séparé pour personnes, puis l'utilise jusqu'au vestibule d'entrée
-   du bunker Z-17 en zone 03.
+   du bunker Z-17. À son arrivée, charger la scène du bunker en zone 03 en
+   conservant l'état et la progression du joueur.
 
 Les étapes, les commandes, les sons et les transitions sont à implémenter et à
 tester. Pendant chaque trajet d'ascenseur, empêcher les réactivations et
