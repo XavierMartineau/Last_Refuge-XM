@@ -249,6 +249,8 @@ pas encore implémentées et le Sas 07 reste indisponible.
    Le bouton « Démarrer » reste indisponible tant que les six paires ne sont
    pas activées et que l'avion n'est pas à la piste. Une fois validé, jouer le
    son des moteurs et du décollage et lancer la séquence de départ de l'avion.
+    La destination est la [piste 02C](../../../projet/Sas-07/02c-zone-piste-bunker/README.md) :
+    atterrissage, roulage, descente de l'avion et accès piéton au bunker Z-17.
 5. **Salle 38 — bombardier** : restaurer son alimentation, inspecter son état
    et confirmer le carburant avant de déverrouiller sa porte d'accès. Sa sortie
    vers la surface reste à concevoir ; ne pas la présenter comme praticable.
