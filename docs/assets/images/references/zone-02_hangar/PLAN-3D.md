@@ -63,6 +63,8 @@ blocs distincts et ne font pas partie des 36 pièces.
 Cartes en images : [ensemble des hangars](17-cartes/01-carte-generale-hangars.png)
 et [détail des 36 pièces](17-cartes/02-carte-detaillee-36-pieces.png).
 Ces schémas simplifiés ne remplacent pas les coordonnées et accès ci-dessus.
+La [vue aérienne d'ambiance](17-cartes/03-vue-aerienne-concept-hangars.png)
+illustre l'échelle recherchée, mais ne respecte pas la disposition des salles.
 
 ```text
                          NORD : Z = 0

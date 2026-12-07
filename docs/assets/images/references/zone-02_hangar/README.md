@@ -28,13 +28,15 @@ doivent également être harmonisés avant leur modélisation.
 | `14-interieur-avion-transport` | Cockpit, sièges et soute du grand transport |
 | `15-interieur-bombardier` | Cockpit et intérieur du bombardier |
 | `16-autres-avions` | Bombardier et autres aéronefs |
-| `17-cartes` | Cartes numérotées en couleur : ensemble des hangars et détail des 36 pièces |
+| `17-cartes` | Cartes numérotées en couleur et vue aérienne d'ambiance des hangars |
 
 Les dossiers de concepts `01` à `16` contiennent au moins huit images. Voir aussi les références du
 [départ du joueur](../zone-01_spawn/) et de la [piste 02-B](../zone-02-B-piste/).
 Les paires `salle-37`, `salle-38` et `salle-39` montrent chaque hangar
 sans puis avec aéronef ; la salle 37 est réservée au giga-avion. Ces vues
 sont indicatives : leurs proportions et le nombre de moteurs peuvent varier.
+La vue aérienne d'ambiance ne respecte pas la disposition exacte des salles ;
+pour construire, utiliser le plan et les cartes schématiques.
 Les surfaces sont des points de départ,
 pas des textures PBR complètes : vérifier les raccords et créer séparément les
 cartes normales, rugosité et autres cartes nécessaires au rendu.
