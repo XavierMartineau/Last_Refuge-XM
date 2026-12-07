@@ -1,8 +1,8 @@
 # Références — zone 02C
 
-- [Piste d'atterrissage et plateforme](01-piste-atterrissage.png)
-- [Monte-charge et hangar souterrain](02-monte-charge-hangar.png)
-- [Ascenseur piéton et entrée du bunker](03-ascenseur-joueur-bunker.png)
+- [Piste d'atterrissage et plateforme](01-piste-atterrissage.webp)
+- [Monte-charge et hangar souterrain](02-monte-charge-hangar.webp)
+- [Ascenseur piéton et entrée du bunker](03-ascenseur-joueur-bunker.webp)
 
 Images conceptuelles générées séparément : elles illustrent l'ambiance et ne
 sont ni des plans cotés ni des vues garanties d'un même modèle. Les positions,

@@ -6,6 +6,7 @@ Les médias restent dans `docs/assets/` :
 - `assets/creation-personnage/` : modèle de personnage provisoire partagé par le jeu et son aperçu ; anciens modèles archivés dans `a_integrer_avec_ia/dans_le_projet/`.
 - `assets/svg/` regroupe les illustrations du site.
 - `assets/images/references/` classe les images par thème, dont les concepts du hangar militaire.
+- [Archive des références des zones 01 et 02](assets/images/references/references-zones-01-02.zip) : les quatre dossiers et leurs images WebP, stockés avec Git LFS.
 
 Les pages avant le lancement et leurs ressources sont dans `docs/projet/menu-et-accueil/` :
 
