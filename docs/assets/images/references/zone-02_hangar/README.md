@@ -1,7 +1,7 @@
 # Références — zone 02 : hangar souterrain
 
 Le [plan de construction 3D](PLAN-3D.md) décrit les 36 pièces, le grand hangar,
-la salle d'aviation, la rampe et l'ascenseur. Il fait foi sur les dimensions et
+les trois salles d'aviation, la rampe et l'ascenseur. Il fait foi sur les dimensions et
 les accès. Aucun modèle 3D n'a encore été construit.
 
 Les images générées par IA sont des concepts indépendants et non des plans
@@ -24,13 +24,17 @@ doivent également être harmonisés avant leur modélisation.
 | `10-materiaux` | Références de surfaces pour les futurs matériaux |
 | `11-rampe-ascenseur` | Entrée depuis la rue, rampe et ascenseur à véhicules |
 | `12-aviation` | Avion géant : vues d'ensemble et détails, dont le train d'atterrissage |
-| `13-vues-hangar-aviation` | Différents côtés de la salle d'aviation |
+| `13-vues-hangar-aviation` | Vues d'aviation et paires vide/occupé : 37 giga-avion seul, 38 bombardier, 39 autres avions |
 | `14-interieur-avion-transport` | Cockpit, sièges et soute du grand transport |
 | `15-interieur-bombardier` | Cockpit et intérieur du bombardier |
 | `16-autres-avions` | Bombardier et autres aéronefs |
+| `17-cartes` | Cartes numérotées en couleur : ensemble des hangars et détail des 36 pièces |
 
-Les dossiers contiennent au moins huit images. Voir aussi les références du
+Les dossiers de concepts `01` à `16` contiennent au moins huit images. Voir aussi les références du
 [départ du joueur](../zone-01_spawn/) et de la [piste 02-B](../zone-02-B-piste/).
+Les paires `salle-37`, `salle-38` et `salle-39` montrent chaque hangar
+sans puis avec aéronef ; la salle 37 est réservée au giga-avion. Ces vues
+sont indicatives : leurs proportions et le nombre de moteurs peuvent varier.
 Les surfaces sont des points de départ,
 pas des textures PBR complètes : vérifier les raccords et créer séparément les
 cartes normales, rugosité et autres cartes nécessaires au rendu.

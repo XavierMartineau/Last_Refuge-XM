@@ -12,7 +12,7 @@ fait foi pour la géométrie ; adapter les images au plan et non l'inverse.
 Il s'agit d'une **spécification**, pas d'un modèle 3D déjà construit. Les
 dimensions ci-dessous sont des propositions de conception, en mètres, à
 valider en jeu. Le complexe comprend un grand hangar, 36 pièces numérotées,
-deux salles d'aviation supplémentaires, quatre voies de circulation et un
+trois salles d'aviation supplémentaires, quatre voies de circulation et un
 accès souterrain depuis la rue. La route de conduite et la piste 02-B sont des
 blocs distincts et ne font pas partie des 36 pièces.
 
@@ -31,11 +31,16 @@ blocs distincts et ne font pas partie des 36 pièces.
   55 m de hauteur libre. Elle est reliée à la voie est par une porte de
   service véhicules de 8 × 6 m, centrée sur Z = 64. Un sas horizontal de
   8 m de long traverse la bande X 152–160 m.
-- Une seconde salle d'aviation `38` accueille le bombardier et d'autres
-  aéronefs de tailles plus modestes : X 160–400 m, Z 160–320 m, hauteur
+- Une seconde salle d'aviation `38` accueille le bombardier : X 160–400 m,
+  Z 160–320 m, hauteur
   libre 55 m. Un passage de service de 8 × 6 m relie les salles 37 et 38,
-  centré sur X = 280 m, à travers la bande Z 144–160 m. Définir les places
-  de stationnement une fois les dimensions de ces autres avions arrêtées.
+  centré sur X = 280 m, à travers la bande Z 144–160 m.
+- Une troisième salle d'aviation `39` accueille les autres aéronefs :
+  X 416–656 m, Z 160–320 m, hauteur libre 55 m. Un passage de service de
+  8 × 6 m la relie à la salle 38, centré sur Z = 240 m, à travers la bande
+  X 400–416 m. Définir les places de stationnement une fois les dimensions des
+  avions arrêtées. Les passages de service ne permettent pas le transfert des
+  grands avions ; leurs sorties et accès à la surface restent à concevoir.
 - Les pièces occupent deux rangées de part et d'autre : nord extérieur
   Z 0–12, nord intérieur Z 12–24 ; sud intérieur Z 104–116, sud extérieur
   Z 116–128. Chaque rangée comporte neuf cellules de 16 × 12 m :
@@ -55,6 +60,10 @@ blocs distincts et ne font pas partie des 36 pièces.
 
 ## Carte schématique
 
+Cartes en images : [ensemble des hangars](17-cartes/01-carte-generale-hangars.png)
+et [détail des 36 pièces](17-cartes/02-carte-detaillee-36-pieces.png).
+Ces schémas simplifiés ne remplacent pas les coordonnées et accès ci-dessus.
+
 ```text
                          NORD : Z = 0
  X=8   | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | X=152
@@ -73,6 +82,18 @@ Le schéma ne représente pas les épaisseurs, portes ou détails. L'origine et
 les coordonnées ci-dessus déterminent les positions. Prévoir des plaques
 numérotées lisibles dans le jeu et une carte avec légende, sans considérer les
 textes générés dans les images comme une signalétique fiable.
+
+```text
+                 37 : GIGA-AVION SEUL
+                           |
+                   passage de service
+                           |
+                 38 : BOMBARDIER  ── passage ──  39 : AUTRES AVIONS
+```
+
+Le hangar de véhicules 00 est distinct de ces trois salles. Les images
+« vide » et « avec avion » de chaque salle sont des paires de concepts, pas
+des plans cotés ni une garantie de correspondance exacte avec la géométrie.
 
 ## Inventaire des espaces
 
@@ -155,7 +176,7 @@ extérieur. Cette ouverture est une exception au schéma général des portes.
   caméras et zones de stationnement. Ne pas obstruer les accès aux pièces.
 - Placer au moins deux ponts roulants et une passerelle technique sécurisée ;
   les rampes et escaliers doivent laisser les voies de circulation libres.
-- À l'extrémité est, la salle `37` accueille un immense avion à **12 moteurs :
+- À l'extrémité est, la salle `37` est réservée au seul giga-avion à **12 moteurs :
   six sous chaque aile**, avec échelles, plateformes d'entretien et engins de
   service. Pour la maquette : longueur 120 m, envergure 120 m, hauteur 25 m ;
   prévoir les dégagements de circulation et modéliser les moteurs comme des
@@ -172,6 +193,8 @@ extérieur. Cette ouverture est une exception au schéma général des portes.
   bombardier et ses accès sont à fixer avant la modélisation. Les images
   intérieures sont des propositions séparées et doivent être harmonisées avec
   son enveloppe extérieure.
+- La salle 39 est réservée aux autres aéronefs ; elle est indépendante des
+  salles du giga-avion et du bombardier.
 - Dans la salle 37, une plateforme élévatrice de **220 × 150 m** occupe
   X 170–390 et Z -11–139. Elle monte verticalement de Y = 0 à Y = 90, avec
   l'avion entier, vers la zone **02-B-piste** à la surface. Prévoir une
@@ -204,7 +227,7 @@ extérieur. Cette ouverture est une exception au schéma général des portes.
    transitions. Vérifier que les portes ne se superposent pas aux murs.
 3. Tester le chemin chambre → petit hangar → rue → rampe → ascenseur → tunnel
    → hangar → couloir sud → 27 → 36 → bunker, l'accès hangar → voie est →
-   salles d'aviation, et la montée de la plateforme vers la piste,
+   salles d'aviation 37 → 38 → 39, et la montée de la plateforme vers la piste,
    les rayons de circulation et le dégagement du véhicule. Les verrouillages
    d'énigme ne doivent pas empêcher définitivement la progression.
 4. Ajouter ensuite les réseaux, mobilier, véhicules, éclairage et détails
