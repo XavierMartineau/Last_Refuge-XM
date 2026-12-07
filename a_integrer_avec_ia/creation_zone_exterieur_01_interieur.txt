@@ -1,3 +1,7 @@
+DOCUMENT HISTORIQUE — OBSOLÈTE : le concept d'hôpital et ses images ont été
+remplacés par le hangar souterrain. Ne pas utiliser ce prompt pour construire
+la nouvelle zone ; voir docs/assets/images/references/zone-02_hangar/PLAN-3D.md.
+
 PROMPT DE PRODUCTION POUR CLAUDE PRO
 PROJET : LAST REFUGE — HÔPITAL PSYCHIATRIQUE ABANDONNÉ
 PARTIE 01 : ZONE EXTÉRIEURE ET INTÉRIEUR DU HALL PRINCIPAL
