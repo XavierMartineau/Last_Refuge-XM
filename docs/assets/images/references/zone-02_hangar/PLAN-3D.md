@@ -12,9 +12,9 @@ fait foi pour la géométrie ; adapter les images au plan et non l'inverse.
 Il s'agit d'une **spécification**, pas d'un modèle 3D déjà construit. Les
 dimensions ci-dessous sont des propositions de conception, en mètres, à
 valider en jeu. Le complexe comprend un grand hangar, 36 pièces numérotées,
-une salle d'aviation supplémentaire, quatre voies de circulation et un accès
-souterrain depuis la rue. La route de conduite est un bloc distinct et ne fait
-pas partie des 36 pièces.
+deux salles d'aviation supplémentaires, quatre voies de circulation et un
+accès souterrain depuis la rue. La route de conduite et la piste 02-B sont des
+blocs distincts et ne font pas partie des 36 pièces.
 
 ## Repère et enveloppe
 
@@ -31,6 +31,11 @@ pas partie des 36 pièces.
   55 m de hauteur libre. Elle est reliée à la voie est par une porte de
   service véhicules de 8 × 6 m, centrée sur Z = 64. Un sas horizontal de
   8 m de long traverse la bande X 152–160 m.
+- Une seconde salle d'aviation `38` accueille le bombardier et d'autres
+  aéronefs de tailles plus modestes : X 160–400 m, Z 160–320 m, hauteur
+  libre 55 m. Un passage de service de 8 × 6 m relie les salles 37 et 38,
+  centré sur X = 280 m, à travers la bande Z 144–160 m. Définir les places
+  de stationnement une fois les dimensions de ces autres avions arrêtées.
 - Les pièces occupent deux rangées de part et d'autre : nord extérieur
   Z 0–12, nord intérieur Z 12–24 ; sud intérieur Z 104–116, sud extérieur
   Z 116–128. Chaque rangée comporte neuf cellules de 16 × 12 m :
@@ -101,7 +106,17 @@ colonne ; la seconde s'ouvre sur le couloir et donne accès à la première.
 Dans la pièce 36, placer la sortie vers la zone 03 au sud, à travers le mur
 extérieur. Cette ouverture est une exception au schéma général des portes.
 
-## Accès depuis la rue
+## Départ du joueur et accès depuis la rue
+
+- En zone 01, le joueur commence dans une chambre personnelle protégée :
+  lit, bureau, chaise, casier, éclairage et porte vers un couloir. Le couloir
+  rejoint un petit hangar distinct, où le véhicule blindé apparaît au début.
+  Prévoir un chemin piéton continu et une porte véhicules vers la rue.
+  Les dimensions et l'emplacement exacts de cette zone restent à définir.
+- Le monde extérieur est ravagé : bâtiments détruits au loin, épaves de
+  voitures et avions écrasés au-delà du périmètre militaire. Les structures
+  sécurisées et les itinéraires nécessaires à la progression restent intacts.
+- Voir les références séparées dans [`zone-01_spawn`](../zone-01_spawn/).
 
 - À la surface, la rue de la zone 01 mène à une entrée militaire protégée :
   portail, poste de garde, éclairage, caméras et début de la rampe couverte.
@@ -151,6 +166,27 @@ extérieur. Cette ouverture est une exception au schéma général des portes.
   centrée sur Z = 64. Son débouché et sa liaison avec la surface restent à
   concevoir : ne pas représenter cette porte comme une sortie déjà praticable.
   Ne pas inventer d'accès aérien direct à travers la salle du hangar principal.
+- Un deuxième grand avion de type bombardier est stocké dans la salle 38,
+  distinct du transport à 12 moteurs. Prévoir son cockpit, les sièges
+  d'équipage, les couloirs et une soute explorable ; les dimensions du
+  bombardier et ses accès sont à fixer avant la modélisation. Les images
+  intérieures sont des propositions séparées et doivent être harmonisées avec
+  son enveloppe extérieure.
+- Dans la salle 37, une plateforme élévatrice de **220 × 150 m** occupe
+  X 170–390 et Z -11–139. Elle monte verticalement de Y = 0 à Y = 90, avec
+  l'avion entier, vers la zone **02-B-piste** à la surface. Prévoir une
+  ouverture de toiture adaptée à l'envergure et à la hauteur, des rails,
+  protections et voyants rouges ; sécuriser les bords et les accès en jeu.
+  C'est un dispositif fictif à réaliser et tester dans le moteur, pas un plan
+  d'ingénierie validé.
+- En surface, relier la plateforme à une piste de décollage intacte par une
+  aire de transition. Pour le graybox, réserver une piste de 4 000 × 200 m
+  partant vers l'est à X = 400, centrée sur Z = 64, à Y = 90 ; le raccord
+  de 10 m entre la plateforme et la piste doit rester libre et au même niveau.
+  Placer les épaves et les immeubles détruits hors de la piste ; leur aspect
+  ne doit pas compromettre l'accès ni le décollage. La faisabilité aéronautique
+  du dispositif fictif n'est pas garantie par ces dimensions.
+- Références de la plateforme et de la piste : [`zone-02-B-piste`](../zone-02-B-piste/).
 - La sortie du sas 36 rejoint le bunker de la zone 03 ; le raccord et
   l'aménagement de ce dernier restent à concevoir séparément.
 - Le bloc de conduite est une **transition distincte à définir** : longue
@@ -166,8 +202,9 @@ extérieur. Cette ouverture est une exception au schéma général des portes.
    extérieures, les huit
    portes piétonnes du hangar, les deux portes véhicules et les deux
    transitions. Vérifier que les portes ne se superposent pas aux murs.
-3. Tester le chemin rue → rampe → ascenseur → tunnel → hangar → couloir sud
-   → 27 → 36 → bunker, et l'accès hangar → voie est → salle d'aviation,
+3. Tester le chemin chambre → petit hangar → rue → rampe → ascenseur → tunnel
+   → hangar → couloir sud → 27 → 36 → bunker, l'accès hangar → voie est →
+   salles d'aviation, et la montée de la plateforme vers la piste,
    les rayons de circulation et le dégagement du véhicule. Les verrouillages
    d'énigme ne doivent pas empêcher définitivement la progression.
 4. Ajouter ensuite les réseaux, mobilier, véhicules, éclairage et détails

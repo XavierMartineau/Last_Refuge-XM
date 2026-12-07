@@ -23,8 +23,14 @@ doivent également être harmonisés avant leur modélisation.
 | `09-securite` | Contrôles d'accès et portes |
 | `10-materiaux` | Références de surfaces pour les futurs matériaux |
 | `11-rampe-ascenseur` | Entrée depuis la rue, rampe et ascenseur à véhicules |
-| `12-aviation` | Avion géant, maintenance et porte blindée |
+| `12-aviation` | Avion géant : vues d'ensemble et détails, dont le train d'atterrissage |
+| `13-vues-hangar-aviation` | Différents côtés de la salle d'aviation |
+| `14-interieur-avion-transport` | Cockpit, sièges et soute du grand transport |
+| `15-interieur-bombardier` | Cockpit et intérieur du bombardier |
+| `16-autres-avions` | Bombardier et autres aéronefs |
 
-Chaque dossier contient huit images. Les surfaces sont des points de départ,
+Les dossiers contiennent au moins huit images. Voir aussi les références du
+[départ du joueur](../zone-01_spawn/) et de la [piste 02-B](../zone-02-B-piste/).
+Les surfaces sont des points de départ,
 pas des textures PBR complètes : vérifier les raccords et créer séparément les
 cartes normales, rugosité et autres cartes nécessaires au rendu.
