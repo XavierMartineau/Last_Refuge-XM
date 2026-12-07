@@ -247,9 +247,11 @@ pas encore implémentées et le Sas 07 reste indisponible.
 4. **Décollage** : sur la piste, afficher au centre un tableau de six commandes,
    chacune activant une paire de moteurs symétriques, soit les 12 moteurs.
    Le bouton « Démarrer » reste indisponible tant que les six paires ne sont
-   pas activées et que l'avion n'est pas à la piste. Une fois validé, jouer le
+   pas activées, que l'avion n'est pas à la piste ou que sa rampe arrière et sa
+   porte latérale d'embarquement ne sont pas entièrement fermées. Des boutons à
+   bord permettent de les fermer et indiquent leur état. Une fois validé, jouer le
    son des moteurs et du décollage et lancer la séquence de départ de l'avion.
-    La destination est la [piste 02C](../../../projet/Sas-07/02c-zone-piste-bunker/README.md) :
+    La destination est la [piste 02C](../../../../projet/Sas-07/02c-zone-piste-bunker/README.md) :
     atterrissage, roulage, descente de l'avion et accès piéton au bunker Z-17.
 5. **Salle 38 — bombardier** : restaurer son alimentation, inspecter son état
    et confirmer le carburant avant de déverrouiller sa porte d'accès. Sa sortie

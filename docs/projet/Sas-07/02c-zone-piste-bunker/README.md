@@ -18,6 +18,49 @@ tester. Pendant chaque trajet d'ascenseur, empêcher les réactivations et
 maintenir le joueur avec la cabine ou la plateforme ; ne libérer les portes
 qu'une fois l'arrivée terminée. Les accès doivent rester praticables à pied.
 
+## Déplacement automatique et rampe arrière
+
+- Après le démarrage validé en 02B, le décollage et le vol vers 02C sont
+  automatiques. À l'arrivée, l'avion atterrit, ralentit, puis roule
+  automatiquement de la piste jusqu'à sa position sur la plateforme.
+- La plateforme ne descend qu'après l'arrêt complet et le positionnement de
+  l'avion entier. Le joueur reste à bord pendant le vol, le roulage et la
+  descente ; son point de vue et ses déplacements doivent suivre l'avion sans
+  traverser sa géométrie.
+- Dans l'avion, prévoir un bouton « Fermer la rampe » qui ferme la rampe de
+  chargement arrière et indique clairement son état. Le départ est bloqué si
+  elle n'est pas entièrement fermée. Empêcher son ouverture pendant le vol, le
+  roulage et la descente ; après l'arrêt de la plateforme en bas, permettre son
+  ouverture pour que le joueur sorte à pied.
+- Prévoir aussi un bouton à bord pour fermer la porte latérale d'embarquement,
+  accessible depuis les marches. Afficher son état et bloquer le départ tant
+  qu'elle n'est pas entièrement fermée. Empêcher son ouverture pendant le vol,
+  le roulage et la descente ; à l'arrêt en bas, permettre son ouverture lorsque
+  les marches ou une passerelle permettent de sortir sans danger.
+- Montrer les étapes en cours et les conditions manquantes. Les animations et
+  sons respectent les réglages du joueur ; la séquence ne doit pas nécessiter
+  une commande de pilotage manuelle.
+
+## Possibilités d'énigmes
+
+Ces idées sont à choisir et équilibrer lors de la reconstruction ; elles ne
+sont pas encore jouables.
+
+- **Autorisation d'atterrir** : trouver la fréquence ou le code du poste de
+  contrôle pour activer le balisage de la piste 02C.
+- **Voie de roulage** : repérer sur un tableau les segments occupés, puis
+  rétablir les signaux du trajet jusqu'à la plateforme.
+- **Monte-charge** : rétablir son alimentation et confirmer que la plateforme
+  est au niveau de la piste avant d'autoriser le roulage. Une fois l'avion
+  immobilisé, vérifier les protections avant de lancer la descente.
+- **Entrée Z-17** : après la descente, récupérer un badge ou résoudre un
+  panneau d'accès pour appeler l'ascenseur piéton et ouvrir le vestibule.
+
+Afficher les objectifs et leur progression dans le journal ; en cas d'étape
+manquante, indiquer ce qui bloque et permettre de reprendre sans perdre la
+progression. Garder les commandes accessibles au clavier, à la souris et à la
+manette.
+
 ## Repères pour la construction
 
 - Prévoir une piste de référence de 4 000 × 200 m et une voie de roulage
