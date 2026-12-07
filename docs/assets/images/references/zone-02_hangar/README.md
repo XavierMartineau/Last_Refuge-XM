@@ -30,6 +30,11 @@ doivent également être harmonisés avant leur modélisation.
 | `16-autres-avions` | Bombardier et autres aéronefs |
 | `17-cartes` | Cartes numérotées en couleur et vue aérienne d'ambiance des hangars |
 
+Dans `11-rampe-ascenseur`, les vues de conduite montrent l'accès à l'ascenseur
+du véhicule blindé, distinct du monte-charge de l'avion. Deux planches dans
+`14-interieur-avion-transport` explorent le cockpit, les couloirs, les quartiers
+d'équipage et la soute du grand avion ; elles restent à harmoniser entre elles.
+
 Les dossiers de concepts `01` à `16` contiennent au moins huit images. Voir aussi les références du
 [départ du joueur](../zone-01_spawn/) et de la [piste 02-B](../zone-02-B-piste/).
 Les paires `salle-37`, `salle-38` et `salle-39` montrent chaque hangar
