@@ -284,37 +284,6 @@
       composer.addPass(bloomPass);
       composer.addPass(new OutputPass());
 
-      const NAMES = {
-        Vue_L01_Perimetre_Gate4: "Périmètre (large)",
-        Vue_L02_Checkpoint_Gate4: "Checkpoint Gate 4",
-        Vue_L03_Depot_Chars: "Dépôt de chars",
-        Vue_L04_Parc_Vehicules: "Parc de véhicules",
-        Vue_L05_Porte_Coffre: "Porte-coffre",
-        Vue_L06_Rampe_Contre_Plongee: "Rampe (contre-plongée)",
-        Vue_L07_Postes_Controle: "Postes de contrôle",
-        Vue_L08_Mecanisme_Coffre: "Mécanisme du coffre",
-        Vue_L09_Epaves_Aerodrome: "Épaves de l’aérodrome",
-        Vue_L10_Hangar_Maintenance: "Hangar de maintenance",
-        Vue_L11_Antennes_Comms: "Antennes comms",
-        Vue_L12_Trappe_Secours: "Trappe de secours",
-        Vue_L13_Bureau_Trappe: "Bureau (trappe)",
-        Vue_L14_Tunnel_Coffre: "Tunnel du coffre",
-        Vue_B01_Sas_Coffre_Interieur: "Sas du coffre intérieur",
-        Vue_B02_Decontamination: "Décontamination",
-        Vue_B03_Escalier_Haut: "Escalier (haut)",
-        Vue_B04_Escalier_Contre_Plongee: "Escalier (contre-plongée)",
-        Vue_B05_Salle_Mere: "Salle mère",
-        Vue_B06_Operations_Centrales: "Opérations centrales",
-        Vue_B07_Couloir_Principal: "Couloir principal",
-        Vue_B08_Poste_Interne: "Poste de contrôle interne",
-        Vue_B09_Generateurs: "Générateurs",
-        Vue_B10_Couplage: "Couplage électrique",
-        Vue_B11_Eau: "Recyclage de l’eau",
-        Vue_B12_Air: "Filtration d’air",
-        Vue_B13_Stase: "Salle de stase",
-        Vue_B14_Armurerie: "Armurerie",
-        Vue_B15_Archives: "Archives",
-      };
       // =====================================================================================================
       //  NIVEAU SUIVANT — à configurer ici quand le prochain niveau existera.
       //  null  -> aucun niveau assigné : la porte « NIVEAU SUIVANT » reste verrouillée et ses voyants restent ROUGES.
@@ -341,11 +310,6 @@
         const from = obj[key].clone ? obj[key].clone() : obj[key];
         anims.push({ obj, key, from, to, t: 0, dur, done });
       }
-      function flyTo(p, t) {
-        tween(camera, "position", p, 1.4);
-        tween(controls, "target", t, 1.4);
-      }
-
       // =====================================================================================================
       //  QUALITÉ GRAPHIQUE (textures) — à relier au paramètre « graphismes » du jeu
       //  Niveaux : 'ultra' | 'haute' | 'moyenne' | 'basse' | 'potato'
