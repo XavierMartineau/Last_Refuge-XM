@@ -170,6 +170,26 @@
         pointer-events: none;
         white-space: nowrap;
       }
+      #quest {
+        position: fixed;
+        right: 14px;
+        top: 80px;
+        width: min(290px, calc(100vw - 28px));
+        padding: 12px 14px;
+        background: rgba(8, 8, 8, 0.88);
+        border-left: 4px solid var(--y);
+        font-size: 13px;
+        pointer-events: none;
+      }
+      #quest strong, #quest span { display: block; }
+      #quest strong { color: var(--y); margin-top: 8px; }
+      #quest strong:first-child { margin-top: 0; }
+      #quest-complete:not([hidden]) { color: #a7e9a1; }
+      #quest-complete[hidden] { display: none; }
+      @media (max-width: 700px) {
+        #quest { top: 95px; width: min(240px, calc(100vw - 28px)); font-size: 12px; }
+        #walkhud { top: 48px; max-width: 95vw; white-space: normal; text-align: center; }
+      }
       #load {
         position: fixed;
         inset: 0;
@@ -235,9 +255,17 @@
     </div>
     <div id="cross"></div>
     <div id="toast"><b id="tt"></b><span id="ts"></span></div>
+    <section id="quest" aria-label="Objectifs" aria-live="polite">
+      <strong>QUÊTE PRINCIPALE</strong>
+      <span id="quest-complete" hidden>Terminée : entrer dans le Sas-07 pour la décontamination.</span>
+      <span id="quest-main">Entrer dans le Sas-07 pour la décontamination.</span>
+      <strong>FACULTATIF</strong>
+      <span id="quest-optional">Explorer les alentours.</span>
+    </section>
     <nav id="views"></nav>
     <script type="module">
       import * as THREE from "three";
+      import { creerSuiviDecontamination } from "./quete.mjs";
       import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
       import { OrbitControls } from "three/addons/controls/OrbitControls.js";
       import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -696,6 +724,7 @@
       };
       const colliders = [];
       let spawns = {};
+      let suiviDecontamination;
       const pool = { point: [], spot: [] };
       function onLoaded(gltf) {
         const root = gltf.scene;
@@ -774,6 +803,22 @@
           }
         });
         root.updateMatrixWorld(true);
+        const porteVersBunker = root.getObjectByName("Porte_Auto_Decon_Entree");
+        const porteVersLobby = root.getObjectByName("Porte_Auto_Decon_Sortie");
+        if (porteVersBunker && porteVersLobby) {
+          const repere = (porte) => {
+            const p = porte.getWorldPosition(new THREE.Vector3());
+            return {
+              x: p.x, z: p.z,
+              floorY: p.y - porte.userData.height / 2,
+              width: porte.userData.width,
+            };
+          };
+          suiviDecontamination = creerSuiviDecontamination(repere(porteVersBunker), repere(porteVersLobby));
+        } else {
+          console.error("Portes de décontamination introuvables dans le modèle.");
+          document.getElementById("quest-main").textContent = "Suivi de la décontamination indisponible : portes introuvables.";
+        }
         // collisions : maillages visibles opaques (lobby + bunker) + collisions dédiées du bunker
         const SKIP =
           /^(Glass|Ciel_Orage|Brume|Holo|Vitre|Givre|Scan_Faisceau|Trace|Huile|Flaque|Mot_|Sign|Danger|Light|LED|Etincelle|UV_|Lampe|Feu|Panneau|Screen|Cell_Numbers|Blood|Floor_Decal|Floor_Dash|Stencil|Zone09|Banner)/;
@@ -826,13 +871,6 @@
         ws.textContent = "🚶 Entrée du bunker";
         bar.append(ws);
         ws.onclick = () => startWalk("Spawn_Depuis_Lobby");
-        const fr = document.createElement("button");
-        fr.textContent = "Vue libre";
-        bar.append(fr);
-        fr.onclick = () => {
-          stopWalk();
-          flyTo(new THREE.Vector3(0, 14, 40), new THREE.Vector3(0, 3, -8));
-        };
         const pf = document.createElement("select");
         pf.id = "gfxsel";
         pf.title = "Qualité graphique";
@@ -894,16 +932,11 @@
           b.textContent = "▶  Commencer";
           b.style.cssText =
             "font:700 20px system-ui;padding:12px 34px;border-radius:8px;border:2px solid #f0c830;background:#1b1a14;color:#f0c830;cursor:pointer";
-          const v = document.createElement("button");
-          v.textContent = "Vue libre";
-          v.style.cssText =
-            "font:500 14px system-ui;padding:6px 16px;border-radius:6px;border:1px solid #777;background:transparent;color:#ccc;cursor:pointer";
           b.onclick = () => {
             ov.remove();
             startWalk("Spawn_Lobby");
           };
-          v.onclick = () => ov.remove();
-          ov.append(b, v);
+          ov.append(b);
           document.body.append(ov);
         }
       }
@@ -1010,6 +1043,7 @@
       }
       function startWalk(spawnName) {
         if (!colliders.length) return;
+        if (suiviDecontamination) suiviDecontamination.reinitialiserPassage();
         let ok = false;
         if (!spawnName) {
           const fy = floorAt(
@@ -1363,7 +1397,15 @@
             a.done && a.done();
           }
         }
-        if (walking) walkStep(dt);
+        if (walking) {
+          walkStep(dt);
+          if (suiviDecontamination && suiviDecontamination.avancer(pos)) {
+            document.getElementById("quest-complete").hidden = false;
+            document.getElementById("quest-main").textContent = "Aller au prochain niveau.";
+            document.getElementById("quest-optional").textContent = "Explorer le sous-sol.";
+            toast("Quête terminée", "Décontamination franchie. Aller au prochain niveau.");
+          }
+        }
         if (walking) _P.copy(pos);
         else _P.copy(camera.position).setY(camera.position.y - 1.6);
         doors.forEach((d) => d.update(_P, dt));

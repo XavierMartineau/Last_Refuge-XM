@@ -8,8 +8,14 @@ l'archive.
 Depuis la racine du dépôt, lancez `python -m http.server 8000`, puis ouvrez
 `http://localhost:8000/docs/projet/Sas-07/01-zone-accueil/`. Une connexion
 Internet est nécessaire pour charger Three.js depuis le CDN. Choisissez
-« Commencer » pour explorer le monde ou « Vue libre » pour l'observer.
+« Commencer » pour explorer le monde.
 
 La visionneuse possède ses propres commandes et indications à l'écran. Elle
 n'est pas encore reliée au lancement du Sas 07, à son HUD ou à son système
 sonore ; le jeu principal reste en cours de reconstruction.
+
+Le HUD affiche les objectifs. Après le passage de la décontamination vers le
+bunker, l'objectif principal devient « Aller au prochain niveau » et
+l'objectif facultatif « Explorer le sous-sol ». Le prochain niveau reste
+verrouillé tant qu'il n'est pas configuré. La progression de cette quête est
+conservée pendant la session de la page, sans sauvegarde.
