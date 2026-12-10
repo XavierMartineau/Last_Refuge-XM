@@ -6,7 +6,7 @@ accessoires et armes. Les valeurs proposées ci-dessous sont des repères de
 travail, pas des dimensions déjà implémentées ni des modèles terminés.
 
 ÉCHELLE DU JEU
-- Monde utilisé : docs/projet/Sas-07/01-zone-accueil/z17_monde.glb.
+- Monde utilisé : docs/projet/Sas-07/01-zone-accueil/modeles/z17_monde.glb.
 - 1 unité du monde final = 1 mètre. Axe Y vers le haut.
 - Origine conseillée : centre entre les pieds, au niveau du sol (Y = 0).
 - Conserver une échelle d'objet de 1, 1, 1 après export.
@@ -58,7 +58,7 @@ REPÈRES DE LA SCÈNE
 - Porte automatique du tunnel : environ 4,50 m de large et 4,26 m de haut.
 - Porte du poste Gate 4 : environ 1,19 m de large et 2,16 m de haut.
 - Trappe ronde : environ 2,46 m de diamètre.
-Voir docs/projet/Sas-07/01-zone-accueil/LISEZMOI.md pour les autres mesures
+Voir docs/projet/Sas-07/01-zone-accueil/README.md pour la zone.
 et pour la différence entre encombrement des modèles et passage libre.
 
 MÉTHODE

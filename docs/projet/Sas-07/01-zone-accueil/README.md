@@ -1,24 +1,61 @@
-# Zone 01 — monde Z-17 importé
+# Zone 01 — départ Z-17
 
-Cette zone contient les quatre fichiers de l'archive `z17_monde_depart.zip`.
-La page autonome `index.html` charge `index.css`, `index.js`, `quete.mjs` et
-`z17_monde.glb` dans le même dossier. Les scripts Python sont les sources de
-génération fournies dans l'archive.
+Cette scène jouable, importée de `z17_monde_depart.zip`, sera accessible sur
+[GitHub Pages](https://xaviermartineau.github.io/Last_Refuge-XM/docs/projet/Sas-07/01-zone-accueil/)
+une fois les modifications publiées. Three.js est chargé depuis un CDN : une
+connexion Internet est nécessaire. Pour développer en local uniquement, lancez
+`python -m http.server 8000` depuis la racine du dépôt et ouvrez
+`http://localhost:8000/docs/projet/Sas-07/01-zone-accueil/`.
 
-Depuis la racine du dépôt, lancez `python -m http.server 8000`, puis ouvrez
-`http://localhost:8000/docs/projet/Sas-07/01-zone-accueil/`. Une connexion
-Internet est nécessaire pour charger Three.js depuis le CDN. Choisissez
-« Commencer » pour explorer le monde.
+## Fichiers
 
-La scène possède ses propres commandes : ZQSD ou WASD pour marcher, Maj pour
-courir, C pour s'accroupir et la souris pour regarder. Un clic sur un objet
-ouvrable visé à moins de 3 m permet d'interagir. Les portes automatiques
-s'ouvrent à l'approche. Échap libère le curseur ; cliquez dans la scène pour
-le recapturer. La scène n'est pas encore reliée au lancement du Sas 07 ni à
-ses réglages ou son système sonore ; le jeu principal reste en reconstruction.
+- `index.html` : entrée de la scène et structure de l'interface.
+- `css/index.css` : présentation du HUD et des commandes.
+- `js/index.js` : scène, déplacements, collisions, interactions et réglages.
+- `js/quete.mjs`, `js/endurance.mjs`, `js/sons.mjs` : quête, sprint et sons.
+- `modeles/z17_monde.glb` : monde importé.
+- `generateurs/` : scripts Python fournis dans l'archive. Ils ne sont pas
+  nécessaires pour jouer et leurs dépendances de génération, dont `build.py`,
+  ne sont pas incluses dans l'archive.
 
-Le HUD affiche les objectifs. Après le passage de la décontamination vers le
+## Jouer
+
+Choisissez « Commencer », puis utilisez WASD, les flèches ou les touches
+réaffectées pour vous déplacer et la souris pour regarder. Maj permet de
+courir, Espace de sauter et Ctrl ou C de s'accroupir. Visez une porte ou un
+objet à moins de 3 m et cliquez ou appuyez sur E pour interagir. Certaines
+portes s'ouvrent automatiquement à l'approche. H ouvre l'inventaire et O le
+carnet. Échap ouvre les réglages ; cliquez sur la scène pour recapturer la
+souris. Les touches de ces actions peuvent être modifiées dans les réglages.
+
+Une manette standard peut aussi être utilisée : sticks pour se déplacer et
+regarder, A pour interagir, B pour s'accroupir, L3 pour courir, X pour sauter,
+LB pour l'inventaire et RB pour le carnet. Le saut à la manette est attribué
+à X et n'est pas encore réaffectable. Sur écran tactile, les boutons et le
+joystick apparaissent pour les déplacements et les actions ; glissez sur la
+scène pour regarder.
+
+Le HUD affiche le nom et le portrait provisoire du personnage enregistré,
+l'endurance et les objectifs. Après la traversée de la décontamination vers le
 bunker, l'objectif principal devient « Aller au prochain niveau » et
-l'objectif facultatif « Explorer le sous-sol ». Le prochain niveau reste
-verrouillé tant qu'il n'est pas configuré. La progression de cette quête est
-conservée pendant la session de la page, sans sauvegarde.
+l'objectif facultatif « Explorer le sous-sol ». La quête ne persiste pas après
+le rechargement. Le prochain niveau n'est pas encore configuré. L'inventaire
+est vide : la collecte d'objets reste à développer.
+
+## Réglages et limites
+
+La langue FR/EN, le champ de vision, les volumes général et effets, ainsi que
+les réglages de commandes pris en charge sont partagés avec le site. Les pas,
+portes et vent utilisent les sons du projet ; il n'y a pas encore de musique
+dans cette scène. Les menus et l'inventaire mettent le jeu en pause.
+
+Les profils graphiques du site et leurs réglages de textures, résolution,
+halo, luminosité et distance sont appliqués en direct. La scène accepte aussi
+`?gfx=moyenne`, `window.Z17_GRAPHISMES.set('basse')` ou un message
+`{ type: 'z17_graphismes', niveau: 'potato' }`. Les niveaux de cette API sont
+`ultra`, `haute`, `moyenne`, `basse` et `potato`. Une valeur `gfx` dans l'URL
+prend priorité au chargement ; une modification des réglages reprend ensuite
+la priorité. Les ombres et le test de performance ne sont pas disponibles ici.
+
+La scène n'est pas encore reliée au lancement principal du Sas 07, qui reste
+en reconstruction.

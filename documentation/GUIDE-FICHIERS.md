@@ -64,18 +64,17 @@ Les chemins ci-dessous sont relatifs à `docs/projet/menu-et-accueil/`. Les HTML
 
 ## Jeu Sas 07
 
-Chemins relatifs à `docs/projet/Sas-07/`. L'HTML fournit les éléments du HUD auxquels les scripts accèdent par identifiant ; ne pas renommer ces identifiants sans adapter les scripts.
+Chemins relatifs à `docs/projet/Sas-07/`. L'ancien moteur ci-dessous est conservé mais le lancement principal est désactivé pendant la reconstruction. La zone 01 autonome utilise ses propres fichiers.
 
 | Fichier | Fonction |
 |---|---|
-| `html/escape-room.html` | Page du jeu, import map Three.js, HUD, menus et écran de chargement. |
+| `html/escape-room.html` | Avis d'indisponibilité du lancement principal. |
 | `css/escape-room.css` | Styles du rendu plein écran, du HUD et des fenêtres du jeu. |
 | `js/escape-room.js` | Charge les dépendances, assemble les scripts dans `FICHIERS`, prépare puis démarre la partie. |
 | `js/rapport-crash.js` | Signale les erreurs et propose le téléchargement d'un rapport local. |
 | `js/fonctionnement/01-configuration.js` | Configuration, textes, commandes et minuteries du jeu. |
 | `js/fonctionnement/04-moteur.js` | Renderer WebGL, détection GPU, scène et caméra. |
 | `js/fonctionnement/05-objets-interactifs.js` | État de partie et mécanismes des objets interactifs. |
-| `01-zone-accueil/integration.js` | Intègre le monde Gate 4 / bunker aux commandes, à la caméra et au HUD. |
 | `js/fonctionnement/08-camera.js` | Caméra, zoom et transitions. |
 | `js/fonctionnement/09-son.js` | Effets WAV et ambiance sonore Web Audio. |
 | `js/commandes/10-controles.js` | Regard, déplacements et collisions. |
@@ -90,31 +89,25 @@ Chemins relatifs à `docs/projet/Sas-07/`. L'HTML fournit les éléments du HUD 
 | `js/fonctionnement/21-dev-mode.js` | Outils de test et préparation des ressources avant la partie. |
 | `js/commandes/22-reglages-manette.js` | Application des réglages, console en jeu et commandes manette. |
 
-Le test de performance compare les profils pendant 30 secondes de jeu actif ; les menus et l'onglet masqué ne comptent pas. Les images redimensionnables sont réduites en mémoire, sans modifier les fichiers officiels. Les textures techniques non prises en charge restent inchangées.
+Le test de performance de l'ancien moteur n'est pas disponible dans la zone autonome.
 
 ### Monde et générateurs
 
-Chemins relatifs à `docs/projet/Sas-07/01-zone-accueil/`. Voir aussi [LISEZMOI](../docs/projet/Sas-07/01-zone-accueil/LISEZMOI.md) pour le raccord entre les zones et les commandes de génération.
+Chemins relatifs à `docs/projet/Sas-07/01-zone-accueil/`. Voir aussi le [README de la zone](../docs/projet/Sas-07/01-zone-accueil/README.md).
 
 | Fichier | Fonction |
 |---|---|
-| `index.html` | Visionneuse autonome du monde réuni. |
-| `z17_monde.glb` | Monde 3D combiné chargé par le jeu et la visionneuse. |
-| `lobby/index.html` | Visionneuse autonome du lobby. |
-| `lobby/lobby_gate4_meta.json` | Métadonnées du lobby généré. |
-| `bunker/index.html` | Visionneuse autonome du bunker. |
-| `bunker/bunker_z17_meta.json` | Métadonnées du bunker généré. |
-| `src/z17_autodoors.js` | Portes automatiques et logique de réarmement. |
-| `generateur/glb.py` | Écriture GLB et primitives géométriques. |
-| `generateur/textures.py` | Textures et signalisation procédurales du hall. |
-| `generateur/arena_tex.py` | Textures procédurales de l'arène. |
-| `generateur/comms_tex.py` | Textures des communications et de l'extérieur. |
-| `generateur/build.py` | Génération du hall principal. |
-| `generateur/lobby_build.py` | Génération du lobby et de ses métadonnées. |
-| `generateur/bunker_build.py` | Génération du bunker et de ses métadonnées. |
-| `generateur/merge_world.py` | Raccord des modèles du lobby et du bunker en un monde. |
+| `index.html` | Entrée de la scène jouable et interface. |
+| `css/index.css` | Présentation de la scène et du HUD. |
+| `js/index.js` | Rendu, déplacements, portes et intégration des réglages. |
+| `js/quete.mjs` | Suivi de la traversée de décontamination. |
+| `js/endurance.mjs` | Réserve d'endurance et recharge. |
+| `js/sons.mjs` | Effets sonores de la scène. |
+| `modeles/z17_monde.glb` | Monde 3D importé. |
+| `generateurs/lobby_build.py` | Source de génération du lobby fournie dans l'archive. |
+| `generateurs/bunker_build.py` | Source de génération du bunker fournie dans l'archive. |
 
-Les visionneuses autonomes et le jeu sont des entrées différentes : une modification de l'une ne change pas automatiquement les autres.
+Les dépendances Python de ces générateurs ne sont pas toutes fournies ; elles ne sont pas nécessaires pour jouer.
 
 ## Bibliothèque du personnage 3D
 
