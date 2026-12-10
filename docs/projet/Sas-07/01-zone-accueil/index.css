@@ -1,0 +1,169 @@
+:root {
+  color-scheme: dark;
+  --y: #ecbe1e;
+  --c: #5fd8ff;
+  --ink: #e9e6dc;
+  --bg: #07090b;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.4 Inter,
+    system-ui,
+    sans-serif;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+}
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(360px, 90vw);
+  padding: 10px 14px;
+  border-left: 4px solid var(--y);
+  background: rgba(8, 8, 8, 0.88);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+#toast.on {
+  opacity: 1;
+}
+#toast b {
+  display: block;
+  font:
+    400 18px Anton,
+    Impact,
+    sans-serif;
+  color: var(--y);
+}
+#cross {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  pointer-events: none;
+  display: none;
+}
+#cross:before,
+#cross:after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.75);
+}
+#cross:before {
+  left: 6px;
+  top: 0;
+  width: 2px;
+  height: 14px;
+}
+#cross:after {
+  top: 6px;
+  left: 0;
+  height: 2px;
+}
+#interaction {
+  position: fixed;
+  left: 50%;
+  top: calc(50% + 28px);
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  background: rgba(15, 17, 15, 0.88);
+  border: 1px solid rgba(201, 173, 117, 0.45);
+  color: #eee9dc;
+  font-size: 12px;
+  pointer-events: none;
+  white-space: nowrap;
+  width: 14px;
+}
+/* Journal de mission : panneau discret, sans bloquer les clics dans la scène. */
+#quest {
+  position: fixed;
+  top: max(20px, env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
+  width: min(300px, calc(100vw - 40px));
+  padding: 16px 18px 17px;
+  background: linear-gradient(135deg, rgba(32, 34, 29, 0.96), rgba(13, 16, 15, 0.93));
+  border: 1px solid rgba(176, 165, 128, 0.35);
+  border-top: 2px solid #bd9a57;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4);
+  color: #e9e6d9;
+  pointer-events: none;
+}
+.quest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(190, 177, 139, 0.2);
+  color: #c9ad75;
+  font: 600 10px/1.2 Inter, system-ui, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.quest-header span:last-child { color: #8e9580; letter-spacing: 0.08em; }
+.quest-group { margin-top: 13px; }
+.quest-group strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #c9ad75;
+  font: 600 10px/1.2 Inter, system-ui, sans-serif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.quest-line {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.quest-line::before { content: "◇"; flex: none; color: #c9ad75; }
+#quest-complete { margin-bottom: 8px; color: #aeb8a4; }
+#quest-complete::before { content: "✓"; color: #9ab88c; }
+#quest-complete[hidden] { display: none; }
+.quest-secondary .quest-line { color: #b7bbac; }
+@media (max-width: 700px) {
+  #quest { top: 12px; right: 12px; width: min(260px, calc(100vw - 24px)); padding: 12px 14px; }
+}
+#load {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: var(--bg);
+  z-index: 5;
+}
+#load b {
+  font:
+    400 34px Anton,
+    Impact,
+    sans-serif;
+  color: var(--y);
+}
+#load p {
+  margin: 6px 0 14px;
+  opacity: 0.8;
+}
+#load label {
+  display: none;
+  padding: 12px 18px;
+  border: 2px dashed var(--y);
+  cursor: pointer;
+  color: var(--y);
+}
