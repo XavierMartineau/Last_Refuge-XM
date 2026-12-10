@@ -65,6 +65,82 @@ canvas {
   position: absolute;
   background: rgba(255, 255, 255, 0.75);
 }
+#player-status {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  background: linear-gradient(135deg, rgba(32, 34, 29, 0.96), rgba(13, 16, 15, 0.93));
+  border: 1px solid rgba(176, 165, 128, 0.35);
+  color: #e9e6d9;
+  font-size: 13px;
+  pointer-events: none;
+}
+#player-portrait { width: 48px; height: 48px; border: 1px solid rgba(201, 173, 117, 0.45); }
+#menu-button {
+  position: fixed;
+  left: 20px;
+  top: 90px;
+  background: #171a16;
+  border: 1px solid #6b5a3a;
+  color: #e9e6d9;
+  font-size: 19px;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+}
+#settings-host { position: fixed; inset: 0; z-index: 20; }
+#settings-host[hidden] { display: none; }
+#game-dialog {
+  width: min(520px, 90vw);
+  max-height: 85vh;
+  overflow: auto;
+  padding: 20px;
+  background: #1c201a;
+  border: 1px solid #8b7854;
+  color: #e9e6d9;
+  font: inherit;
+}
+#game-dialog::backdrop { background: rgba(0, 0, 0, 0.8); }
+#game-dialog header { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+#game-dialog h2 { margin: 0 0 12px; color: #c9ad75; font-size: 18px; }
+#game-dialog button { background: transparent; color: #e9e6d9; border: 1px solid #6b5a3a; padding: 4px 12px; cursor: pointer; }
+#touch-controls { display: none; }
+@media (pointer: coarse) {
+  #touch-controls { display: block; position: fixed; inset: 0; pointer-events: none; }
+  #touch-stick {
+    position: absolute; left: 20px; bottom: 60px; width: 108px; height: 108px;
+    border: 1px solid #c9ad75; border-radius: 50%; background: rgba(15, 17, 15, 0.6);
+    touch-action: none; pointer-events: auto;
+  }
+  #touch-stick i { position: absolute; left: 34px; top: 34px; width: 40px; height: 40px; border-radius: 50%; background: #c9ad75; }
+  #touch-actions {
+    position: absolute; right: 15px; bottom: 20px; display: grid;
+    grid-template-columns: repeat(2, minmax(72px, auto)); gap: 6px; pointer-events: auto;
+  }
+  #touch-actions button {
+    min-height: 44px; padding: 5px 8px; color: #eee9dc; background: rgba(15, 17, 15, 0.88);
+    border: 1px solid #9a8157; touch-action: none;
+  }
+}
+#stamina {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: rgba(15, 17, 15, 0.88);
+  border: 1px solid rgba(201, 173, 117, 0.35);
+  color: #e9e6d9;
+  font-size: 12px;
+  pointer-events: none;
+}
+#stamina progress { width: 100px; height: 7px; accent-color: #c9ad75; }
 #cross:before {
   left: 6px;
   top: 0;

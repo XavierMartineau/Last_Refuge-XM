@@ -316,7 +316,12 @@
   /* ---------- Interface ---------- */
   function mount(host, opts = {}) {
     const context = opts.context || "site";
-    const tabs = TABS.map((t) => ({ ...t, sections: t.sections.map((s) => ({ ...s, rows: s.rows.slice() })) })).concat(opts.extraTabs || []);
+    const tabs = TABS.map((t) => ({
+      ...t,
+      sections: t.sections
+        .map((s) => ({ ...s, rows: s.rows.filter((row) => !opts.rowFilter || opts.rowFilter(row, t)) }))
+        .filter((s) => s.rows.length)
+    })).filter((t) => t.sections.length).concat(opts.extraTabs || []);
     if (opts.onBenchmark) {
       tabs.find((t) => t.id === "affichage").sections.find((s) => s.title === "Graphismes").rows.push({
         type: "action", label: "Tester les paramètres", button: "Démarrer · 30 s",

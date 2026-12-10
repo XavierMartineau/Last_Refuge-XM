@@ -5,11 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Z-17 · Départ</title>
     <script src="../../menu-et-accueil/js/commun/langue.js"></script>
+    <script src="../../menu-et-accueil/js/commun/reglages.js?v=20261210-zone01"></script>
+    <script src="../../menu-et-accueil/js/commun/manette-menus.js"></script>
     <link
       href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./index.css">
+    <link rel="stylesheet" href="../../menu-et-accueil/css/commun/reglages.css">
+    <link rel="stylesheet" href="./css/index.css">
     <script type="importmap">
       {
         "imports": {
@@ -34,8 +37,34 @@
       </div>
     </div>
     <div id="cross"></div>
+    <div id="player-status">
+      <canvas id="player-portrait" width="96" height="96" role="img" aria-label="Portrait du personnage"></canvas>
+      <strong id="player-name">DÉTENU</strong>
+    </div>
+    <div id="stamina" aria-label="Endurance du sprint">
+      <label for="stamina-bar">Endurance</label>
+      <progress id="stamina-bar" max="15" value="15"></progress>
+      <span id="stamina-value">15 s</span>
+    </div>
     <div id="interaction" hidden>Cliquer pour interagir</div>
     <div id="toast"><b id="tt"></b><span id="ts"></span></div>
+    <button id="menu-button" type="button" aria-label="Réglages">☰</button>
+    <div id="settings-host" hidden></div>
+    <dialog id="game-dialog">
+      <header><h2 id="game-dialog-title"></h2><button id="game-dialog-close" type="button" aria-label="Fermer">×</button></header>
+      <div id="game-dialog-content"></div>
+    </dialog>
+    <div id="touch-controls" aria-label="Commandes tactiles">
+      <div id="touch-stick" aria-label="Déplacement"><i></i></div>
+      <div id="touch-actions">
+        <button type="button" data-action="interact">Interagir</button>
+        <button type="button" data-action="jump">Sauter</button>
+        <button type="button" data-action="crouch">S’accroupir</button>
+        <button type="button" data-action="sprint">Courir</button>
+        <button type="button" data-action="inventory">Inventaire</button>
+        <button type="button" data-action="objectives">Missions</button>
+      </div>
+    </div>
     <section id="quest" aria-label="Objectifs" aria-live="polite">
       <header class="quest-header"><span>Journal de mission</span><span>Sas 07</span></header>
       <div class="quest-group">
@@ -48,6 +77,6 @@
         <span class="quest-line" id="quest-optional">Explorer les alentours.</span>
       </div>
     </section>
-    <script type="module" src="./index.js"></script>
+    <script type="module" src="./js/index.js"></script>
   </body>
 </html>

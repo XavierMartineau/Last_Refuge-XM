@@ -1,5 +1,8 @@
 import * as THREE from "three";
 import { creerSuiviDecontamination } from "./quete.mjs";
+import { creerEndurance } from "./endurance.mjs";
+import { creerSons } from "./sons.mjs";
+import { buildCharacter, sanitize } from "../../../../assets/creation-personnage/personnage-base.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -31,6 +34,51 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.2;
 document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene();
+// Le portrait reprend le modèle provisoire et le nom enregistrés par le projet.
+function afficherPersonnage() {
+  let sauvegarde;
+  try {
+    sauvegarde = JSON.parse(localStorage.getItem("lastrefuge-3d-character") || "{}");
+  } catch (error) {
+    console.warn("Impossible de lire le personnage enregistré :", error);
+    sauvegarde = {};
+  }
+  const nom = sanitize(sauvegarde).name.trim();
+  document.getElementById("player-name").textContent = nom || "DÉTENU";
+  const canvas = document.getElementById("player-portrait");
+  const portrait = new THREE.Scene();
+  portrait.background = new THREE.Color(0x252a22);
+  portrait.add(new THREE.HemisphereLight(0xe4e9dc, 0x464039, 1.8));
+  const light = new THREE.DirectionalLight(0xffe6c6, 2);
+  light.position.set(1, 3, 4);
+  portrait.add(light);
+  const avatar = buildCharacter();
+  portrait.add(avatar);
+  const vue = new THREE.PerspectiveCamera(32, 1, 0.01, 10);
+  vue.position.set(0, 1.62, 0.9);
+  vue.lookAt(0, 1.58, 0);
+  const cible = new THREE.WebGLRenderTarget(canvas.width, canvas.height);
+  cible.texture.colorSpace = THREE.SRGBColorSpace;
+  const precedent = renderer.getRenderTarget();
+  try {
+    renderer.setRenderTarget(cible);
+    renderer.render(portrait, vue);
+    const pixels = new Uint8Array(canvas.width * canvas.height * 4);
+    renderer.readRenderTargetPixels(cible, 0, 0, canvas.width, canvas.height, pixels);
+    const contexte = canvas.getContext("2d");
+    const image = contexte.createImageData(canvas.width, canvas.height);
+    for (let y = 0; y < canvas.height; y++) {
+      const source = (canvas.height - 1 - y) * canvas.width * 4;
+      image.data.set(pixels.subarray(source, source + canvas.width * 4), y * canvas.width * 4);
+    }
+    contexte.putImageData(image, 0, 0);
+  } finally {
+    renderer.setRenderTarget(precedent);
+    cible.dispose();
+    avatar.userData.dispose();
+  }
+}
+afficherPersonnage();
 scene.background = new THREE.Color(0x0c1018);
 scene.fog = new THREE.FogExp2(0x1a2230, 0.012);
 const ENV = {
@@ -92,7 +140,7 @@ function tween(obj, key, to, dur, done) {
   anims.push({ obj, key, from, to, t: 0, dur, done });
 }
 // =====================================================================================================
-//  QUALITÉ GRAPHIQUE (textures) — à relier au paramètre « graphismes » du jeu
+//  QUALITÉ GRAPHIQUE : les profils de la scène sont reliés aux réglages du jeu.
 //  Niveaux : 'ultra' | 'haute' | 'moyenne' | 'basse' | 'potato'
 //  Depuis le jeu :  window.Z17_GRAPHISMES.set('basse')      (changement en direct, sans recharger)
 //            ou  :  iframe.contentWindow.postMessage({ type:'z17_graphismes', niveau:'potato' }, '*')
@@ -224,6 +272,24 @@ function appliquerGraphismes(n) {
   const b = document.getElementById("gfxsel");
   if (b) b.value = GFX;
 }
+function appliquerReglagesGraphiques(respecterUrl = false) {
+  const profils = { high: "haute", normal: "moyenne", low: "basse", potato: "potato" };
+  const urlExplicite = respecterUrl && new URLSearchParams(location.search).has("gfx");
+  if (urlExplicite) return;
+  appliquerGraphismes(profils[reglages.graphicsPreset] || "haute");
+  const taille = reglages.textureSize || Infinity;
+  const limite = reglages.lowEnd ? Math.min(taille, 512) : taille;
+  TEXS.forEach((texture) => texTaille(texture, limite));
+  const echelle = Math.min(reglages.renderScale / 100, reglages.lowEnd ? 1 : Infinity);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, echelle));
+  composer.setPixelRatio(Math.min(devicePixelRatio, echelle));
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+  bloomPass.enabled = !reglages.lowEnd && reglages.bloom;
+  camera.far = reglages.lowEnd ? Math.min(reglages.viewDistance, 60) : reglages.viewDistance;
+  camera.updateProjectionMatrix();
+  renderer.toneMappingExposure = (ENV[envMode || "out"].exp * reglages.brightness) / 100;
+}
 function enregistrerMateriau(m) {
   if (!m || MATS.has(m)) return;
   MATS.add(m);
@@ -336,6 +402,7 @@ class AutoDoor {
       }
       if (this.armed && near && d <= this.open_d) {
         this.target = 1;
+        if (walking) sons.jouer("door");
         this.side = Math.sign(s) || 1;
       }
     } else {
@@ -555,7 +622,10 @@ function onLoaded(gltf) {
       }),
     ),
   );
-  setTimeout(() => appliquerGraphismes(GFX), 0);
+  setTimeout(() => {
+    appliquerGraphismes(GFX);
+    appliquerReglagesGraphiques(true);
+  }, 0);
   document.getElementById("load").remove();
   if (DANS_NIVEAU_SUIVANT) {
     toast(NIVEAU_SUIVANT.nom || "Niveau suivant", "Bienvenue");
@@ -584,6 +654,7 @@ function onLoaded(gltf) {
       "font:700 20px system-ui;padding:12px 34px;border-radius:8px;border:2px solid #f0c830;background:#1b1a14;color:#f0c830;cursor:pointer";
     b.onclick = () => {
       ov.remove();
+      sons.demarrer();
       startWalk("Spawn_Lobby");
     };
     ov.append(b);
@@ -635,7 +706,7 @@ const loader = new GLTFLoader();
 loader.register((p) => new NoBlobTextures(p));
 const SOURCES = DANS_NIVEAU_SUIVANT
   ? [NIVEAU_SUIVANT.glb]
-  : ["z17_monde.glb"];
+  : ["modeles/z17_monde.glb"];
 const prog = (e) => {
   if (e.total)
     lmsg.textContent = `Chargement… ${Math.round((e.loaded / e.total) * 100)} %`;
@@ -660,6 +731,82 @@ file.onchange = () => {
 const R = 0.25,
   STEP = 0.5,
   keys = {};
+const endurance = creerEndurance();
+let reglages = window.LastRefugeReglages.load();
+const sons = creerSons(() => reglages);
+camera.fov = reglages.fov;
+camera.updateProjectionMatrix();
+let distancePas = 0;
+const settingsHost = document.getElementById("settings-host");
+const dialogue = document.getElementById("game-dialog");
+const interfaceOuverte = () => !settingsHost.hidden || dialogue.open;
+const optionsActives = new Set([
+  "lang", "fov", "graphicsPreset", "textureSize", "renderScale", "bloom", "brightness",
+  "viewDistance", "lowEnd", "master", "sfx", "sensitivity", "invertY",
+  "padModel", "padLookX", "padLookY", "padInvertY", "padDeadL", "padDeadR",
+  "kb_forward", "kb_back", "kb_left", "kb_right", "kb_turnLeft", "kb_turnRight",
+  "kb_sprint", "kb_jump", "kb_crouch", "kb_take", "kb_inventory", "kb_objectives",
+  "pb_interact", "pb_crouch", "pb_sprint", "pb_inventory", "pb_objectives"
+]);
+const consoleReglages = window.LastRefugeReglages.mount(settingsHost, {
+  context: "jeu",
+  backLabel: "Reprendre",
+  isOpen: () => !settingsHost.hidden,
+  rowFilter: (row) => row.id && optionsActives.has(row.id),
+  onBack: fermerParametres
+});
+function ouvrirParametres() {
+  if (!walking || interfaceOuverte()) return;
+  for (const key in keys) keys[key] = false;
+  if (document.pointerLockElement) document.exitPointerLock();
+  sons.suspendre();
+  settingsHost.hidden = false;
+  consoleReglages.refresh();
+}
+function fermerParametres() {
+  settingsHost.hidden = true;
+  if (walking) sons.demarrer();
+}
+document.getElementById("menu-button").addEventListener("click", ouvrirParametres);
+function ouvrirDialogue(type) {
+  if (!walking || interfaceOuverte()) return;
+  for (const key in keys) keys[key] = false;
+  if (document.pointerLockElement) document.exitPointerLock();
+  sons.suspendre();
+  const titre = document.getElementById("game-dialog-title");
+  const contenu = document.getElementById("game-dialog-content");
+  contenu.replaceChildren();
+  if (type === "inventory") {
+    titre.textContent = "Inventaire";
+    const vide = document.createElement("p");
+    vide.textContent = "Inventaire vide.";
+    contenu.append(vide);
+  } else {
+    titre.textContent = "Carnet de mission";
+    for (const id of ["quest-complete", "quest-main", "quest-optional"]) {
+      const source = document.getElementById(id);
+      if (source.hidden) continue;
+      const ligne = document.createElement("p");
+      ligne.textContent = source.textContent;
+      contenu.append(ligne);
+    }
+  }
+  dialogue.showModal();
+}
+document.getElementById("game-dialog-close").addEventListener("click", () => dialogue.close());
+dialogue.addEventListener("close", () => { if (walking) sons.demarrer(); });
+const actionsManette = {};
+const actionsTactiles = {};
+const touche = (action) => !!actionsManette[action] || !!actionsTactiles[action] || (reglages["kb_" + action] || []).some((code) => keys[code]);
+addEventListener("lastrefuge-reglages", () => {
+  reglages = window.LastRefugeReglages.load();
+  sons.actualiser();
+  camera.fov = reglages.fov;
+  camera.updateProjectionMatrix();
+  appliquerReglagesGraphiques();
+  for (const key in keys) keys[key] = false;
+  for (const action in actionsTactiles) actionsTactiles[action] = false;
+});
 let walking = false,
   yaw = 0,
   pitch = 0,
@@ -735,9 +882,43 @@ document.addEventListener("pointerlockchange", () => {
   locked = document.pointerLockElement === renderer.domElement;
 });
 addEventListener("keydown", (e) => {
+  if (e.defaultPrevented) return;
+  if (e.code === "Escape" && dialogue.open) {
+    dialogue.close();
+    e.preventDefault();
+    return;
+  }
+  if (e.code === "Escape" && walking && !interfaceOuverte()) {
+    ouvrirParametres();
+    e.preventDefault();
+    return;
+  }
+  if (interfaceOuverte()) return;
   keys[e.code] = true;
-  if (e.code === "KeyC" && walking && !e.repeat) crouch = !crouch;
+  if (walking && !e.repeat && (reglages.kb_inventory || []).includes(e.code)) {
+    ouvrirDialogue("inventory");
+    e.preventDefault();
+    return;
+  }
+  if (walking && !e.repeat && (reglages.kb_objectives || []).includes(e.code)) {
+    ouvrirDialogue("objectives");
+    e.preventDefault();
+    return;
+  }
+  if (walking && !e.repeat && (reglages.kb_take || []).includes(e.code)) {
+    interagir();
+    e.preventDefault();
+  }
+  if (walking && !e.repeat && (reglages.kb_jump || []).includes(e.code)) {
+    sauter();
+    e.preventDefault();
+  }
 });
+function sauter() {
+  if (!walking || !grounded || crouch) return;
+  grounded = false;
+  vy = 2.8;
+}
 addEventListener("keyup", (e) => {
   keys[e.code] = false;
 });
@@ -756,12 +937,33 @@ addEventListener("mousemove", (e) => {
     my = e.clientY - dragLook[1];
     dragLook = [e.clientX, e.clientY];
   } else return;
-  yaw -= mx * 0.0022;
-  pitch = Math.max(-1.45, Math.min(1.45, pitch - my * 0.0022));
+  const sensibilite = reglages.sensitivity / 10;
+  yaw -= mx * 0.0022 * sensibilite;
+  pitch = Math.max(-1.45, Math.min(1.45, pitch - my * 0.0022 * sensibilite * (reglages.invertY ? -1 : 1)));
 });
 renderer.domElement.addEventListener("mousedown", (e) => {
   if (walking && !locked) dragLook = [e.clientX, e.clientY];
 });
+let regardTactile = null;
+renderer.domElement.addEventListener("pointerdown", (e) => {
+  if (walking && !interfaceOuverte() && e.pointerType === "touch") {
+    regardTactile = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    renderer.domElement.setPointerCapture(e.pointerId);
+  }
+});
+renderer.domElement.addEventListener("pointermove", (e) => {
+  if (!regardTactile || regardTactile.id !== e.pointerId || interfaceOuverte()) return;
+  const sensibilite = reglages.sensitivity / 10;
+  yaw -= (e.clientX - regardTactile.x) * 0.0022 * sensibilite;
+  pitch = THREE.MathUtils.clamp(pitch - (e.clientY - regardTactile.y) * 0.0022 * sensibilite * (reglages.invertY ? -1 : 1), -1.45, 1.45);
+  regardTactile.x = e.clientX;
+  regardTactile.y = e.clientY;
+});
+for (const evenement of ["pointerup", "pointercancel"]) {
+  renderer.domElement.addEventListener(evenement, (e) => {
+    if (regardTactile && regardTactile.id === e.pointerId) regardTactile = null;
+  });
+}
 addEventListener("mouseup", () => (dragLook = null));
 const _d = new THREE.Vector3(),
   _o = new THREE.Vector3(),
@@ -773,13 +975,17 @@ function hitWall(o, dir, far) {
 }
 function walkStep(dt) {
   updateNear(pos);
-  const sp = crouch ? 1.5 : keys.ShiftLeft || keys.ShiftRight ? 6.0 : 3.2;
+  yaw += ((touche("turnLeft") ? 1 : 0) - (touche("turnRight") ? 1 : 0)) * 1.8 * dt;
+  crouch = touche("crouch");
+  const demandeSprint = touche("sprint");
+  const peutCourir = !crouch && endurance.disponible(demandeSprint);
+  const sp = crouch ? 3.3 * 0.45 : peutCourir ? 3.3 * 1.5 : 3.3;
   const f =
-      (keys.KeyW || keys.KeyZ || keys.ArrowUp ? 1 : 0) -
-      (keys.KeyS || keys.ArrowDown ? 1 : 0),
+      (touche("forward") ? 1 : 0) -
+      (touche("back") ? 1 : 0),
     r =
-      (keys.KeyD || keys.ArrowRight ? 1 : 0) -
-      (keys.KeyA || keys.KeyQ || keys.ArrowLeft ? 1 : 0);
+      (touche("right") ? 1 : 0) -
+      (touche("left") ? 1 : 0);
   let mv = new THREE.Vector3(
     -Math.sin(yaw) * f + Math.cos(yaw) * r,
     0,
@@ -811,6 +1017,7 @@ function walkStep(dt) {
     }
     if (!blocked) break;
   }
+  const avant = pos.clone();
   pos.add(mv);
   for (let k = 0; k < 8; k++) {
     const a = (k * Math.PI) / 4;
@@ -818,6 +1025,23 @@ function walkStep(dt) {
     _o.set(pos.x, pos.y + 1.0, pos.z);
     const h = hitWall(_o, _d, R);
     if (h) pos.addScaledVector(_d, -(R - h.distance));
+  }
+  const distanceParcourue = Math.hypot(pos.x - avant.x, pos.z - avant.z);
+  endurance.avancer(dt, peutCourir && distanceParcourue > 0.0001, demandeSprint);
+  if (grounded) {
+    distancePas += distanceParcourue;
+    if (distancePas >= 1.7) {
+      distancePas = 0;
+      sons.jouer("step");
+    }
+  }
+  document.getElementById("stamina-bar").value = endurance.etat.restant;
+  document.getElementById("stamina-value").textContent = Math.ceil(endurance.etat.restant) + " s";
+  if (vy > 0) {
+    _o.set(pos.x, pos.y + 1.6, pos.z);
+    _d.set(0, 1, 0);
+    const plafond = hitWall(_o, _d, vy * dt + 0.05);
+    if (plafond) vy = Math.min(vy, Math.max(0, plafond.distance - 0.05) / dt);
   }
   // Rester sur le sol proche ; sinon appliquer la gravité.
   const fy = floorAt(
@@ -854,6 +1078,7 @@ function walkStep(dt) {
 function vault(door) {
   const u = door.userData;
   if (u.busy) return;
+  sons.jouer("door");
   u.busy = true;
   const wheel = door.getObjectByName(u.wheel);
   if (u.open) {
@@ -941,9 +1166,12 @@ renderer.domElement.addEventListener(
 renderer.domElement.addEventListener("pointerup", (e) => {
   if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5)
     return;
-  if (walking && !locked) {
+  if (walking && !locked && e.pointerType !== "touch") {
     renderer.domElement.requestPointerLock?.()?.catch?.(() => {});
   }
+  interagir();
+});
+function interagir() {
   const o = objetVise();
   if (!o) return;
   const u = o.userData;
@@ -970,12 +1198,14 @@ renderer.domElement.addEventListener("pointerup", (e) => {
   }
   if (u.interactive === "boom_barrier") {
     u.open = !u.open;
+    sons.jouer("door");
     tween(o.rotation, "z", u.open ? u.open_angle : 0, 1.2);
     toast("Barrière Gate 4", u.open ? "Levée" : "Baissée");
     return;
   }
   if (u.interactive === "door" || u.interactive === "gate_swing") {
     u.open = !u.open;
+    sons.jouer("door");
     const base = u._r0 ?? (u._r0 = o.rotation.y);
     tween(
       o.rotation,
@@ -1007,6 +1237,94 @@ renderer.domElement.addEventListener("pointerup", (e) => {
     o.name.replace(/_/g, " "),
     info[u.animated] || u.interactive || "",
   );
+}
+
+// La manette utilise la même détection et les mêmes affectations que les menus du projet.
+const manette = window.LastRefugeManette;
+let accroupiManette = false, sprintManette = false;
+manette.attach({
+  menuActive: () => !walking || interfaceOuverte(),
+  spatial: () => true,
+  scope: () => dialogue.open ? dialogue : !settingsHost.hidden ? settingsHost : document,
+  onMenu: () => { if (!settingsHost.hidden) fermerParametres(); },
+  onFrame: (pad, { pressed, dt }) => {
+    const axe = (v, zone) => Math.abs(v) < zone ? 0 : (v - Math.sign(v) * zone) / (1 - zone);
+    const x = axe(pad.axes[0] || 0, reglages.padDeadL / 100);
+    const y = axe(pad.axes[1] || 0, reglages.padDeadL / 100);
+    const rx = axe(pad.axes[2] || 0, reglages.padDeadR / 100);
+    const ry = axe(pad.axes[3] || 0, reglages.padDeadR / 100);
+    const appui = (action, defaut) => {
+      const i = manette.index(reglages["pb_" + action] || defaut);
+      return i >= 0 && pressed(i);
+    };
+    actionsManette.forward = y < -0.35;
+    actionsManette.back = y > 0.35;
+    actionsManette.left = x < -0.35;
+    actionsManette.right = x > 0.35;
+    if (appui("crouch", "B")) accroupiManette = !accroupiManette;
+    if (appui("sprint", "L3")) sprintManette = !sprintManette;
+    if (Math.hypot(x, y) < 0.2 || endurance.etat.epuise) sprintManette = false;
+    actionsManette.crouch = accroupiManette;
+    actionsManette.sprint = sprintManette;
+    yaw -= rx * Math.abs(rx) * reglages.padLookX * 0.55 * dt;
+    pitch = THREE.MathUtils.clamp(pitch - ry * Math.abs(ry) * reglages.padLookY * 0.45 * dt * (reglages.padInvertY ? -1 : 1), -1.45, 1.45);
+    if (appui("interact", "A")) interagir();
+    if (pressed(manette.BUTTONS.X)) sauter();
+    if (appui("inventory", "LB")) ouvrirDialogue("inventory");
+    if (appui("objectives", "RB")) ouvrirDialogue("objectives");
+    if (pressed(manette.BUTTONS.MENU)) ouvrirParametres();
+  }
+});
+addEventListener("gamepaddisconnected", () => {
+  for (const action in actionsManette) actionsManette[action] = false;
+  accroupiManette = false;
+  sprintManette = false;
+});
+
+// Le joystick tactile alimente les mêmes actions que le clavier et la manette.
+const stick = document.getElementById("touch-stick");
+const stickKnob = stick.firstElementChild;
+let stickPointer = null;
+function mouvementTactile(e) {
+  const rect = stick.getBoundingClientRect(), rayon = rect.width / 2;
+  let x = e.clientX - rect.left - rayon, y = e.clientY - rect.top - rayon;
+  const distance = Math.hypot(x, y);
+  if (distance > rayon) { x *= rayon / distance; y *= rayon / distance; }
+  stickKnob.style.transform = `translate(${x}px, ${y}px)`;
+  actionsTactiles.forward = y < -rayon * 0.28;
+  actionsTactiles.back = y > rayon * 0.28;
+  actionsTactiles.left = x < -rayon * 0.28;
+  actionsTactiles.right = x > rayon * 0.28;
+}
+stick.addEventListener("pointerdown", (e) => {
+  if (!walking || interfaceOuverte()) return;
+  stickPointer = e.pointerId;
+  stick.setPointerCapture(e.pointerId);
+  mouvementTactile(e);
+});
+stick.addEventListener("pointermove", (e) => { if (e.pointerId === stickPointer) mouvementTactile(e); });
+for (const evenement of ["pointerup", "pointercancel", "lostpointercapture"]) {
+  stick.addEventListener(evenement, (e) => {
+    if (e.pointerId !== stickPointer) return;
+    stickPointer = null;
+    stickKnob.style.transform = "";
+    for (const action of ["forward", "back", "left", "right"]) actionsTactiles[action] = false;
+  });
+}
+document.querySelectorAll("#touch-actions button").forEach((bouton) => {
+  bouton.addEventListener("pointerdown", (e) => {
+    if (!walking || interfaceOuverte()) return;
+    e.preventDefault();
+    const action = bouton.dataset.action;
+    if (action === "sprint") { actionsTactiles.sprint = true; bouton.setPointerCapture(e.pointerId); }
+    else if (action === "crouch") actionsTactiles.crouch = !actionsTactiles.crouch;
+    else if (action === "jump") sauter();
+    else if (action === "interact") interagir();
+    else ouvrirDialogue(action);
+  });
+  for (const evenement of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    bouton.addEventListener(evenement, () => { if (bouton.dataset.action === "sprint") actionsTactiles.sprint = false; });
+  }
 });
 
 const POOL_MAX = { point: 8, spot: 6 };
@@ -1032,6 +1350,10 @@ let interactionTimer = 0;
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05),
     t = clock.elapsedTime;
+  if (interfaceOuverte() || document.hidden) {
+    composer.render();
+    return;
+  }
   for (let i = anims.length - 1; i >= 0; i--) {
     const a = anims[i];
     a.t += dt;
@@ -1085,7 +1407,7 @@ renderer.setAnimationLoop(() => {
       scene.fog.color.setHex(E.fog);
       scene.fog.density = E.d;
       hemi.intensity = E.hemi;
-      renderer.toneMappingExposure = E.exp;
+      renderer.toneMappingExposure = E.exp * reglages.brightness / 100;
       lob.sky.forEach((o) => (o.visible = !under));
       lob.suns.forEach((l) => (l.visible = !under));
     }

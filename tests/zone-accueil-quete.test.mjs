@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { creerSuiviDecontamination } from '../docs/projet/Sas-07/01-zone-accueil/quete.mjs';
+import { creerSuiviDecontamination } from '../docs/projet/Sas-07/01-zone-accueil/js/quete.mjs';
 
 const sortie = { x: 0, z: -48.6, floorY: 0, width: 1.86 };
 const entree = { x: 0, z: -42.6, floorY: 0, width: 1.86 };
