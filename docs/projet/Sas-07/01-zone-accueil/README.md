@@ -10,9 +10,12 @@ Depuis la racine du dépôt, lancez `python -m http.server 8000`, puis ouvrez
 Internet est nécessaire pour charger Three.js depuis le CDN. Choisissez
 « Commencer » pour explorer le monde.
 
-La visionneuse possède ses propres commandes et indications à l'écran. Elle
-n'est pas encore reliée au lancement du Sas 07, à son HUD ou à son système
-sonore ; le jeu principal reste en cours de reconstruction.
+La scène possède ses propres commandes : ZQSD ou WASD pour marcher, Maj pour
+courir, C pour s'accroupir et la souris pour regarder. Un clic sur un objet
+ouvrable visé à moins de 3 m permet d'interagir. Les portes automatiques
+s'ouvrent à l'approche. Échap libère le curseur ; cliquez dans la scène pour
+le recapturer. La scène n'est pas encore reliée au lancement du Sas 07 ni à
+ses réglages ou son système sonore ; le jeu principal reste en reconstruction.
 
 Le HUD affiche les objectifs. Après le passage de la décontamination vers le
 bunker, l'objectif principal devient « Aller au prochain niveau » et
