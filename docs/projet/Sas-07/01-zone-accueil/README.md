@@ -1,0 +1,15 @@
+# Zone 01 — monde Z-17 importé
+
+Cette zone contient les quatre fichiers de l'archive `z17_monde_depart.zip`.
+La visionneuse autonome `index.html` charge `z17_monde.glb` dans le même
+dossier. Les scripts Python sont les sources de génération fournies dans
+l'archive.
+
+Depuis la racine du dépôt, lancez `python -m http.server 8000`, puis ouvrez
+`http://localhost:8000/docs/projet/Sas-07/01-zone-accueil/`. Une connexion
+Internet est nécessaire pour charger Three.js depuis le CDN. Choisissez
+« Commencer » pour explorer le monde ou « Vue libre » pour l'observer.
+
+La visionneuse possède ses propres commandes et indications à l'écran. Elle
+n'est pas encore reliée au lancement du Sas 07, à son HUD ou à son système
+sonore ; le jeu principal reste en cours de reconstruction.
