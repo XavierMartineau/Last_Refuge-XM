@@ -1,0 +1,221 @@
+=====================================================================
+ ZONE 01 — SPAWN : PLAN DES ÉTAPES AVANT CONSTRUCTION 3D
+ Étape en cours : 1A — BASE DE DÉPART (sans véhicule, sans extérieur)
+ Statut : v1.4 — cotes du personnage à valider AVANT la construction 3D
+ v1.1 : ajout de la route post-apocalyptique ~1 350 m (garage -> portail/rampe)
+ v1.2 : cotes recalculées sur le personnage de référence (detenu-par-defaut.glb)
+        Personnage mesuré : 1,77 m de haut, 0,64 m de large (bras compris)
+        Règle : hauteur sous plafond = 2 × le personnage ; largeurs choisies
+        pour qu'il ait de l'espace pour bouger (pas 8×)
+ v1.3 : ajout de la section 0 (mesures détaillées du personnage)
+ v1.4 : image Q8 reçue -> disposition de la chambre, proposition 6,0 × 4,5 m
+=====================================================================
+
+Documents lus pour cette étape (et rien d'autre) :
+  - LISEZ-MOI-ZONES.md (ordre de lecture et chargement des scènes)
+  - zone-01_spawn/README.md
+  - PLAN-3D.md, section « Départ du joueur et accès depuis la rue »
+    + section « Modélisation et vérifications » (seulement ces parties)
+  - Images : 01-chambre (11), 02-petit-hangar (10), 04-batiment-exterieur (2)
+  Non ouvertes volontairement : 03, 05, 06 (véhicule), 07, 08, zones 02/02B/02C.
+
+
+---------------------------------------------------------------------
+ 0. MESURES DU PERSONNAGE (analysées dans detenu-par-defaut.glb)
+---------------------------------------------------------------------
+
+   Hauteur totale (pieds -> haut de la tête) .... 1,77 m
+   Hauteur des yeux ............................. 1,60 m
+   Hauteur des épaules .......................... 1,38 m
+   Largeur aux épaules .......................... 0,54 m
+   Largeur totale, bras le long du corps ........ 0,64 m
+   Profondeur (dos -> pointe du nez) ............ 0,37 m
+   Unité du fichier : mètres réels (1 unité = 1 m)
+
+   Cotes déduites pour l'étape 1A (à valider) :
+   Élément                     Cote          Rapport au personnage
+   -------------------------   -----------   ------------------------------
+   Plafond chambre + couloir   3,50 m        2 × sa hauteur (ta règle)
+   Chambre (intérieur)         6,0 × 4,5 m   proposé d'après l'image Q8
+                                             (5,0 × 4,0 trop étroit)
+   Lit (gabarit)               2,0 × 0,9 m   1,77 m + 0,23 m de marge
+   Couloir (largeur)           2,0 m         ~3 × sa largeur : 2 personnes
+                                             se croisent sans se toucher
+   Porte chambre (passage)     1,2 × 2,4 m   ~2 × sa largeur ; 0,63 m
+                                             au-dessus de la tête
+   Porte couloir -> garage     1,4 × 2,6 m   un peu plus large (équipement)
+   Garage                      20 × 14 × 7 m 7 m = 4 × sa hauteur, imposé
+                                             par le tank et la porte 8 × 6 m
+   Collision du joueur         rayon 0,32 m, hauteur 1,77 m
+   Caméra du joueur            1,60 m (hauteur de ses yeux)
+
+
+---------------------------------------------------------------------
+ A. DÉCOUPAGE COMPLET DE LA ZONE 01 (vue d'ensemble, une étape à la fois)
+---------------------------------------------------------------------
+
+  1A  Base de départ : chambre + couloir + petit hangar vide + coque
+      du bâtiment                                   <-- ON COMMENCE ICI
+  1B  Mobilier et détails de la chambre, du couloir et du hangar
+  1C  Véhicule blindé à chenilles (choix d'UN seul design, cotes, intérieur)
+  1D  Abords immédiats du bâtiment (cour, clôture, sortie du garage)
+  1E  ROUTE POST-APOCALYPTIQUE ~1 350 m
+      - Départ : devant la porte véhicules du garage
+      - Arrivée : entrée militaire protégée (portail, poste de garde,
+        éclairage, caméras) devant le début de la rampe couverte
+      - Tracé avec virages, collines à monter et à descendre, obstacles
+        à contourner (épaves, barricades, éboulis) — réponse Q9
+      - Vieille route abîmée : asphalte fissuré, nids-de-poule, flaques,
+        végétation, épaves de voitures brûlées sur les bas-côtés
+      - Toujours praticable par le véhicule : aucune coupure, aucun saut,
+        largeur libre ≥ 8 m sur tout le trajet (gabarit du plan)
+      - Réf. : dossier 05-route-exterieure (à ouvrir à cette étape)
+      - Potato PC : route découpée en tronçons, détails chargés selon la
+        distance, décor lointain simplifié
+  1F  Paysage post-apo lointain (ville détruite, épaves, avion écrasé)
+  1G  Rampe couverte 25 m × 8 m, pente 12 %, palier
+  1H  Ascenseur véhicules −3 m → −1 000 m (cabine 18 × 8 × 7 m)
+  1I  Transition vers la scène 02 hangar (sauvegarde de l'état)
+
+  Chaque étape = livrable séparé + ta validation avant la suivante.
+
+
+---------------------------------------------------------------------
+ B. ÉTAPE 1A — CE QUE JE VAIS CONSTRUIRE, DANS L'ORDRE
+---------------------------------------------------------------------
+
+ 1A.1  Repère et échelle
+       - Unité : 1 unité = 1 mètre réel (pas d'échelle ×2, voir question Q1).
+       - Origine : sol du hangar de départ = Y 0 m (altitude affichée = rue 0 m).
+       - Axe : la porte véhicules du hangar regarde vers le début de la
+         route post-apo de ~1 350 m (+Z), construite à l'étape 1E.
+       - Je réserve dès maintenant l'emprise de cette route dans le repère
+         pour que le bâtiment n'ait pas à être déplacé plus tard.
+
+ 1A.2  Maquette grise (sol, murs, plafonds, ouvertures) — dimensions proposées
+       a) CHAMBRE personnelle protégée
+          - Intérieur 6,0 × 4,5 m (proposé, voir Q8), hauteur 3,5 m (2 × 1,77 m)
+          - Murs béton, plafond béton avec gaines apparentes (réf. images)
+          - 1 porte blindée vers le couloir, passage 1,2 × 2,4 m
+       b) COULOIR chambre → hangar
+          - Longueur 10 m, largeur 2,0 m (≈ 3 × la largeur du perso), hauteur 3,5 m
+          - Bandes jaunes/noires au sol le long des murs (réf. vue-couloir-vers-garage)
+          - 1 porte au bout, côté hangar, passage 1,4 × 2,6 m
+       c) PETIT HANGAR (garage)
+          - Intérieur 20 × 14 m, hauteur libre 7 m (4 × le perso : imposé par
+            la porte véhicules 8 × 6 m et le futur tank)
+          - Porte véhicules vers la rue : passage 8 × 6 m
+            (même gabarit que la rampe 8 m et la hauteur libre 6 m du plan)
+          - Zone de stationnement du futur véhicule marquée au sol
+            (rectangle jaune ~ 9 × 5 m) — VIDE à cette étape
+          - Caniveaux de sol, marquages jaunes, poteaux de protection
+       d) COQUE EXTÉRIEURE du bâtiment
+          - Volume béton/acier englobant chambre + couloir + hangar
+          - Toit plat, sans détails extérieurs (ils viennent en 1D)
+          - Simple dalle de sol autour (pas de rue, pas de terrain)
+
+ 1A.3  Vérification des accès (avant tout détail)
+       - Chemin piéton continu : chambre → couloir → hangar → porte véhicules
+       - Aucune marche ni seuil bloquant, portes qui ne coupent pas les murs
+       - Collisions joueur (rayon 0,32 m, 1,77 m de haut, yeux à 1,60 m)
+       - Dégagement : un rectangle test de 9 × 5 × 4 m (gabarit véhicule)
+         doit passer de la place de stationnement à la porte sans toucher
+
+ 1A.4  Portes fonctionnelles (base seulement)
+       - Ouverture/fermeture animée, son discret, respect des réglages audio
+       - Porte véhicules : rideau ou battants (voir question Q4), fermée au départ
+       - Commandes : clavier, souris, manette
+
+ 1A.5  Matériaux de base (vrais matériaux, pas les images en texture)
+       - Béton coulé, béton peint, acier peint vert olive, acier brut,
+         peinture de sol jaune/noir, caoutchouc (tapis)
+       - Cartes couleur + normale + rugosité, procédurales ou fournies par toi
+       - Respect du réglage « Taille maximale des textures »
+         (512 / 1024 / 2048 / 4096 / originale)
+
+ 1A.6  Éclairage de base
+       - Chambre : lumière chaude (lampe de bureau, plafonnier grillagé)
+       - Couloir et hangar : néons industriels blanc froid
+       - Profil Potato PC : peu de lumières dynamiques, ombres limitées
+
+ 1A.7  Point d'apparition du joueur
+       - Joueur debout à côté du lit, regardant la porte de la chambre
+       - Objectif affiché : « Rejoindre le hangar » (provisoire)
+
+ 1A.8  Livraison
+       - 1 fichier HTML (Three.js) : scène jouable en vue joueur + mode viewer
+       - Export GLB de la maquette, PNG de vues, JSON des cotes et portes
+       - Vue de dessus légendée (plan) pour vérifier les cotes
+       - Lien viewer + .zip
+
+ HORS de l'étape 1A (rien de tout ça ne sera construit maintenant) :
+   véhicule, quad, mobilier détaillé, établis/outils, route de 1 350 m,
+   portail, poste de garde, ville, épaves, rampe, ascenseur,
+   transitions de scène.
+
+
+---------------------------------------------------------------------
+ C. QUESTIONS / CONTRADICTIONS À TRANCHER AVANT DE COMMENCER
+---------------------------------------------------------------------
+
+ RÉPONSES (10/12) :
+   Q1 oui : 1 unité = 1 m réel
+   Q2 cotes vérifiées sur le personnage fourni (1,77 m × 0,64 m) :
+      plafond chambre/couloir 3,5 m = 2 × le perso ; espace libre pour bouger
+   Q3 oui : plafond plat + gaines, porte blindée à volant
+   Q4 oui : rideau métallique blindé 8 × 6 m
+   Q5 oui : tout au rez-de-chaussée, en surface
+   Q6 oui : quad ignoré
+   Q7 je crée les textures/matériaux 3D (procéduraux, réglables en taille)
+   Q8 REÇUE (q8-chambre-mur-lit.png) — disposition retenue pour la chambre :
+      - mur du fond : lit en fer (tête contre le fond, le long du mur gauche),
+        malle-chevet + lampe cage, bureau 3 tiroirs centré avec étagère et
+        lampe, casier vert, patère, étagère métal à caisses
+      - mur droit : porte blindée à volant, côté entrée, bandes jaunes au sol
+      - plafond plat, tuyaux le long des angles, plafonnier + lampe grillagée,
+        grille d'aération en haut à gauche, grand tapis au centre
+      - largeur nécessaire au mur du fond : lit 0,95 + malle 0,55 + bureau 1,6
+        + casier 0,9 + patère 0,3 + étagère 1,0 + passages ≈ 5,8 m
+        -> PROPOSITION : chambre 6,0 × 4,5 m (au lieu de 5,0 × 4,0 m)
+   Q9 route 1E : virages, collines à monter/descendre, obstacles à contourner
+
+ Q1  ÉCHELLE : pour le hall Z-17 tu avais choisi une échelle ×2.
+     Le PLAN-3D donne des cotes en mètres réels (rampe 8 m, ascenseur 18 × 8 m).
+     -> Je propose 1 = 1 m réel pour la zone 01. OK ?
+
+ Q2  DIMENSIONS : le plan dit « dimensions et emplacement exacts à définir ».
+     -> Les cotes de 1A.2 (chambre 5 × 4, couloir 10 m, hangar 20 × 14 × 7)
+        te conviennent-elles ?
+
+ Q3  CHAMBRE : les images ne sont pas cohérentes entre elles.
+     - Plafond voûté type abri (vue-casiers-et-porte, vue-chambre-depuis-entree)
+       OU plafond plat avec gaines (vue-bureau-et-porte, vue-lit-et-bureau) ?
+     - Porte : blindée à volant (vue-casiers-et-porte) OU porte acier simple
+       à hublot (vue-chambre-vers-porte) ?
+     -> Je propose : plafond plat + gaines, porte blindée à volant.
+
+ Q4  PORTE VÉHICULES du hangar : les images montrent deux types.
+     - Rideau métallique (vue-garage-vers-porte-fermee, vue-depuis-route)
+     - Porte blindée à battants (vue-garage-vers-chambre)
+     -> Je propose : rideau métallique blindé 8 × 6 m. OK ?
+
+ Q5  BÂTIMENT : en surface (comme vue-depuis-route / vue-aerienne-depart)
+     avec la chambre au rez-de-chaussée, ou chambre semi-enterrée ?
+     -> Je propose : tout au rez-de-chaussée, en surface.
+
+ Q6  Le quad/buggy (vue-garage-vers-chambre) : à ignorer ? (je propose oui)
+
+ Q7  TEXTURES : tu fournis tes propres textures pour cette zone,
+     ou je crée des matériaux procéduraux en attendant ?
+
+ Q9  ROUTE 1 350 m (pour l'étape 1E, pas besoin de répondre tout de suite) :
+     tracé droit ou avec des virages ? plate ou avec du relief ?
+     obstacles à contourner ou à dégager (épaves, barricades) ?
+
+ Q8  Point de vue manquant (facultatif) : une vue de la chambre montrant
+     le mur opposé à la porte (côté lit/tête de lit) en entier m'aiderait.
+
+=====================================================================
+ Réponds simplement par « OK » ou par numéro (ex. « Q3 : porte simple »).
+ Je ne lance aucune construction 3D avant ta validation.
+=====================================================================
