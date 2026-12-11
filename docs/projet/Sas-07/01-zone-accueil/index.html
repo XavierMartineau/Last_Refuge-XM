@@ -12,7 +12,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../../menu-et-accueil/css/commun/reglages.css">
-    <link rel="stylesheet" href="./css/index.css?v=20261211d">
+    <link rel="stylesheet" href="./css/index.css?v=20261211e">
     <script type="importmap">
       {
         "imports": {
@@ -46,7 +46,10 @@
       <progress id="stamina-bar" max="15" value="15"></progress>
       <span id="stamina-value">15 s</span>
     </div>
-    <div id="interaction" hidden>Cliquer pour interagir</div>
+    <div id="interaction" hidden>
+      <span class="interaction-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="7"/><path d="M12 2.5v5M5 10h14"/></svg></span>
+      <span>Cliquer pour interagir</span>
+    </div>
     <div id="toast"><b id="tt"></b><span id="ts"></span></div>
     <button id="menu-button" type="button" aria-label="Réglages">☰</button>
     <div id="settings-host" hidden></div>

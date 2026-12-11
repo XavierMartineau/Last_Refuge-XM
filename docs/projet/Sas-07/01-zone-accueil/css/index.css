@@ -53,17 +53,14 @@ canvas {
   position: fixed;
   left: 50%;
   top: 50%;
-  width: 14px;
-  height: 14px;
-  margin: -7px 0 0 -7px;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #68cfff;
+  box-shadow: 0 0 0 1px rgba(0, 20, 35, 0.75), 0 0 8px rgba(77, 188, 255, 0.6);
   pointer-events: none;
   display: none;
-}
-#cross:before,
-#cross:after {
-  content: "";
-  position: absolute;
-  background: rgba(255, 255, 255, 0.75);
 }
 #player-status {
   position: fixed;
@@ -141,44 +138,42 @@ canvas {
   pointer-events: none;
 }
 #stamina progress { width: 100px; height: 7px; accent-color: #c9ad75; }
-#cross:before {
-  left: 6px;
-  top: 0;
-  width: 2px;
-  height: 14px;
-}
-#cross:after {
-  top: 6px;
-  left: 0;
-  height: 2px;
-}
 #interaction {
   position: fixed;
   left: 50%;
-  top: calc(50% + 32px);
+  top: calc(50% + 30px);
   transform: translateX(-50%);
   width: max-content;
   max-width: calc(100vw - 32px);
-  padding: 9px 14px 9px 30px;
-  border: 1px solid rgba(201, 173, 117, 0.55);
-  border-radius: 3px;
-  background: rgba(15, 17, 15, 0.95);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-  color: #f3efe4;
-  font: 600 12px/1.4 Inter, system-ui, sans-serif;
+  padding: 7px 16px 7px 7px;
+  border: 1px solid rgba(186, 218, 234, 0.18);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(28, 38, 45, 0.96), rgba(11, 17, 22, 0.96));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px rgba(255, 255, 255, 0.08);
+  color: #f1f6f8;
+  font: 600 13px/1.35 Inter, system-ui, sans-serif;
   letter-spacing: 0.02em;
-  text-align: center;
   pointer-events: none;
 }
-#interaction::before {
-  content: "";
-  position: absolute;
-  left: 13px;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  border: 1px solid #c9ad75;
-  transform: translateY(-50%) rotate(45deg);
+#interaction:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.interaction-icon {
+  display: grid;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid rgba(104, 207, 255, 0.24);
+  border-radius: 8px;
+  background: rgba(104, 207, 255, 0.08);
+  color: #8cdaff;
+}
+.interaction-icon svg {
+  width: 17px;
+  height: 17px;
 }
 /* Journal de mission : panneau discret, sans bloquer les clics dans la scène. */
 #quest {
