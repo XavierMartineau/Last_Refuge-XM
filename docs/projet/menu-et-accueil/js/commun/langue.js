@@ -330,6 +330,8 @@
     "EN PRÉPARATION": "IN PREPARATION",
     "JOUABLE": "PLAYABLE",
     "ACCÈS BÊTA": "BETA ACCESS",
+    "ACCÈS TEST BÊTA V1": "BETA TEST ACCESS V1",
+    "La fiche est facultative pour l’accès test bêta.": "The inmate record is optional for beta test access.",
     "Explorez la zone de départ Z-17 et rejoignez le sas de décontamination. Les zones suivantes sont en préparation.": "Explore the Z-17 starting area and reach the decontamination airlock. The following areas are in preparation.",
     "Les portes du pénitencier se sont ouvertes. Explorez les alentours et trouvez le sas de décontamination.": "The penitentiary gates have opened. Explore the surroundings and find the decontamination airlock.",
     "Quitter la partie": "Quit game",

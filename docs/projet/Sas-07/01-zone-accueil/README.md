@@ -57,6 +57,7 @@ halo, luminosité et distance sont appliqués en direct. La scène accepte aussi
 prend priorité au chargement ; une modification des réglages reprend ensuite
 la priorité. Les ombres et le test de performance ne sont pas disponibles ici.
 
-La zone de départ est accessible en bêta depuis le dossier SAS-07. L'ancien
+La zone de départ est accessible en test bêta V1 depuis le dossier SAS-07,
+sans obligation de terminer la fiche d'écrou. L'ancien
 lancement du Sas 07 reste en reconstruction et les zones suivantes ne sont pas
 encore disponibles.

@@ -25,6 +25,9 @@
     const playable = rooms.filter((r) => r.url).length;
     $("choix-count").textContent = `${rooms.length} DOSSIERS · ${playable} JOUABLE${playable > 1 ? "S" : ""}`;
     $("choix-warning").hidden = progress.characterDone;
+    $("choix-warning-text").textContent = rooms.some((r) => r.url && r.beta)
+      ? "La fiche est facultative pour l’accès test bêta."
+      : "Terminez l’étape 01 pour pouvoir choisir une salle.";
     $("er-list").innerHTML = [...rooms].sort(sorters[sortKey]).map((room) => `
       <button type="button" role="radio" class="er-item${room.url ? "" : " er-item--soon"}" data-id="${esc(room.id)}" aria-checked="${room.id === focusedId}">
         <span class="er-item__code">${esc(room.code)}</span>
@@ -34,7 +37,7 @@
           <span title="Nombre de salles">▦ ${room.rooms} salles</span>
           <span title="Durée estimée">◷ ${formatTime(room.minutes)}</span>
         </span>
-        <span class="er-item__status">${room.url ? (room.beta ? "ACCÈS BÊTA" : "JOUABLE") : "EN PRÉPARATION"}</span>
+        <span class="er-item__status">${room.url ? (room.beta ? "ACCÈS TEST BÊTA V1" : "JOUABLE") : "EN PRÉPARATION"}</span>
       </button>`).join("");
     renderDetail();
   }
@@ -45,7 +48,7 @@
     const chosen = Boolean(room.url && room.id === progress.roomId);
     let action;
     if (!room.url) action = `<div class="er-locked">🔒︎ Dossier en préparation — bientôt disponible</div>`;
-    else if (!progress.characterDone) action = `<div class="er-locked">🔒︎ Terminez votre fiche d’écrou pour choisir cette salle</div>`;
+    else if (!progress.characterDone && !room.beta) action = `<div class="er-locked">🔒︎ Terminez votre fiche d’écrou pour choisir cette salle</div>`;
     else action = `<button type="button" class="action-button action-button--primary er-choose" data-choose="${esc(room.id)}"><span>${chosen ? "Confirmer et revenir au plan" : "Choisir cette salle"}</span><span aria-hidden="true">▶</span></button>`;
     $("er-detail").innerHTML = `
       <header>
@@ -60,7 +63,7 @@
       </dl>
       <p class="er-detail__desc">${esc(room.description)}</p>
       <blockquote class="er-detail__story"><span>RAPPORT DE SITUATION</span>${esc(room.narration)}</blockquote>
-      <div class="er-detail__tags">${room.beta ? "<span>ACCÈS BÊTA</span>" : ""}${room.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+      <div class="er-detail__tags">${room.beta ? "<span>ACCÈS TEST BÊTA V1</span>" : ""}${room.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
       ${action}`;
   }
 

@@ -647,7 +647,7 @@ function onLoaded(gltf) {
     ov.style.cssText =
       "position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle,rgba(0,0,0,.35),rgba(0,0,0,.8));z-index:40;font-family:system-ui;color:#eee";
     ov.innerHTML =
-      '<div style="font:800 44px system-ui;letter-spacing:.08em;color:#f0c830">Z-17 - DÉPART</div><div style="opacity:.8">Lobby Gate 4 — devant le porte-coffre</div>';
+      '<div style="font:800 44px system-ui;letter-spacing:.08em;color:#f0c830">Z-17 - DÉPART</div><div>ACCÈS TEST BÊTA V1</div><div style="opacity:.8">Lobby Gate 4 — devant le porte-coffre</div>';
     const b = document.createElement("button");
     b.textContent = "▶  Commencer";
     b.style.cssText =
