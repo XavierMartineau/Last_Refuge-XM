@@ -1,7 +1,8 @@
 import * as THREE from "three";
-import { creerSuiviDecontamination } from "./quete.mjs";
+import { creerSuiviDecontamination } from "./quete.mjs?v=20261211a";
 import { creerEndurance } from "./endurance.mjs";
 import { creerSons } from "./sons.mjs";
+import { creerSauvegardes } from "./sauvegarde.mjs";
 import { buildCharacter, sanitize } from "../../../../assets/creation-personnage/personnage-base.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -647,20 +648,56 @@ function onLoaded(gltf) {
   );
   {
     const ov = document.createElement("div");
-    ov.style.cssText =
-      "position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle,rgba(0,0,0,.35),rgba(0,0,0,.8));z-index:40;font-family:system-ui;color:#eee";
+    ov.className = "save-overlay";
     ov.innerHTML =
-      '<div style="font:800 44px system-ui;letter-spacing:.08em;color:#f0c830">Z-17 - DÉPART</div><div>ACCÈS TEST BÊTA V1</div><div style="opacity:.8">Lobby Gate 4 — devant le porte-coffre</div>';
-    const b = document.createElement("button");
-    b.textContent = "▶  Commencer";
-    b.style.cssText =
-      "font:700 20px system-ui;padding:12px 34px;border-radius:8px;border:2px solid #f0c830;background:#1b1a14;color:#f0c830;cursor:pointer";
-    b.onclick = () => {
+      '<form class="save-card"><h1>Z-17 - DÉPART</h1><p>ACCÈS TEST BÊTA V1</p><p>Lobby Gate 4 — devant le porte-coffre</p><label for="save-name">Nom d’utilisateur</label><input id="save-name" maxlength="32" autocomplete="username" required><p class="save-note">Sauvegarde locale : toute personne connaissant ce nom peut y accéder.</p><p class="save-error" role="alert"></p><button class="save-start" type="submit">▶ Commencer</button><button class="save-reset" type="button" disabled>Réinitialiser la progression</button></form>';
+    const form = ov.querySelector("form");
+    const champ = ov.querySelector("input");
+    const erreur = ov.querySelector(".save-error");
+    const b = ov.querySelector(".save-start");
+    const reset = ov.querySelector(".save-reset");
+    const t = (texte) => window.LastRefugeLangue ? window.LastRefugeLangue.t(texte) : texte;
+    let sauvegarde = null;
+    function actualiserSauvegarde() {
+      erreur.textContent = "";
+      sauvegarde = null;
+      b.disabled = !champ.value.trim();
+      reset.disabled = true;
+      if (b.disabled) return;
+      try {
+        sauvegarde = creerSauvegardes(localStorage).lire(champ.value);
+        reset.disabled = !sauvegarde;
+        b.textContent = t(sauvegarde ? "▶ Continuer" : "▶ Commencer");
+      } catch (error) {
+        console.error("Impossible de lire la sauvegarde.", error);
+        erreur.textContent = t("Impossible de lire la sauvegarde locale.");
+        b.disabled = true;
+        reset.disabled = false;
+      }
+    }
+    champ.addEventListener("input", actualiserSauvegarde);
+    reset.addEventListener("click", () => {
+      if (!confirm(t("Supprimer définitivement la progression de cet utilisateur ?"))) return;
+      try {
+        creerSauvegardes(localStorage).supprimer(champ.value);
+        actualiserSauvegarde();
+      } catch (error) {
+        console.error("Impossible de supprimer la sauvegarde.", error);
+        erreur.textContent = t("Impossible de supprimer la sauvegarde locale.");
+      }
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      actualiserSauvegarde();
+      if (b.disabled) return;
+      utilisateurSauvegarde = champ.value.trim();
       ov.remove();
       sons.demarrer();
       startWalk("Spawn_Lobby");
-    };
-    ov.append(b);
+      if (sauvegarde) restaurerPartie(sauvegarde);
+      else enregistrerPartie();
+    });
+    actualiserSauvegarde();
     document.body.append(ov);
   }
 }
@@ -767,6 +804,7 @@ quitterPartie.type = "button";
 quitterPartie.className = "rg-btn";
 quitterPartie.textContent = window.LastRefugeLangue ? window.LastRefugeLangue.t("Quitter la partie") : "Quitter la partie";
 quitterPartie.addEventListener("click", () => {
+  enregistrerPartie();
   if (window.parent !== window) {
     window.parent.postMessage({ type: "lastrefuge-game-quit" }, window.location.origin);
   } else {
@@ -845,6 +883,80 @@ const interaction = document.getElementById("interaction");
 let near = [],
   nearT = 0;
 let marchePhase = 0;
+let utilisateurSauvegarde = "";
+let tempsSauvegarde = 0;
+let erreurSauvegardeSignalee = false;
+const typesPortesSauvegardees = new Set(["vault_door", "door", "gate_swing", "boom_barrier"]);
+function afficherQueteTerminee() {
+  document.getElementById("quest-complete").hidden = false;
+  document.getElementById("quest-main").textContent = "Aller au prochain niveau.";
+  document.getElementById("quest-optional").textContent = "Explorer le sous-sol.";
+}
+function enregistrerPartie() {
+  if (!utilisateurSauvegarde || !walking || !grounded || !suiviDecontamination) return;
+  const portes = [];
+  scene.traverse((o) => {
+    if (typesPortesSauvegardees.has(o.userData.interactive))
+      portes.push({ nom: o.name, ouverte: !!(o.userData.saveOpen ?? o.userData.open) });
+  });
+  try {
+    creerSauvegardes(localStorage).enregistrer(utilisateurSauvegarde, {
+      version: 1, position: pos.toArray(), yaw, pitch,
+      ...suiviDecontamination.etat(), portes
+    });
+    erreurSauvegardeSignalee = false;
+  } catch (error) {
+    console.error("Impossible d'enregistrer la partie.", error);
+    if (!erreurSauvegardeSignalee) {
+      toast("Sauvegarde impossible", "Vérifiez le stockage du navigateur.");
+      erreurSauvegardeSignalee = true;
+    }
+  }
+}
+function restaurerPartie(etat) {
+  for (const porte of etat.portes) {
+    const o = scene.getObjectByName(porte.nom);
+    if (!o || !typesPortesSauvegardees.has(o.userData.interactive)) continue;
+    const u = o.userData;
+    u.open = porte.ouverte;
+    u.saveOpen = porte.ouverte;
+    if (u.interactive === "vault_door") {
+      o.rotation.y = porte.ouverte ? u.swing || -1.6 : 0;
+      lob.bolts.forEach((b) => {
+        let parent = b.parent;
+        while (parent && parent !== o) parent = parent.parent;
+        if (!parent) return;
+        b.position.copy(b.userData.p0);
+        if (porte.ouverte) {
+          const d = b.userData.dir, c = b.userData.course;
+          b.position.add(new THREE.Vector3(-d[0] * c, -d[1] * c, 0));
+        }
+      });
+    } else if (u.interactive === "boom_barrier") {
+      o.rotation.z = porte.ouverte ? u.open_angle : 0;
+    } else {
+      const base = u._r0 ?? (u._r0 = o.rotation.y);
+      o.rotation.y = base + (porte.ouverte ? (u.interactive === "door" ? u.swing : -u.swing) : 0);
+    }
+  }
+  pos.fromArray(etat.position);
+  yaw = etat.yaw;
+  pitch = etat.pitch;
+  vy = 0;
+  grounded = true;
+  suiviDecontamination.restaurer(etat);
+  if (etat.terminee) afficherQueteTerminee();
+  for (const porte of doors) {
+    porte.update(pos, 0);
+    if (porte.target === 1) porte.update(pos, 0.55);
+  }
+  scene.updateMatrixWorld(true);
+  updateNear(pos, true);
+}
+addEventListener("pagehide", enregistrerPartie);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) enregistrerPartie();
+});
 const _s = new THREE.Sphere();
 function updateNear(P, force) {
   // Limiter les tests de collision aux maillages proches plutôt qu'à tout le monde.
@@ -1126,6 +1238,7 @@ function walkStep(dt) {
 function vault(door) {
   const u = door.userData;
   if (u.busy) return;
+  u.saveOpen = !u.open;
   sons.jouer("door");
   u.busy = true;
   const wheel = door.getObjectByName(u.wheel);
@@ -1254,6 +1367,7 @@ function interagir() {
   }
   if (u.interactive === "boom_barrier") {
     u.open = !u.open;
+    u.saveOpen = u.open;
     sons.jouer("door");
     tween(o.rotation, "z", u.open ? u.open_angle : 0, 1.2);
     toast("Barrière Gate 4", u.open ? "Levée" : "Baissée");
@@ -1261,6 +1375,7 @@ function interagir() {
   }
   if (u.interactive === "door" || u.interactive === "gate_swing") {
     u.open = !u.open;
+    u.saveOpen = u.open;
     sons.jouer("door");
     const base = u._r0 ?? (u._r0 = o.rotation.y);
     tween(
@@ -1435,10 +1550,12 @@ renderer.setAnimationLoop(() => {
     }
     // Seul le déplacement du joueur peut faire progresser la quête.
     if (suiviDecontamination && suiviDecontamination.avancer(pos)) {
-      document.getElementById("quest-complete").hidden = false;
-      document.getElementById("quest-main").textContent = "Aller au prochain niveau.";
-      document.getElementById("quest-optional").textContent = "Explorer le sous-sol.";
+      afficherQueteTerminee();
       toast("Quête terminée", "Décontamination franchie. Aller au prochain niveau.");
+    }
+    if ((tempsSauvegarde -= dt) <= 0) {
+      tempsSauvegarde = 2;
+      enregistrerPartie();
     }
   }
   if (walking) _P.copy(pos);

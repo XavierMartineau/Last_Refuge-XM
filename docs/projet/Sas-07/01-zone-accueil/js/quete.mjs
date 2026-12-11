@@ -9,6 +9,11 @@ export function creerSuiviDecontamination(porteVersBunker, porteVersLobby) {
 
   return {
     reinitialiserPassage() { dansZone = false; },
+    etat() { return { dansZone, terminee }; },
+    restaurer(etat) {
+      dansZone = etat.dansZone;
+      terminee = etat.terminee;
+    },
     avancer(position) {
       if (terminee) return false;
       // Projeter la position sur cet axe permet de fonctionner même si le bunker tourne.

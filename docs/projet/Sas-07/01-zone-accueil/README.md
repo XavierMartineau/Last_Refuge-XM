@@ -20,7 +20,15 @@ connexion Internet est nécessaire. Pour développer en local uniquement, lancez
 
 ## Jouer
 
-Choisissez « Commencer », puis utilisez WASD, les flèches ou les touches
+Saisissez un nom d'utilisateur, puis choisissez « Commencer » ou « Continuer ».
+La position au sol, les portes et la quête sont enregistrées automatiquement
+dans ce navigateur, séparément par nom. « Réinitialiser la progression » supprime
+la partie du nom saisi après confirmation, sans effacer les autres parties.
+Un nom ne constitue pas un compte sécurisé : toute personne qui le connaît sur
+ce navigateur peut ouvrir ou supprimer la partie. Les sauvegardes ne sont pas
+synchronisées entre appareils et disparaissent si les données du site sont effacées.
+
+Utilisez ensuite WASD, les flèches ou les touches
 réaffectées pour vous déplacer et la souris pour regarder. Maj permet de
 courir, Espace de sauter et Ctrl ou C de s'accroupir. V alterne entre les vues
 à la première et à la troisième personne. Visez une porte ou un

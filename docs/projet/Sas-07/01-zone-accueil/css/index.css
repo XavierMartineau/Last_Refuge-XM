@@ -24,6 +24,51 @@ body {
 canvas {
   display: block;
 }
+.save-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow: auto;
+  background: radial-gradient(circle, rgba(0, 0, 0, .55), rgba(0, 0, 0, .9));
+}
+.save-card {
+  display: grid;
+  gap: 12px;
+  width: min(440px, 100%);
+  padding: 28px;
+  border: 1px solid #6b5a3a;
+  background: #101411;
+  box-shadow: 0 20px 70px #000b;
+}
+.save-card h1 { margin: 0; color: var(--y); font-size: 30px; letter-spacing: .06em; }
+.save-card p { margin: 0; }
+.save-card label { margin-top: 8px; font-weight: 600; }
+.save-card input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #756d53;
+  border-radius: 4px;
+  color: var(--ink);
+  background: #080b09;
+  font: inherit;
+}
+.save-note { color: #b6b4a8; font-size: 12px; }
+.save-error { color: #ff9a94; font-size: 13px; }
+.save-card button {
+  padding: 12px;
+  border: 1px solid var(--y);
+  border-radius: 4px;
+  color: var(--y);
+  background: #1b1a14;
+  font: 600 15px Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+.save-card .save-reset { border-color: #bf4a4a; color: #ffaaa4; background: #321415; }
+.save-card button:disabled { opacity: .45; cursor: not-allowed; }
+.save-card :focus-visible { outline: 2px solid #5fd8ff; outline-offset: 3px; }
 #toast {
   position: fixed;
   left: 50%;
