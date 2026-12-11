@@ -63,7 +63,7 @@ test('le saut atteint environ 0,9 m, retombe et interdit le double saut', () => 
   assert.equal(w.grounded, true);
 });
 
-test('la détection est limitée à 1,5 m des yeux dans les deux vues et respecte les obstacles', () => {
+test('la détection atteint 1,5 m horizontalement dans les deux vues et respecte les obstacles', () => {
   class Vector {
     constructor(x, y, z) { this.x = x; this.y = y; this.z = z; }
     clone() { return new Vector(this.x, this.y, this.z); }
@@ -74,12 +74,13 @@ test('la détection est limitée à 1,5 m des yeux dans les deux vues et respect
   }
   const target = { visible: true, userData: { interactive: 'door' }, parent: null };
   let distance = 1.5;
+  let height = 0;
   let blocked = false;
   const context = {
     THREE: { Vector3: Vector },
     walking: true, crouch: false, pos: new Vector(0, 0, 0),
     mouse: { set() {} }, camera: { position: new Vector(0, 1.6, 0) }, near: [],
-    ray: { setFromCamera() {}, intersectObjects() { return [{ object: target, point: new Vector(0, 1.6, -distance) }]; } },
+    ray: { setFromCamera() {}, intersectObjects() { return [{ object: target, point: new Vector(0, 1.6 + height, -distance) }]; } },
     hitWall: () => blocked ? {} : null
   };
   vm.createContext(context);
@@ -88,9 +89,15 @@ test('la détection est limitée à 1,5 m des yeux dans les deux vues et respect
     context.camera.position.z = cameraDistance;
     distance = 1.5;
     assert.equal(context.objetVise(), target);
-    assert.equal(context.ray.far, 1.5 + cameraDistance);
+    assert.equal(context.ray.far, Math.hypot(1.5, 1.75) + cameraDistance);
     distance = 1.501;
     assert.equal(context.objetVise(), null);
+    distance = 1.49;
+    height = 1.5;
+    assert.equal(context.objetVise(), target);
+    height = 1.751;
+    assert.equal(context.objetVise(), null);
+    height = 0;
   }
   distance = 1;
   blocked = true;
