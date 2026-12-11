@@ -1183,6 +1183,7 @@ function vault(door) {
 }
 const ray = new THREE.Raycaster(),
   mouse = new THREE.Vector2();
+const PORTEE_INTERACTION = 1.5;
 const ouvrables = new Set(["vault_wheel", "vault_door", "keypad", "vault_mechanism", "boom_barrier", "door", "gate_swing"]);
 function objetVise() {
   // Le même rayon sert à l'indication et au clic : un mur bloque l'interaction.
@@ -1190,7 +1191,7 @@ function objetVise() {
   mouse.set(0, 0);
   ray.setFromCamera(mouse, camera);
   const yeux = new THREE.Vector3(pos.x, pos.y + (crouch ? 0.85 : 1.6), pos.z);
-  ray.far = 3 + camera.position.distanceTo(yeux);
+  ray.far = PORTEE_INTERACTION + camera.position.distanceTo(yeux);
   const hit = ray.intersectObjects(near, false).find((h) => {
     let p = h.object;
     while (p) {
@@ -1199,7 +1200,7 @@ function objetVise() {
     }
     return true;
   });
-  if (!hit || hit.point.distanceTo(yeux) > 3) return null;
+  if (!hit || hit.point.distanceTo(yeux) > PORTEE_INTERACTION) return null;
   const versObjet = hit.point.clone().sub(yeux);
   const distanceObjet = versObjet.length();
   const obstruction = hitWall(yeux, versObjet.normalize(), Math.max(0, distanceObjet - 0.01));

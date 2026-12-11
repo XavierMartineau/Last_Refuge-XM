@@ -24,7 +24,7 @@ Choisissez « Commencer », puis utilisez WASD, les flèches ou les touches
 réaffectées pour vous déplacer et la souris pour regarder. Maj permet de
 courir, Espace de sauter et Ctrl ou C de s'accroupir. V alterne entre les vues
 à la première et à la troisième personne. Visez une porte ou un
-objet à moins de 3 m et cliquez ou appuyez sur E pour interagir. Certaines
+objet à 1,5 m ou moins et cliquez ou appuyez sur E pour interagir. Certaines
 portes s'ouvrent automatiquement à l'approche. H ouvre l'inventaire et O le
 carnet. Échap ouvre les réglages ; cliquez sur la scène pour recapturer la
 souris. Les touches de ces actions peuvent être modifiées dans les réglages.

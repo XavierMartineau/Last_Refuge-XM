@@ -62,3 +62,37 @@ test('le saut atteint environ 0,9 m, retombe et interdit le double saut', () => 
   assert.equal(w.pos.y, 0);
   assert.equal(w.grounded, true);
 });
+
+test('la détection est limitée à 1,5 m des yeux dans les deux vues et respecte les obstacles', () => {
+  class Vector {
+    constructor(x, y, z) { this.x = x; this.y = y; this.z = z; }
+    clone() { return new Vector(this.x, this.y, this.z); }
+    sub(v) { this.x -= v.x; this.y -= v.y; this.z -= v.z; return this; }
+    length() { return Math.hypot(this.x, this.y, this.z); }
+    distanceTo(v) { return this.clone().sub(v).length(); }
+    normalize() { const n = this.length(); if (n) { this.x /= n; this.y /= n; this.z /= n; } return this; }
+  }
+  const target = { visible: true, userData: { interactive: 'door' }, parent: null };
+  let distance = 1.5;
+  let blocked = false;
+  const context = {
+    THREE: { Vector3: Vector },
+    walking: true, crouch: false, pos: new Vector(0, 0, 0),
+    mouse: { set() {} }, camera: { position: new Vector(0, 1.6, 0) }, near: [],
+    ray: { setFromCamera() {}, intersectObjects() { return [{ object: target, point: new Vector(0, 1.6, -distance) }]; } },
+    hitWall: () => blocked ? {} : null
+  };
+  vm.createContext(context);
+  vm.runInContext(source.slice(source.indexOf('const PORTEE_INTERACTION'), source.indexOf('let down;')), context);
+  for (const cameraDistance of [0, 3]) {
+    context.camera.position.z = cameraDistance;
+    distance = 1.5;
+    assert.equal(context.objetVise(), target);
+    assert.equal(context.ray.far, 1.5 + cameraDistance);
+    distance = 1.501;
+    assert.equal(context.objetVise(), null);
+  }
+  distance = 1;
+  blocked = true;
+  assert.equal(context.objetVise(), null);
+});
