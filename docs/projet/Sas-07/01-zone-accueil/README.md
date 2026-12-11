@@ -22,7 +22,8 @@ connexion Internet est nécessaire. Pour développer en local uniquement, lancez
 
 Choisissez « Commencer », puis utilisez WASD, les flèches ou les touches
 réaffectées pour vous déplacer et la souris pour regarder. Maj permet de
-courir, Espace de sauter et Ctrl ou C de s'accroupir. Visez une porte ou un
+courir, Espace de sauter et Ctrl ou C de s'accroupir. V alterne entre les vues
+à la première et à la troisième personne. Visez une porte ou un
 objet à moins de 3 m et cliquez ou appuyez sur E pour interagir. Certaines
 portes s'ouvrent automatiquement à l'approche. H ouvre l'inventaire et O le
 carnet. Échap ouvre les réglages ; cliquez sur la scène pour recapturer la
@@ -30,9 +31,10 @@ souris. Les touches de ces actions peuvent être modifiées dans les réglages.
 
 Une manette standard peut aussi être utilisée : sticks pour se déplacer et
 regarder, A pour interagir, B pour s'accroupir, L3 pour courir, X pour sauter,
-LB pour l'inventaire et RB pour le carnet. Le saut à la manette est attribué
+LB pour l'inventaire, RB pour le carnet et R3 pour changer de vue. Le saut à la manette est attribué
 à X et n'est pas encore réaffectable. Sur écran tactile, les boutons et le
-joystick apparaissent pour les déplacements et les actions ; glissez sur la
+joystick apparaissent pour les déplacements et les actions, dont le changement
+de vue ; glissez sur la
 scène pour regarder.
 
 Le HUD affiche le nom et le portrait provisoire du personnage enregistré,

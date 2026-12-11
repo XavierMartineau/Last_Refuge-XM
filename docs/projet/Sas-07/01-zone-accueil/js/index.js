@@ -733,6 +733,10 @@ const R = 0.25,
   keys = {};
 const endurance = creerEndurance();
 let reglages = window.LastRefugeReglages.load();
+let vueTroisieme = reglages.view !== "fp";
+const avatarJoueur = buildCharacter();
+avatarJoueur.visible = false;
+scene.add(avatarJoueur);
 const sons = creerSons(() => reglages);
 camera.fov = reglages.fov;
 camera.updateProjectionMatrix();
@@ -741,12 +745,12 @@ const settingsHost = document.getElementById("settings-host");
 const dialogue = document.getElementById("game-dialog");
 const interfaceOuverte = () => !settingsHost.hidden || dialogue.open;
 const optionsActives = new Set([
-  "lang", "fov", "graphicsPreset", "textureSize", "renderScale", "bloom", "brightness",
+  "lang", "fov", "view", "graphicsPreset", "textureSize", "renderScale", "bloom", "brightness",
   "viewDistance", "lowEnd", "master", "sfx", "sensitivity", "invertY",
   "padModel", "padLookX", "padLookY", "padInvertY", "padDeadL", "padDeadR",
   "kb_forward", "kb_back", "kb_left", "kb_right", "kb_turnLeft", "kb_turnRight",
-  "kb_sprint", "kb_jump", "kb_crouch", "kb_take", "kb_inventory", "kb_objectives",
-  "pb_interact", "pb_crouch", "pb_sprint", "pb_inventory", "pb_objectives"
+  "kb_sprint", "kb_jump", "kb_crouch", "kb_take", "kb_inventory", "kb_objectives", "kb_view",
+  "pb_interact", "pb_crouch", "pb_sprint", "pb_inventory", "pb_objectives", "pb_view"
 ]);
 const consoleReglages = window.LastRefugeReglages.mount(settingsHost, {
   context: "jeu",
@@ -811,7 +815,9 @@ const actionsManette = {};
 const actionsTactiles = {};
 const touche = (action) => !!actionsManette[action] || !!actionsTactiles[action] || (reglages["kb_" + action] || []).some((code) => keys[code]);
 addEventListener("lastrefuge-reglages", () => {
+  const vuePrecedente = reglages.view;
   reglages = window.LastRefugeReglages.load();
+  if (reglages.view !== vuePrecedente) vueTroisieme = reglages.view !== "fp";
   sons.actualiser();
   camera.fov = reglages.fov;
   camera.updateProjectionMatrix();
@@ -835,6 +841,7 @@ const cross = document.getElementById("cross");
 const interaction = document.getElementById("interaction");
 let near = [],
   nearT = 0;
+let marchePhase = 0;
 const _s = new THREE.Sphere();
 function updateNear(P, force) {
   // Limiter les tests de collision aux maillages proches plutôt qu'à tout le monde.
@@ -917,6 +924,11 @@ addEventListener("keydown", (e) => {
     e.preventDefault();
     return;
   }
+  if (walking && !e.repeat && (reglages.kb_view || []).includes(e.code)) {
+    changerVue();
+    e.preventDefault();
+    return;
+  }
   if (walking && !e.repeat && (reglages.kb_take || []).includes(e.code)) {
     interagir();
     e.preventDefault();
@@ -929,7 +941,11 @@ addEventListener("keydown", (e) => {
 function sauter() {
   if (!walking || !grounded || crouch) return;
   grounded = false;
-  vy = 2.8;
+  vy = 4.2;
+}
+function changerVue() {
+  vueTroisieme = !vueTroisieme;
+  toast(vueTroisieme ? "Vue 3e personne" : "Vue 1re personne", "");
 }
 addEventListener("keyup", (e) => {
   keys[e.code] = false;
@@ -991,7 +1007,7 @@ function walkStep(dt) {
   crouch = touche("crouch");
   const demandeSprint = touche("sprint");
   const peutCourir = !crouch && endurance.disponible(demandeSprint);
-  const sp = crouch ? 3.3 * 0.45 : peutCourir ? 3.3 * 1.5 : 3.3;
+  const sp = crouch ? 4.2 * 0.45 : peutCourir ? 4.2 * 1.5 : 4.2;
   const f =
       (touche("forward") ? 1 : 0) -
       (touche("back") ? 1 : 0),
@@ -1039,6 +1055,7 @@ function walkStep(dt) {
     if (h) pos.addScaledVector(_d, -(R - h.distance));
   }
   const distanceParcourue = Math.hypot(pos.x - avant.x, pos.z - avant.z);
+  marchePhase += distanceParcourue * 4.2;
   endurance.avancer(dt, peutCourir && distanceParcourue > 0.0001, demandeSprint);
   if (grounded) {
     distancePas += distanceParcourue;
@@ -1086,6 +1103,22 @@ function walkStep(dt) {
   const eye = crouch ? 0.85 : 1.6;
   camera.position.set(pos.x, pos.y + eye, pos.z);
   camera.quaternion.setFromEuler(new THREE.Euler(pitch, yaw, 0, "YXZ"));
+  avatarJoueur.position.copy(pos);
+  avatarJoueur.rotation.y = yaw + Math.PI;
+  avatarJoueur.userData.setWalk(marchePhase, grounded && distanceParcourue > 0.0001 ? 1 : 0);
+  avatarJoueur.userData.setCrouch(crouch ? 1 : 0);
+  avatarJoueur.userData.setPitch(-pitch * 0.7);
+  avatarJoueur.userData.update();
+  avatarJoueur.visible = false;
+  if (vueTroisieme) {
+    const origine = camera.position.clone();
+    const recul = new THREE.Vector3(0.45, 0.2, 3).applyQuaternion(camera.quaternion);
+    const distance = recul.length();
+    const obstacle = hitWall(origine, recul.clone().normalize(), distance);
+    const libre = obstacle ? Math.max(0, obstacle.distance - 0.15) : distance;
+    camera.position.addScaledVector(recul, libre / distance);
+    avatarJoueur.visible = libre > 0.75;
+  }
 }
 function vault(door) {
   const u = door.userData;
@@ -1151,12 +1184,13 @@ function vault(door) {
 const ray = new THREE.Raycaster(),
   mouse = new THREE.Vector2();
 const ouvrables = new Set(["vault_wheel", "vault_door", "keypad", "vault_mechanism", "boom_barrier", "door", "gate_swing"]);
-ray.far = 3;
 function objetVise() {
   // Le même rayon sert à l'indication et au clic : un mur bloque l'interaction.
   if (!walking) return null;
   mouse.set(0, 0);
   ray.setFromCamera(mouse, camera);
+  const yeux = new THREE.Vector3(pos.x, pos.y + (crouch ? 0.85 : 1.6), pos.z);
+  ray.far = 3 + camera.position.distanceTo(yeux);
   const hit = ray.intersectObjects(near, false).find((h) => {
     let p = h.object;
     while (p) {
@@ -1165,7 +1199,11 @@ function objetVise() {
     }
     return true;
   });
-  if (!hit) return null;
+  if (!hit || hit.point.distanceTo(yeux) > 3) return null;
+  const versObjet = hit.point.clone().sub(yeux);
+  const distanceObjet = versObjet.length();
+  const obstruction = hitWall(yeux, versObjet.normalize(), Math.max(0, distanceObjet - 0.01));
+  if (obstruction) return null;
   let o = hit.object;
   while (o && !o.userData.interactive && !o.userData.animated) o = o.parent;
   return o;
@@ -1281,6 +1319,7 @@ manette.attach({
     yaw -= rx * Math.abs(rx) * reglages.padLookX * 0.55 * dt;
     pitch = THREE.MathUtils.clamp(pitch - ry * Math.abs(ry) * reglages.padLookY * 0.45 * dt * (reglages.padInvertY ? -1 : 1), -1.45, 1.45);
     if (appui("interact", "A")) interagir();
+    if (appui("view", "R3")) changerVue();
     if (pressed(manette.BUTTONS.X)) sauter();
     if (appui("inventory", "LB")) ouvrirDialogue("inventory");
     if (appui("objectives", "RB")) ouvrirDialogue("objectives");
@@ -1331,6 +1370,7 @@ document.querySelectorAll("#touch-actions button").forEach((bouton) => {
     if (action === "sprint") { actionsTactiles.sprint = true; bouton.setPointerCapture(e.pointerId); }
     else if (action === "crouch") actionsTactiles.crouch = !actionsTactiles.crouch;
     else if (action === "jump") sauter();
+    else if (action === "view") changerVue();
     else if (action === "interact") interagir();
     else ouvrirDialogue(action);
   });
