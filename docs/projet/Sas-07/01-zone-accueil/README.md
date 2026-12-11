@@ -32,7 +32,7 @@ Utilisez ensuite WASD, les flèches ou les touches
 réaffectées pour vous déplacer et la souris pour regarder. Maj permet de
 courir, Espace de sauter et Ctrl ou C de s'accroupir. V alterne entre les vues
 à la première et à la troisième personne. Visez une porte ou un
-objet à 1,5 m ou moins à l'horizontale et cliquez ou appuyez sur E pour
+objet à 4 m ou moins à l'horizontale et cliquez ou appuyez sur E pour
 interagir. La différence de hauteur avec les yeux est limitée à 1,75 m. Certaines
 portes s'ouvrent automatiquement à l'approche. H ouvre l'inventaire et O le
 carnet. Échap ouvre les réglages ; cliquez sur la scène pour recapturer la

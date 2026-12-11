@@ -57,7 +57,7 @@ Les réglages d’accessibilité du site ne sont pas encore reliés à la scène
 
 Le HUD affiche le portrait provisoire et le nom enregistré du détenu, l'endurance et les objectifs.
 
-Les objets ouvrables sont activables jusqu'à **1,5 m à l'horizontale**, avec une différence de hauteur maximale de 1,75 m depuis les yeux. La scène ne comporte pas encore de collecte, d'arme ni de combat.
+Les objets ouvrables sont activables jusqu'à **4 m à l'horizontale**, avec une différence de hauteur maximale de 1,75 m depuis les yeux. La scène ne comporte pas encore de collecte, d'arme ni de combat.
 
 ## Ajouter une escape room
 

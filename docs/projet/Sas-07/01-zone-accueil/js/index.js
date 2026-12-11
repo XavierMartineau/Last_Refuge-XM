@@ -1299,7 +1299,7 @@ function vault(door) {
 }
 const ray = new THREE.Raycaster(),
   mouse = new THREE.Vector2();
-const PORTEE_INTERACTION = 1.5;
+const PORTEE_INTERACTION = 4;
 const HAUTEUR_INTERACTION = 1.75;
 const ouvrables = new Set(["vault_wheel", "vault_door", "keypad", "vault_mechanism", "boom_barrier", "door", "gate_swing"]);
 function objetVise() {

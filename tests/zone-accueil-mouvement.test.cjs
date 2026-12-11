@@ -63,7 +63,7 @@ test('le saut atteint environ 0,9 m, retombe et interdit le double saut', () => 
   assert.equal(w.grounded, true);
 });
 
-test('la détection atteint 1,5 m horizontalement dans les deux vues et respecte les obstacles', () => {
+test('la détection atteint 4 m horizontalement dans les deux vues et respecte les obstacles', () => {
   class Vector {
     constructor(x, y, z) { this.x = x; this.y = y; this.z = z; }
     clone() { return new Vector(this.x, this.y, this.z); }
@@ -73,7 +73,7 @@ test('la détection atteint 1,5 m horizontalement dans les deux vues et respecte
     normalize() { const n = this.length(); if (n) { this.x /= n; this.y /= n; this.z /= n; } return this; }
   }
   const target = { visible: true, userData: { interactive: 'door' }, parent: null };
-  let distance = 1.5;
+  let distance = 4;
   let height = 0;
   let blocked = false;
   const context = {
@@ -87,12 +87,12 @@ test('la détection atteint 1,5 m horizontalement dans les deux vues et respecte
   vm.runInContext(source.slice(source.indexOf('const PORTEE_INTERACTION'), source.indexOf('let down;')), context);
   for (const cameraDistance of [0, 3]) {
     context.camera.position.z = cameraDistance;
-    distance = 1.5;
+    distance = 4;
     assert.equal(context.objetVise(), target);
-    assert.equal(context.ray.far, Math.hypot(1.5, 1.75) + cameraDistance);
-    distance = 1.501;
+    assert.equal(context.ray.far, Math.hypot(4, 1.75) + cameraDistance);
+    distance = 4.001;
     assert.equal(context.objetVise(), null);
-    distance = 1.49;
+    distance = 3.99;
     height = 1.5;
     assert.equal(context.objetVise(), target);
     height = 1.751;
