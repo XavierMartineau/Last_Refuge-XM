@@ -755,6 +755,18 @@ const consoleReglages = window.LastRefugeReglages.mount(settingsHost, {
   rowFilter: (row) => row.id && optionsActives.has(row.id),
   onBack: fermerParametres
 });
+const quitterPartie = document.createElement("button");
+quitterPartie.type = "button";
+quitterPartie.className = "rg-btn";
+quitterPartie.textContent = window.LastRefugeLangue ? window.LastRefugeLangue.t("Quitter la partie") : "Quitter la partie";
+quitterPartie.addEventListener("click", () => {
+  if (window.parent !== window) {
+    window.parent.postMessage({ type: "lastrefuge-game-quit" }, window.location.origin);
+  } else {
+    window.location.href = "../../menu-et-accueil/html/info/info.html";
+  }
+});
+settingsHost.querySelector("footer").prepend(quitterPartie);
 function ouvrirParametres() {
   if (!walking || interfaceOuverte()) return;
   for (const key in keys) keys[key] = false;

@@ -34,7 +34,7 @@
           <span title="Nombre de salles">▦ ${room.rooms} salles</span>
           <span title="Durée estimée">◷ ${formatTime(room.minutes)}</span>
         </span>
-        <span class="er-item__status">${room.url ? "JOUABLE" : "EN PRÉPARATION"}</span>
+        <span class="er-item__status">${room.url ? (room.beta ? "ACCÈS BÊTA" : "JOUABLE") : "EN PRÉPARATION"}</span>
       </button>`).join("");
     renderDetail();
   }
@@ -60,7 +60,7 @@
       </dl>
       <p class="er-detail__desc">${esc(room.description)}</p>
       <blockquote class="er-detail__story"><span>RAPPORT DE SITUATION</span>${esc(room.narration)}</blockquote>
-      <div class="er-detail__tags">${room.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+      <div class="er-detail__tags">${room.beta ? "<span>ACCÈS BÊTA</span>" : ""}${room.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
       ${action}`;
   }
 

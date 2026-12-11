@@ -5,15 +5,16 @@ window.LAST_REFUGE_ESCAPE_ROOMS = [
   {
     id: "sas-07",
     code: "SAS 07",
-    name: "Bunker nord",
+    name: "SAS-07",
     sector: "Sous-sol du bloc C · Bunker de commandement",
     difficulty: 4,
     rooms: 3,
     minutes: [40, 60],
-    url: null,
+    url: "../../../Sas-07/01-zone-accueil/index.html",
+    beta: true,
     tags: ["3D", "Exploration"],
-    description: "Explorez la Gate 4, ouvrez le porte-coffre et descendez dans le bunker. Les zones suivantes sont en préparation.",
-    narration: "Les portes du pénitencier se sont ouvertes. Traversez le poste de contrôle de la Gate 4 et explorez le bunker souterrain."
+    description: "Explorez la zone de départ Z-17 et rejoignez le sas de décontamination. Les zones suivantes sont en préparation.",
+    narration: "Les portes du pénitencier se sont ouvertes. Explorez les alentours et trouvez le sas de décontamination."
   },
   {
     id: "bloc-c",
