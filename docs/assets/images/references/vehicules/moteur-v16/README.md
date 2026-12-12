@@ -120,11 +120,13 @@ véhicule : ce sont uniquement des repères de formes pour le jeu.
 
 ## Images
 
-Les images générales sont dans ce dossier ; les vues rapprochées et pièces
-démontées sont dans le [dossier turbos](turbos/). La
-[vue latérale corrigée](turbos/32-six-turbos-corrige.png) montre six turbos
-sur un côté. Les images précédentes illustrent souvent une ancienne version
-avec trois turbos par côté ; elles restent utiles pour les détails visuels.
+Les 13 nouvelles vues sont dans le [dossier des 13 vues](13-vues-a-valider/) :
+face, côtés, dessus, trois-quarts, arrière, dessous, détails, baie ouverte,
+génératrice et ambiance. Les vues précédentes validées sont dans le
+[dossier des nouvelles vues](nouvelles-vues-a-verifier/) ; les pièces
+démontées sont dans le [dossier turbos](turbos/). Certaines vues de détail
+montrent seulement une partie du moteur ou un turbo isolé : elles ne
+représentent pas l'ensemble des douze turbos.
 
 Ces images sont générées par IA et ne sont pas à l'échelle : les nombres de
 cylindres et de turbos, les proportions et les raccordements peuvent varier.
