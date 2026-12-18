@@ -43,15 +43,99 @@ Grand véhicule :
 13. [Dessous](06-vehicule-chenilles/serie-32-roues/13-grand-dessous.webp)
 14. [Rampe et petit camion](06-vehicule-chenilles/serie-32-roues/14-grand-rampe.webp)
 
-Petit camion : [avant](06-vehicule-chenilles/serie-32-roues/15-petit-avant.webp),
-[profil](06-vehicule-chenilles/serie-32-roues/16-petit-profil.webp),
-[arrière](06-vehicule-chenilles/serie-32-roues/17-petit-arriere.webp) et
-[vue conducteur](06-vehicule-chenilles/serie-32-roues/18-petit-conducteur.webp).
+### Petit véhicule d'exploration
 
-Ces images sont des concepts générés, pas des vues géométriquement cohérentes
-d'un même modèle. Même les gros
-plans ne prouvent pas le fonctionnement des suspensions ou de la direction :
-pour le nombre et la position des roues, le schéma ci-dessous fait référence.
+Concept actuel : véhicule blindé à quatre roues, une porte de cabine par côté,
+un grand coffre à outils latéral et une cage arrière ouverte. Le compartiment
+arrière est réservé au futur moteur, qui reste à définir. Les dimensions
+maximales retenues pour ce véhicule sont de 9,5 m de hauteur, 19 m de largeur
+et 50 m de longueur ; la masse envisagée est d'environ 150 tonnes. Ces valeurs
+et les accès restent à vérifier en 3D.
+
+- [Référence de blindage choisie](06-vehicule-chenilles/petit-crawler/reference-blindage-choisie.png) :
+  utiliser ses plaques, leur épaisseur et leur disposition pour toutes les
+  futures vues et sections. Les vues précédentes ne suivent pas toutes cette
+  référence et restent à reprendre.
+- [Archive des références du petit véhicule](06-vehicule-chenilles/petit-crawler-references.zip) :
+  images actuelles, y compris les propositions à vérifier.
+- Premières vues inspirées de cette référence :
+  [face](06-vehicule-chenilles/petit-crawler/exterieur/17-face-reference-blindage.webp),
+  [profil gauche](06-vehicule-chenilles/petit-crawler/exterieur/18-profil-gauche-reference-blindage.webp) et
+  [arrière à vérifier](06-vehicule-chenilles/petit-crawler/exterieur/19-arriere-reference-blindage-a-verifier.webp).
+  La cage tubulaire arrière n'est pas clairement reproduite sur cette dernière ;
+  les autres détails et la cohérence entre vues restent également à vérifier.
+- Vues complémentaires d'après la référence de blindage :
+  [arrière et cage](06-vehicule-chenilles/petit-crawler/exterieur/20-arriere-cage.webp),
+  [profil droit](06-vehicule-chenilles/petit-crawler/exterieur/21-profil-droit.webp),
+  [dessous](06-vehicule-chenilles/petit-crawler/exterieur/23-dessous.webp),
+  [trois quarts arrière](06-vehicule-chenilles/petit-crawler/exterieur/24-trois-quarts-arriere.webp) et
+  [dessus avec compartiment arrière](06-vehicule-chenilles/petit-crawler/exterieur/25-dessus-compartiment-arriere.webp).
+  Une [autre vue de dessus](06-vehicule-chenilles/petit-crawler/exterieur/22-dessus-ouverture-mal-placee.webp)
+  place incorrectement l'ouverture au centre du véhicule.
+- Nouveaux détails :
+  [suspension avant sans roue](06-vehicule-chenilles/petit-crawler/details/14-suspension-avant-sans-roue.webp),
+  [suspension arrière sans roue](06-vehicule-chenilles/petit-crawler/details/15-suspension-arriere-sans-roue-a-verifier.webp),
+  [calandre, phares et treuil](06-vehicule-chenilles/petit-crawler/details/16-calandre-phares-treuil.webp),
+  [roue isolée](06-vehicule-chenilles/petit-crawler/details/17-roue-isolee.webp) et
+  [coffre à outils ouvert](06-vehicule-chenilles/petit-crawler/details/18-coffre-outils-ouvert.webp).
+  La vue de suspension arrière montre une ouverture latérale incompatible avec
+  les côtés arrière fermés ; elle sert seulement de proposition mécanique.
+- Habitacle : [vue d'ensemble blindée](06-vehicule-chenilles/petit-crawler/interieur/07-cabine-blindee.webp)
+  et [variante similaire](06-vehicule-chenilles/petit-crawler/interieur/08-cabine-variante.webp).
+  Ces deux images montrent presque le même angle.
+
+L'objectif de 13 vues distinctes par section et composant reste à compléter ;
+ces images sont des propositions, pas des vues techniques validées.
+- Extérieur : [face](06-vehicule-chenilles/petit-crawler/exterieur/01-face.webp),
+  [arrière](06-vehicule-chenilles/petit-crawler/exterieur/02-arriere.webp),
+  [profil gauche](06-vehicule-chenilles/petit-crawler/exterieur/03-profil-gauche.webp),
+  [profil droit à vérifier](06-vehicule-chenilles/petit-crawler/exterieur/04-profil-droit-a-verifier.webp),
+  [avant trois quarts](06-vehicule-chenilles/petit-crawler/exterieur/05-avant-trois-quarts.webp),
+  [arrière trois quarts à vérifier](06-vehicule-chenilles/petit-crawler/exterieur/06-arriere-trois-quarts-a-verifier.webp),
+  [dessus](06-vehicule-chenilles/petit-crawler/exterieur/07-dessus.webp) et
+  [dessous](06-vehicule-chenilles/petit-crawler/exterieur/08-dessous.webp).
+- Propositions extérieures supplémentaires à vérifier :
+  [avant 1](06-vehicule-chenilles/petit-crawler/exterieur/09-proposition-avant-a-verifier.webp),
+  [arrière 1](06-vehicule-chenilles/petit-crawler/exterieur/10-proposition-arriere-a-verifier.webp),
+  [avant 2](06-vehicule-chenilles/petit-crawler/exterieur/11-proposition-avant-a-verifier.webp),
+  [arrière 2](06-vehicule-chenilles/petit-crawler/exterieur/12-proposition-arriere-a-verifier.webp) et
+  [surplomb](06-vehicule-chenilles/petit-crawler/exterieur/13-proposition-surplomb-a-verifier.webp).
+  Certaines montrent simultanément l'avant et l'arrière ou répètent un angle :
+  elles ne constituent pas cinq nouvelles vues techniques fiables.
+- [Proposition avec blindage renforcé](06-vehicule-chenilles/petit-crawler/exterieur/14-proposition-blindage-renforce.webp) :
+  vue avant trois quarts à valider avant de reprendre les autres vues.
+- [Proposition au blindage plus massif](06-vehicule-chenilles/petit-crawler/exterieur/15-proposition-blindage-massif.webp) :
+  nouvelle variante à valider.
+- [Proposition au blindage très massif](06-vehicule-chenilles/petit-crawler/exterieur/16-proposition-blindage-tres-massif.webp) :
+  variante supplémentaire à valider.
+- Détails : [calandre et treuil](06-vehicule-chenilles/petit-crawler/details/01-calandre-et-treuil.webp),
+  [roue avant](06-vehicule-chenilles/petit-crawler/details/02-roue-avant.webp),
+  [suspension avant](06-vehicule-chenilles/petit-crawler/details/03-suspension-avant.webp),
+  [suspension arrière](06-vehicule-chenilles/petit-crawler/details/04-suspension-arriere.webp),
+  [phares avant](06-vehicule-chenilles/petit-crawler/details/05-phares-avant.webp) et
+  [coffre à outils](06-vehicule-chenilles/petit-crawler/details/06-coffre-outils.webp).
+- Détails supplémentaires : [suspension avant sans roue](06-vehicule-chenilles/petit-crawler/details/07-suspension-avant-sans-roue.webp),
+  [suspension arrière sans roue](06-vehicule-chenilles/petit-crawler/details/08-suspension-arriere-sans-roue.webp),
+  [roue isolée](06-vehicule-chenilles/petit-crawler/details/09-roue-isolee.webp),
+  [frein et moyeu](06-vehicule-chenilles/petit-crawler/details/10-frein-et-moyeu.webp),
+  [éclairage avant](06-vehicule-chenilles/petit-crawler/details/11-eclairage-avant.webp),
+  [feux arrière](06-vehicule-chenilles/petit-crawler/details/12-feux-arriere.webp) et
+  [cage arrière](06-vehicule-chenilles/petit-crawler/details/13-cage-arriere.webp).
+- Intérieur : [cabine d'ensemble](06-vehicule-chenilles/petit-crawler/interieur/01-cabine-ensemble.webp),
+  [poste de conduite](06-vehicule-chenilles/petit-crawler/interieur/02-poste-conduite.webp),
+  [cabine côté passager](06-vehicule-chenilles/petit-crawler/interieur/03-cabine-angle-passager.webp),
+  [tableau de bord](06-vehicule-chenilles/petit-crawler/interieur/04-tableau-de-bord.webp),
+  [sièges et fond de cabine](06-vehicule-chenilles/petit-crawler/interieur/05-sieges-et-fond.webp) et
+  [porte conducteur](06-vehicule-chenilles/petit-crawler/interieur/06-porte-conducteur.webp).
+
+Ces images sont des concepts générés et ne forment pas un modèle géométriquement
+cohérent. Le profil droit ressemble au profil gauche et la vue arrière trois
+quarts ajoute un treuil à l'arrière : ces détails sont à corriger. Les mécanismes,
+dimensions, capacités et accès ne sont pas validés par les images.
+
+Pour le grand véhicule, le schéma ci-dessous fait référence au nombre et à la
+position des roues ; les images ne prouvent pas le fonctionnement des
+suspensions ou de la direction.
 
 ### Roues jumelées et petit camion
 
@@ -59,6 +143,9 @@ pour le nombre et la position des roues, le schéma ci-dessous fait référence.
 - [Détail d'un essieu à roues jumelées](06-vehicule-chenilles/concept-roues-jumelees-detail.png)
 - [Petit camion dans le compartiment](06-vehicule-chenilles/concept-petit-camion-interieur.png)
 - [Passage piéton vers le petit camion](06-vehicule-chenilles/concept-passage-interieur.png)
+
+Les images de compartiment, de passage et de rampe illustrent l'ancien petit
+camion : elles restent des références d'aménagement, pas du nouveau design.
 
 Le schéma fixe le nombre et la disposition des roues ; sur une vue de profil,
 les roues intérieures jumelées sont cachées derrière les roues extérieures.
@@ -78,10 +165,6 @@ interactions en jeu. Les illustrations ne garantissent pas encore ces passages.
 ### Vues supplémentaires des deux véhicules
 
 - Grand véhicule : [passage intérieur](06-vehicule-chenilles/vues-grand-et-petit/03-grand-passage.webp).
-- Petit camion : [avant](06-vehicule-chenilles/vues-grand-et-petit/05-petit-avant.webp),
-  [profil](06-vehicule-chenilles/vues-grand-et-petit/06-petit-profil.webp),
-  [arrière](06-vehicule-chenilles/vues-grand-et-petit/07-petit-arriere.webp),
-  [poste de conduite](06-vehicule-chenilles/vues-grand-et-petit/08-petit-conducteur.webp).
 
 Ces vues sont des propositions ; les proportions et accès restent à vérifier.
 
