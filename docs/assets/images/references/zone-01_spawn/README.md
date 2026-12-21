@@ -9,6 +9,7 @@
 | [05-route-exterieure](05-route-exterieure/) | Route et environnement extérieur |
 | [06-vehicule-chenilles](06-vehicule-chenilles/) | Véhicule blindé et poste de conduite |
 | [07-camion-remorque](07-camion-remorque/) | Tracteur blindé, remorque porte-voitures et références moteur |
+| [07-B-camion-remorque-arene](07-B-camion-remorque-arene/) | Hangar souterrain blindé et giga-ascenseur à véhicules |
 | [08-rampe-descente](08-rampe-descente/) | Rampe depuis la rue |
 | [09-ascenseur-vehicule](09-ascenseur-vehicule/) | Cabine et gaine de l'ascenseur |
 
