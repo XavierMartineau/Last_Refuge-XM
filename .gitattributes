@@ -1,3 +1,4 @@
 docs/assets/images/references/references-zones-01-02.zip filter=lfs diff=lfs merge=lfs -text
 *giga-avion-50-vues-a-valider.zip filter=lfs diff=lfs merge=lfs -text
 *moteur-v16-references*.zip filter=lfs diff=lfs merge=lfs -text
+docs/assets/images/references/zone-01_spawn/07-camion-remorque-complet.zip filter=lfs diff=lfs merge=lfs -text
