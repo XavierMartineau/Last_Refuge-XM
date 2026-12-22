@@ -53,7 +53,7 @@
     const canChooseRoom = progress.characterDone || rooms.some((r) => r.url && r.beta);
     setLocked(stepTwo, !canChooseRoom, "Terminez votre fiche d’écrou");
     stepTwo.classList.toggle("is-done", Boolean(room));
-    if (!canChooseRoom) badge(stepTwo, "🔒︎ VERROUILLÉE", "locked");
+    if (!canChooseRoom) badge(stepTwo, "VERROUILLÉE", "locked");
     else badge(stepTwo, room ? "<i></i> SALLE CHOISIE" : "<i></i> À CHOISIR", "active");
     $("room-summary").innerHTML = room ? summary(room) : "Aucune salle choisie.";
     $("choose-room-label").textContent = room ? "Changer de salle" : "Trouver ma salle d’évasion";
@@ -61,7 +61,7 @@
     // Étape 3 : barrée tant qu’aucune salle n’est choisie
     setLocked(stepThree, !room, !rooms.some((r) => r.url) ? "Aucune salle disponible pour le moment" : canChooseRoom ? "Choisissez une salle d’évasion" : "Étapes 1 et 2 requises");
     if (room) badge(stepThree, "<i></i> PRÊT AU LANCEMENT", "test");
-    else badge(stepThree, "🔒︎ VERROUILLÉE", "locked");
+    else badge(stepThree, "VERROUILLÉE", "locked");
     $("launch-summary").innerHTML = room ? summary(room) : "Aucune salle d’évasion sélectionnée.";
     const launch = $("launch-button");
     if (room) {

@@ -7,145 +7,56 @@
     <meta name="description" content="Choisissez votre plan d’évasion LAST REFUGE.">
     <title>Plan d’évasion | LAST REFUGE</title>
     <link rel="icon" type="image/svg+xml" href="../../../../assets/svg/favicon.svg">
-    <link rel="stylesheet" href="../../css/commun/site.css">
-    <link rel="stylesheet" href="../../css/mode/mode.css">
+    <link rel="stylesheet" href="../../css/commun/site.css?v=20261222">
+    <link rel="stylesheet" href="../../css/commun/ecran-titre.css?v=20261222b">
+    <link rel="stylesheet" href="../../css/mode/mode.css?v=20261222c">
     <script src="../../js/commun/langue.js?v=20261204i"></script>
     <script src="../../js/commun/preferences.js" defer></script>
     <script src="../../js/commun/reglages.js?v=20261204i" defer></script>
     <script src="../../js/commun/ambiance-menu.js" defer></script>
     <script src="../../js/commun/manette-menus.js?v=20261204d" defer></script>
     <script src="../../js/commun/content.js" data-page="mode" data-source="../../data/content.json" defer></script>
-    <script src="../../js/mode/mode.js" defer></script>
+    <script src="../../js/commun/cctv.js" defer></script>
+    <script src="../../js/mode/mode.js?v=20261222" defer></script>
   </head>
-  <body class="page-redesign page-mode" data-device-gate>
+  <body class="page-mode title-page" data-device-gate>
     <div class="device-notice"><div class="device-notice__panel">
       <p class="device-notice__brand">LAST REFUGE · XM</p>
       <h1>Écran trop petit<br><em>accès refusé.</em></h1>
       <p>Le terminal du pénitencier exige une tablette ou un ordinateur d’au moins 768 pixels de largeur.</p>
     </div></div>
     <a class="skip-link" href="#mode-content">Choisir un plan d’évasion</a>
-    <header class="site-header section-shell mode-header">
-      <a class="brand" href="../../../../../index.html" aria-label="LAST REFUGE, accueil">
-        <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 42 10v13c0 11-7 18-18 22C13 41 6 34 6 23V10Z"/><path class="brand__bars" d="M17 15v20M24 12v26M31 15v20M12 22h24"/><circle class="brand__light" cx="24" cy="7.5" r="2.2"/></svg>
-        <span class="brand__word">LAST<span> REFUGE</span><small class="brand__tag">PÉNITENCIER MILITAIRE · XM</small></span>
-      </a>
-      <div class="header-status"><i></i> ALERTE ÉVASION</div>
-    </header>
-    <main class="mode section-shell" id="mode-content">
-      <div class="mode-intro">
-        <div class="mode-intro__copy">
-          <p class="mode-kicker"><span aria-hidden="true"></span> POSTE DE GARDE <b>/</b> BLOC C</p>
-          <h1><span data-content="heading">Comment comptez-vous</span><br><em data-content="headingEmphasis">vous évader ?</em></h1>
-          <p class="mode-intro__description" data-content="intro">Les cellules sont ouvertes, les gardes ont disparu. Choisissez votre plan d’évasion avant que les infectés ne remplissent le bloc.</p>
-        </div>
-        <div class="mode-intro__stamp" aria-hidden="true">
-          <svg viewBox="0 0 100 100" fill="none">
-            <circle class="mode-intro__ring" cx="50" cy="50" r="45" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
-            <circle cx="50" cy="50" r="36" stroke="currentColor" stroke-width="3"/>
-            <path d="M50 26 31 59h38z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M50 38v11" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="54" r="2.4" fill="currentColor"/>
-            <circle class="mode-intro__signal" cx="80" cy="20" r="4" fill="#ff4a3a"/>
-          </svg>
-          <span>ORDRE N°07<br><b>ÉVASION AUTORISÉE</b></span>
-        </div>
+    <main class="title-screen mode-screen" id="mode-content">
+      <div class="title-screen__feed" aria-hidden="true">
+        <img class="cctv__feed" data-mode-feed src="../../../../assets/images/menu/cctv/cam04-tunnel-porte-blindee.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+        <span class="title-screen__grade"></span>
+        <span class="title-screen__siren"></span>
+        <span class="title-screen__grain"></span>
       </div>
-      <div class="bunker-strip" aria-hidden="true">
-        <img src="../../../../assets/svg/enceinte.svg" alt="">
-        <div class="bunker-strip__copy"><span>CARTE TACTIQUE / ENCEINTE</span><strong>FRANCHIR LE MUR</strong><small>RECONNAISSANCE · MIRADOR NORD</small></div>
-        <svg class="bunker-strip__radar" viewBox="0 0 80 80"><circle cx="40" cy="40" r="32"/><circle cx="40" cy="40" r="21"/><circle class="bunker-strip__echo" cx="40" cy="40" r="28"/><path d="M40 5v70M5 40h70"/><circle class="bunker-strip__blip" cx="56" cy="24" r="2"/><g class="bunker-strip__sweep"><path d="M40 40 62 18 51 41Z"/></g></svg>
-      </div>
-      <div class="mode-section-label"><span><b>01</b> / CHOIX DU PLAN</span><span>REGISTRE DES DÉTENUS <b>—</b> XM</span></div>
-      <div class="mode-grid">
-        <section class="mode-card mode-card--solo" aria-labelledby="solo-title">
-          <div class="mode-card__top"><span>DOSSIER <b>N°01</b> / ÉVASION</span><span class="mode-status"><i aria-hidden="true"></i> DISPONIBLE</span></div>
-          <div class="mode-card__art" aria-hidden="true">
-            <svg viewBox="0 0 560 250" preserveAspectRatio="xMidYMid slice" fill="none">
-              <defs>
-                <linearGradient id="solo-wall" x1="0" y1="0" x2="0" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#3b3833"/><stop offset="1" stop-color="#121110"/></linearGradient>
-                <radialGradient id="solo-lamp" cx="280" cy="0" r="220" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe7a6" stop-opacity=".35"/><stop offset="1" stop-color="#ffe7a6" stop-opacity="0"/></radialGradient>
-                <pattern id="solo-bars" width="20" height="250" patternUnits="userSpaceOnUse"><rect x="8" width="5" height="250" fill="#5d5a52"/></pattern>
-              </defs>
-              <rect width="560" height="250" fill="url(#solo-wall)"/>
-              <path d="M0 200h560v50H0z" fill="#161514"/>
-              <path d="M40 30h150v170H40zM370 30h150v170H370z" fill="#0b0a0a"/>
-              <g fill="#050505">
-                <g class="mode-art__infected" transform="translate(445 110)">
-                  <g class="mode-art__infected-body"><circle r="13"/><path d="M-18 16h34l8 40-6 34h-36l-6-34z"/><path d="m14 26 34 12 26-2v10l-30 2-32-10z"/></g>
-                </g>
-              </g>
-              <circle cx="440" cy="108" r="2" fill="#c6f24a"/><circle cx="450" cy="108" r="2" fill="#c6f24a"/>
-              <path d="M40 30h150v170H40zM370 30h150v170H370z" fill="url(#solo-bars)"/>
-              <path d="M40 30h150M40 110h150M370 30h150M370 110h150" stroke="#4d4a43" stroke-width="6"/>
-              <path d="M520 150h18l6-4 4 4-4 4 4 3-6 3h-22z" fill="#3e4a2a"/>
-              <text x="115" y="24" fill="#d7cfb8" fill-opacity=".6" font-family="Impact, sans-serif" font-size="16" text-anchor="middle" letter-spacing="3">C-07</text>
-              <text x="445" y="24" fill="#d7cfb8" fill-opacity=".6" font-family="Impact, sans-serif" font-size="16" text-anchor="middle" letter-spacing="3">C-08</text>
-              <path d="M250 0h60v10h-60z" fill="#22211f"/><rect width="560" height="250" fill="url(#solo-lamp)"/>
-              <g class="mode-art__survivor" fill="#0a0a09">
-                <circle cx="280" cy="128" r="13"/>
-                <path d="M262 146c2-6 9-9 18-9s16 3 18 9l8 34-8 4-6-14 2 30h-28l2-30-6 14-8-4z" fill="#b24f17"/>
-                <path d="m266 200-3 30h12l5-24 5 24h12l-4-30z" fill="#8f3f12"/>
-                <path d="M297 160l26-8 3 6-26 9z" fill="#2b2b2b"/>
-              </g>
-              <path d="M0 200h560" stroke="#e8b10a" stroke-width="3" stroke-dasharray="18 12"/>
-            </svg>
-            <span class="mode-card__art-label">BLOC C <b>/</b> COULOIR 07</span>
-            <span class="mode-card__art-index">01</span>
-          </div>
-          <div class="mode-card__body">
-            <div class="mode-card__heading">
-              <div><p class="mode-card__eyebrow">UN DÉTENU, UNE CHANCE</p><h2 id="solo-title" data-content="soloTitle">En solo</h2></div>
-              <span class="mode-card__symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3v18M12 3v18M17 3v18M3 8h18M3 16h18" stroke="currentColor" stroke-width="1.6"/></svg></span>
-            </div>
-            <p class="mode-card__description" data-content="soloText">Un détenu, une cellule, une seule chance. Préparez votre survivant et tentez l’évasion seul.</p>
-            <div class="mode-card__tags" aria-label="Préparation de l’évasion"><span>FICHE D’ÉCROU</span><span>ARMURERIE</span><span>SECTEURS</span></div>
-            <a class="mode-action" href="../info/info.html"><span data-content="soloAction">Préparer l’évasion</span><span class="mode-action__arrow" aria-hidden="true">▶</span></a>
-          </div>
-        </section>
-        <section class="mode-card mode-card--multi" aria-labelledby="multi-title">
-          <div class="mode-card__top"><span>DOSSIER <b>N°02</b> / MUTINERIE</span><span class="mode-status mode-status--future">À VENIR</span></div>
-          <div class="mode-card__art" aria-hidden="true">
-            <svg viewBox="0 0 560 250" preserveAspectRatio="xMidYMid slice" fill="none">
-              <defs>
-                <linearGradient id="multi-sky" x1="0" y1="0" x2="0" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#140d0c"/><stop offset=".7" stop-color="#5a2214"/><stop offset="1" stop-color="#2a1611"/></linearGradient>
-                <linearGradient id="multi-beam" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#fff1bd" stop-opacity=".4"/><stop offset="1" stop-color="#fff1bd" stop-opacity="0"/></linearGradient>
-                <pattern id="multi-fence" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H14M0 0V14" stroke="#9b978b" stroke-opacity=".3"/></pattern>
-              </defs>
-              <rect width="560" height="250" fill="url(#multi-sky)"/>
-              <g class="mode-art__outpost">
-                <path d="M440 170 452 70h36l12 100" fill="#181615"/>
-                <path d="M430 70h80V40h-80z" fill="#22201e"/><path d="M438 46h64v18h-64z" fill="#0b0a09"/>
-                <circle class="mode-art__beacon" cx="470" cy="34" r="4" fill="#ff3b2c"/>
-                <path d="M434 60 180 250h170z" fill="url(#multi-beam)"/>
-              </g>
-              <path d="M0 160h560v90H0z" fill="#1b1a18"/>
-              <rect y="120" width="560" height="60" fill="url(#multi-fence)"/>
-              <path d="M0 120h560" stroke="#8b877c" stroke-opacity=".5" stroke-width="2"/>
-              <path d="M40 116v66M180 116v66M320 116v66M520 116v66" stroke="#252321" stroke-width="5"/>
-              <path d="M0 112c10-8 20 8 30 0s20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0" stroke="#8e8a80" stroke-width="1.5"/>
-              <circle class="mode-art__radar" cx="140" cy="80" r="56" stroke="#9cc23a" stroke-opacity=".4" stroke-dasharray="3 7"/>
-              <g class="mode-art__survivor" fill="#0a0a09">
-                <circle cx="230" cy="168" r="11"/><path d="M218 181c2-4 6-6 12-6s10 2 12 6l5 23-5 3-4-9 1 17h-18l1-17-4 9-5-3z" fill="#b24f17"/><path d="M221 212l-2 26h8l3-17 4 17h8l-3-26z" fill="#2c3a22"/>
-                <circle cx="276" cy="164" r="12"/><path d="M263 178c2-5 7-7 13-7s11 2 13 7l6 25-6 3-4-10 1 18h-20l1-18-4 10-6-3z" fill="#4b5a2e"/><path d="M266 211l-3 27h9l4-19 4 19h9l-3-27z" fill="#2c3a22"/>
-              </g>
-              <g fill="#050505"><g transform="translate(90 190)" class="mode-art__infected mode-art__infected--distant"><g class="mode-art__infected-body"><circle r="7"/><path d="M-7 8h12l4 20-3 20h-5l-2-14-3 14h-5l-1-18-6 6-3-3 9-15z"/></g></g></g>
-            </svg>
-            <span class="mode-card__art-label">COUR DE PROMENADE <b>/</b> EN ATTENTE</span>
-            <span class="mode-card__art-index">02</span>
-          </div>
-          <div class="mode-card__body">
-            <div class="mode-card__heading">
-              <div><p class="mode-card__eyebrow">UNE MUTINERIE EN ÉQUIPE</p><h2 id="multi-title" data-content="multiTitle">Multijoueur</h2></div>
-              <span class="mode-card__symbol mode-card__symbol--locked" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v10H5zM12 14v3" stroke="currentColor" stroke-width="1.6"/></svg>
-              </span>
-            </div>
-            <p class="mode-card__description" data-content="multiText">Une évasion en équipe se prépare dans la cour. Le mode multijoueur n’est pas encore disponible.</p>
-            <div class="mode-card__tags"><span>RADIO</span><span>COOPÉRATION</span></div>
-            <button class="mode-action mode-action--disabled" type="button" disabled><span data-content="multiAction">Cellule verrouillée</span><span class="mode-action__arrow" aria-hidden="true">🔒︎</span></button>
-          </div>
-        </section>
-      </div>
-      <footer class="mode-footer"><span>LAST REFUGE <b>·</b> XM</span><span>FIN DE TRANSMISSION <b>///</b> RESTEZ DANS L’OMBRE</span><a class="footer-dev-link" href="../dev/dev.html">DEV MODE ↗</a><a href="../../../../../index.html">← RETOUR À L’ACCUEIL</a></footer>
+
+      <header class="title-screen__top mode-screen__top">
+        <a class="title-screen__back" href="../../../../../index.html">← RETOUR À L’ACCUEIL</a>
+      </header>
+
+      <section class="title-screen__menu mode-screen__menu" aria-labelledby="mode-title">
+        <h1 id="mode-title" class="mode-screen__title"><span data-content="heading">Comment comptez-vous</span> <em data-content="headingEmphasis">vous évader ?</em></h1>
+        <p class="title-screen__tagline mode-screen__intro" data-content="intro">Les cellules sont ouvertes, les gardes ont disparu. Choisissez votre plan d’évasion avant que les infectés ne remplissent le bloc.</p>
+        <nav class="title-menu mode-menu" aria-label="Plans d’évasion">
+          <a class="title-menu__item mode-menu__item" href="../info/info.html" data-feed="../../../../assets/images/menu/cctv/cam04-tunnel-porte-blindee.webp" data-label="CAM 04 · TUNNEL / PORTE BLINDÉE">
+            <span class="mode-menu__label" data-content="soloTitle">En solo</span>
+            <span class="mode-menu__desc" data-content="soloText">Un détenu, une cellule, une seule chance. Préparez votre survivant et tentez l’évasion seul.</span>
+          </a>
+          <button class="title-menu__item mode-menu__item is-locked" type="button" aria-disabled="true" data-feed="../../../../assets/images/menu/cctv/cam09-poste-exterieur.webp" data-label="CAM 09 · POSTE DE GARDE / PORTE FORTIFIÉE">
+            <span class="mode-menu__label"><span data-content="multiTitle">Multijoueur</span> <small class="mode-menu__lock">À VENIR</small></span>
+            <span class="mode-menu__desc" data-content="multiText">Une évasion en équipe se prépare dans la cour. Le mode multijoueur n’est pas encore disponible.</span>
+          </button>
+        </nav>
+      </section>
+
+      <footer class="title-screen__bottom">
+        <a class="title-screen__dev" href="../dev/dev.html">DEV MODE</a>
+        <p class="title-screen__osd" aria-live="off"><span class="title-screen__rec">REC</span> <span data-mode-label>CAM 04 · TUNNEL / PORTE BLINDÉE</span> <time data-cctv-clock>--</time></p>
+      </footer>
     </main>
   </body>
 </html>

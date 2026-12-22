@@ -33,7 +33,7 @@ body.page-options { overflow: hidden; }
   place-items: center;
   border: 2px solid rgba(232, 222, 192, .35);
   color: var(--text);
-  background: #151513;
+  background: #141711;
   cursor: pointer;
   font-size: 22px;
   line-height: 1;
@@ -44,6 +44,6 @@ body.page-options { overflow: hidden; }
 .page-options .options-close:hover,
 .page-options .options-close:focus-visible {
   border-color: var(--alarm-light);
-  color: #fff;
+  color: #fcfff6;
   background: var(--alarm);
 }

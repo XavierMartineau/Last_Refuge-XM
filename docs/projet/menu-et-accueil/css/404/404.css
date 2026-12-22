@@ -47,7 +47,7 @@
   display: block;
   width: 200px;
   height: 200px;
-  filter: drop-shadow(6px 6px 0 rgba(0, 0, 0, .5));
+  filter: drop-shadow(6px 6px 0 rgba(0, 2, 0, .5));
 }
 
 .page-not-found .not-found__seal .stamp {

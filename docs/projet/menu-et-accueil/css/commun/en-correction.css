@@ -9,8 +9,8 @@
   place-items: center;
   padding: 24px;
   box-sizing: border-box;
-  background: radial-gradient(ellipse at center, #1d2419, #080b08 72%);
-  color: #e4e1cf;
+  background: radial-gradient(ellipse at center, #1d2419, #090c06 72%);
+  color: #dee4d8;
   font: 16px/1.55 "Special Elite", "Courier New", monospace;
   text-align: center;
 }
@@ -20,7 +20,7 @@
   padding: 30px 28px 26px;
   border: 1px solid #6b5a3a;
   border-top: 8px solid transparent;
-  border-image: repeating-linear-gradient(135deg, #b48a22 0 10px, #15171a 10px 20px) 8 0 0 0;
+  border-image: repeating-linear-gradient(135deg, #b48a22 0 10px, #161913 10px 20px) 8 0 0 0;
   background: #0a0c0af2;
   box-shadow: 0 20px 70px #000b;
 }
@@ -40,12 +40,12 @@
 .en-correction__back {
   display: inline-block;
   padding: 10px 22px;
-  border: 1px solid #4a4536;
-  background: linear-gradient(180deg, #2b2d28, #171814);
-  color: #e6e0c8;
+  border: 1px solid #43493d;
+  background: linear-gradient(180deg, #2a3024, #161913);
+  color: #dee4d8;
   font: 600 16px "Barlow Condensed", "Arial Narrow", sans-serif;
   letter-spacing: 0.1em;
   text-decoration: none;
   text-transform: uppercase;
 }
-.en-correction__back:hover, .en-correction__back:focus-visible { border-color: #c4281c; color: #fff; }
+.en-correction__back:hover, .en-correction__back:focus-visible { border-color: #c4281c; color: #fcfff6; }

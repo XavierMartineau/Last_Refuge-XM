@@ -14,6 +14,9 @@ connexion Internet est nécessaire. Pour développer en local uniquement, lancez
 - `js/index.js` : scène, déplacements, collisions, interactions et réglages.
 - `js/quete.mjs`, `js/endurance.mjs`, `js/sons.mjs` : quête, sprint et sons.
 - `modeles/z17_monde.glb` : monde importé.
+- `three-mesh-bvh` (jsDelivr, déclaré dans l'importmap de `index.html`) :
+  accélère les rayons de collision et de visée. Les BVH et les shaders sont
+  préparés pendant l'écran de chargement pour éviter une saccade au départ.
 - `generateurs/` : scripts Python fournis dans l'archive. Ils ne sont pas
   nécessaires pour jouer et leurs dépendances de génération, dont `build.py`,
   ne sont pas incluses dans l'archive.

@@ -11,6 +11,13 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from "three-mesh-bvh";
+
+// Les collisions lancent une quinzaine de rayons par image : un BVH par maillage
+// évite de tester chaque triangle. Sans BVH calculé, le rayon d'origine est utilisé.
+THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
+THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
+THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 const PERF =
   /perf=1/.test(location.search) ||
@@ -429,11 +436,11 @@ class AutoDoor {
         this.k < 0.5
           ? 2 * this.k * this.k
           : 1 - Math.pow(-2 * this.k + 2, 2) / 2;
-      this.leaves.forEach((l) =>
-        l.position
-          .copy(l.userData.p0)
-          .add(new THREE.Vector3(...l.userData.slide).multiplyScalar(e)),
-      );
+      this.leaves.forEach((l) => {
+        const u = l.userData;
+        u.slideV ??= new THREE.Vector3(...u.slide);
+        l.position.copy(u.p0).addScaledVector(u.slideV, e);
+      });
     }
   }
 }
@@ -522,7 +529,10 @@ function onLoaded(gltf) {
       fx.lights[o.name] = o;
       if (o.isPointLight) pool.point.push(o);
       if (o.isSpotLight) pool.spot.push(o);
-      if (o.isDirectionalLight) lob.suns.push(o);
+      if (o.isDirectionalLight) {
+        o.userData.intensite0 = o.intensity;
+        lob.suns.push(o);
+      }
     }
     if (o.isMesh && o.material.name === "Ciel_Orage") {
       o.material.fog = false;
@@ -626,10 +636,25 @@ function onLoaded(gltf) {
       }),
     ),
   );
-  setTimeout(() => {
-    appliquerGraphismes(GFX);
-    appliquerReglagesGraphiques(true);
-  }, 0);
+  // Préparer tout ce qui provoquerait une saccade à la première image pendant
+  // que l'écran de chargement est encore affiché : BVH des collisions, profil
+  // graphique (qui modifie les matériaux), sélection des lumières, puis
+  // compilation des shaders avec la configuration finale.
+  const debutPreparation = performance.now();
+  for (const m of colliders) if (!m.geometry.boundsTree) m.geometry.computeBoundsTree();
+  appliquerGraphismes(GFX);
+  appliquerReglagesGraphiques(true);
+  updatePool();
+  lmsg.textContent = "Préparation du rendu…";
+  renderer
+    .compileAsync(scene, camera)
+    .catch((error) => console.warn("Précompilation des shaders impossible :", error))
+    .finally(() => {
+      console.info(`Zone 01 prête en ${Math.round(performance.now() - debutPreparation)} ms après le chargement du modèle.`);
+      afficherAccueil();
+    });
+}
+function afficherAccueil() {
   document.getElementById("load").remove();
   if (DANS_NIVEAU_SUIVANT) {
     toast(NIVEAU_SUIVANT.nom || "Niveau suivant", "Bienvenue");
@@ -958,17 +983,20 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) enregistrerPartie();
 });
 const _s = new THREE.Sphere();
-function updateNear(P, force) {
+function updateNear(P, force, dt = 1 / 60) {
   // Limiter les tests de collision aux maillages proches plutôt qu'à tout le monde.
-  if (!force && (nearT -= 1 / 60) > 0) return;
+  // Le délai suit le temps réel, pas le nombre d'images (identique à 30 ou 144 Hz).
+  if (!force && (nearT -= dt) > 0) return;
   nearT = 0.15;
   near = colliders.filter((m) => {
     _s.copy(m.geometry.boundingSphere).applyMatrix4(m.matrixWorld);
     return _s.center.distanceTo(P) < _s.radius + 7;
   });
 }
+const _solOrigine = new THREE.Vector3(),
+  _solBas = new THREE.Vector3(0, -1, 0);
 function floorAt(x, y, z, maxDown, list) {
-  rc.set(new THREE.Vector3(x, y, z), new THREE.Vector3(0, -1, 0));
+  rc.set(_solOrigine.set(x, y, z), _solBas);
   rc.far = maxDown;
   const h = rc.intersectObjects(list || near, false)[0];
   return h ? h.point.y : null;
@@ -1117,7 +1145,7 @@ function hitWall(o, dir, far) {
   return rc.intersectObjects(near, false)[0];
 }
 function walkStep(dt) {
-  updateNear(pos);
+  updateNear(pos, false, dt);
   yaw += ((touche("turnLeft") ? 1 : 0) - (touche("turnRight") ? 1 : 0)) * 1.8 * dt;
   crouch = touche("crouch");
   const demandeSprint = touche("sprint");
@@ -1179,8 +1207,13 @@ function walkStep(dt) {
       sons.jouer("step");
     }
   }
-  document.getElementById("stamina-bar").value = endurance.etat.restant;
-  document.getElementById("stamina-value").textContent = Math.ceil(endurance.etat.restant) + " s";
+  // N'écrire dans le DOM que si l'affichage change (évite un recalcul de style par image).
+  const barreEndurance = document.getElementById("stamina-bar");
+  const texteEndurance = document.getElementById("stamina-value");
+  const restantArrondi = Math.round(endurance.etat.restant * 20) / 20;
+  if (barreEndurance.value !== restantArrondi) barreEndurance.value = restantArrondi;
+  const secondesEndurance = Math.ceil(endurance.etat.restant) + " s";
+  if (texteEndurance.textContent !== secondesEndurance) texteEndurance.textContent = secondesEndurance;
   if (vy > 0) {
     _o.set(pos.x, pos.y + 1.6, pos.z);
     _d.set(0, 1, 0);
@@ -1520,14 +1553,22 @@ function updatePool() {
 const clock = new THREE.Clock();
 const _P = new THREE.Vector3();
 let interactionTimer = 0;
+let renduPauseRequis = true;
+addEventListener("lastrefuge-reglages", () => (renduPauseRequis = true));
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.05),
     t = clock.elapsedTime;
   if (document.hidden) return;
   if (interfaceOuverte()) {
-    composer.render();
+    // Le monde est figé pendant les menus : une seule image suffit, puis une
+    // nouvelle seulement si un réglage ou la taille de la fenêtre change.
+    if (renduPauseRequis) {
+      renduPauseRequis = false;
+      composer.render();
+    }
     return;
   }
+  renduPauseRequis = true;
   for (let i = anims.length - 1; i >= 0; i--) {
     const a = anims[i];
     a.t += dt;
@@ -1585,7 +1626,9 @@ renderer.setAnimationLoop(() => {
       hemi.intensity = E.hemi;
       renderer.toneMappingExposure = E.exp * reglages.brightness / 100;
       lob.sky.forEach((o) => (o.visible = !under));
-      lob.suns.forEach((l) => (l.visible = !under));
+      // Masquer une lumière change le nombre de lumières et recompile les
+      // 115 matériaux (saccade à l'entrée du bunker) : on l'éteint plutôt.
+      lob.suns.forEach((l) => (l.intensity = under ? 0 : l.userData.intensite0));
     }
   }
   lob.beacons.forEach((b) => (b.rotation.y = t * 4));
@@ -1602,12 +1645,11 @@ renderer.setAnimationLoop(() => {
   fx.spin.forEach(
     (o) => (o.rotation.y += dt * (o.userData.speed || 0.2)),
   );
-  fx.fan.forEach((o) =>
-    o.rotateOnAxis(
-      new THREE.Vector3(...o.userData.axis),
-      dt * (o.userData.speed || 3),
-    ),
-  );
+  fx.fan.forEach((o) => {
+    const u = o.userData;
+    u.axeV ??= new THREE.Vector3(...u.axis);
+    o.rotateOnAxis(u.axeV, dt * (u.speed || 3));
+  });
   const fl = Math.random();
   fx.sparks.forEach((o) => (o.visible = fl > 0.45));
   const ls = fx.lights.Point_Etincelles;
@@ -1682,4 +1724,5 @@ addEventListener("resize", () => {
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
   composer.setSize(innerWidth, innerHeight);
+  renduPauseRequis = true;
 });

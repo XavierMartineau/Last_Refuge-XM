@@ -1,0 +1,528 @@
+/* ==========================================================================
+   Écran-titre commun (portail, choix du mode…) — jeu d'horreur réaliste.
+   Une image plein écran (caméras du pénitencier, en rotation), le logo,
+   trois commandes en grand texte et une seule ligne d'information.
+   Volontairement sobre : pas de badges, de libellés techniques ni de cadres.
+   ========================================================================== */
+.title-page {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #050606;
+}
+
+.title-screen {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  grid-template-rows: auto 1fr auto;
+  padding: 0 clamp(28px, 6vw, 96px);
+  isolation: isolate;
+}
+
+/* ---------- image de fond ---------- */
+.title-screen__feed {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background: #050606;
+}
+
+.title-screen__feed .cctv__feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.7) contrast(1.08) brightness(.62);
+  transform-origin: 65% 50%;
+  transition: opacity 160ms linear;
+}
+
+:root[data-motion="full"] .title-screen__feed .cctv__feed {
+  animation: plan-lent 26s ease-in-out infinite alternate;
+}
+
+/* coupure entre deux caméras */
+.title-screen.is-switching .cctv__feed { opacity: 0; }
+
+/* lisibilité : obscurité à gauche et en bas, comme un plan de cinéma */
+.title-screen__feed::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 6, 6, .94) 0%, rgba(5, 6, 6, .78) 30%, rgba(5, 6, 6, .25) 62%, rgba(5, 6, 6, .1) 100%),
+    linear-gradient(0deg, rgba(5, 6, 6, .85) 0%, transparent 28%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0, 0, 0, .55) 100%);
+  content: "";
+}
+
+.title-screen__grain {
+  position: absolute;
+  z-index: 1;
+  inset: -60px;
+  background-image: var(--grain);
+  background-size: 160px 160px;
+  opacity: .35;
+  pointer-events: none;
+}
+
+:root[data-motion="full"] .title-screen__grain { animation: grain-film .6s steps(5) infinite; }
+
+/* ---------- haut ---------- */
+.title-screen__top {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 28px;
+}
+
+/* ---------- menu ---------- */
+.title-screen__menu {
+  align-self: center;
+  max-width: 560px;
+  padding: 40px 0;
+}
+
+.title-screen__mark {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 18px;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  opacity: .85;
+}
+
+.title-screen__mark .brand__bars { stroke: var(--hazard-light); }
+
+.title-screen__logo {
+  margin: 0;
+  color: #f3f0e8;
+  font-family: var(--font-stencil);
+  font-size: clamp(56px, 7.2vw, 104px);
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: .9;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, .8);
+  text-transform: uppercase;
+}
+
+.title-screen__sub {
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .3em;
+}
+
+.title-screen__tagline {
+  margin: 30px 0 46px;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.title-menu {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.title-menu__item {
+  position: relative;
+  display: inline-block;
+  padding: 8px 0 8px 22px;
+  border: 0;
+  color: #bdb9ad;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-stencil);
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 700;
+  letter-spacing: .05em;
+  line-height: 1.1;
+  text-decoration: none;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .9);
+  text-transform: uppercase;
+  transition: color 160ms ease, transform 200ms cubic-bezier(.2, .8, .2, 1);
+}
+
+/* repère rouge : apparaît au survol et au focus */
+.title-menu__item::before {
+  position: absolute;
+  top: 14%;
+  bottom: 14%;
+  left: 0;
+  width: 5px;
+  background: var(--hazard-light);
+  content: "";
+  transform: scaleY(0);
+  transition: transform 200ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.title-menu__item:hover,
+.title-menu__item:focus-visible {
+  color: #ffffff;
+  outline: none;
+  transform: translateX(14px);
+}
+
+.title-menu__item:hover::before,
+.title-menu__item:focus-visible::before { transform: scaleY(1); }
+
+.title-menu__item:focus-visible span {
+  text-decoration: underline;
+  text-decoration-color: var(--focus);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+:root[data-motion="full"] .title-menu__item:hover span { animation: menu-gresille 420ms steps(1) 1; }
+
+.title-menu__item:active { color: var(--hazard-light); transform: translateX(10px) scale(.98); }
+
+/* entrée : les éléments apparaissent l'un après l'autre */
+:root[data-motion="full"] .title-screen__logo,
+:root[data-motion="full"] .title-screen__sub,
+:root[data-motion="full"] .title-screen__tagline,
+:root[data-motion="full"] .title-menu__item {
+  animation: apparition 700ms cubic-bezier(.2, .7, .2, 1) backwards;
+}
+
+:root[data-motion="full"] .title-screen__sub { animation-delay: 120ms; }
+:root[data-motion="full"] .title-screen__tagline { animation-delay: 240ms; }
+:root[data-motion="full"] .title-menu__item:nth-child(1) { animation-delay: 380ms; }
+:root[data-motion="full"] .title-menu__item:nth-child(2) { animation-delay: 460ms; }
+:root[data-motion="full"] .title-menu__item:nth-child(3) { animation-delay: 540ms; }
+
+/* ---------- bas ---------- */
+.title-screen__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 26px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.title-screen__dev {
+  color: var(--text-faint);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.title-screen__dev:hover,
+.title-screen__dev:focus-visible { color: var(--text); }
+
+.title-screen__osd {
+  margin: 0;
+  color: rgba(243, 240, 232, .55);
+  text-align: right;
+}
+
+.title-screen__rec { color: var(--alarm-light); font-weight: 600; }
+
+:root[data-motion="full"] .title-screen__rec { animation: alarm-blink 1.6s steps(2, jump-none) infinite; }
+
+.title-screen__osd time { margin-left: 10px; font-variant-numeric: tabular-nums; }
+
+@keyframes plan-lent {
+  from { transform: scale(1.02) translateX(0); }
+  to { transform: scale(1.08) translateX(-1.5%); }
+}
+
+@keyframes grain-film {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-18px, 12px); }
+  40% { transform: translate(14px, -20px); }
+  60% { transform: translate(-10px, -6px); }
+  80% { transform: translate(20px, 16px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes menu-gresille {
+  0%, 100% { opacity: 1; }
+  15% { opacity: .35; }
+  25% { opacity: 1; }
+  45% { opacity: .6; }
+  55% { opacity: 1; }
+}
+
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (width < 900px) {
+  .title-screen__osd span[data-cctv-label] { display: none; }
+}
+
+/* ==========================================================================
+   Étalonnage horreur : ombres vert maladif, éclairage de secours rouge,
+   bords de l'image teintés de sang. Tout reste dans l'image (lumière et
+   couleur), sans décor ajouté.
+   ========================================================================== */
+.title-screen__feed .cctv__feed {
+  filter: saturate(.85) contrast(1.15) brightness(.6);
+}
+
+/* teinte verte des néons dans les ombres */
+.title-screen__grade {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(40, 95, 80, .55), rgba(30, 60, 40, .5));
+  mix-blend-mode: color;
+  opacity: .55;
+  pointer-events: none;
+}
+
+/* lumière de secours rouge, en haut à droite, et bords ensanglantés */
+.title-screen__siren {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 65% at 92% 8%, rgba(220, 30, 20, .55), transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 62%, rgba(110, 8, 6, .55) 100%);
+  mix-blend-mode: screen;
+  opacity: .75;
+  pointer-events: none;
+}
+
+:root[data-motion="full"] .title-screen__siren { animation: gyrophare 3.2s ease-in-out infinite; }
+
+/* éclair d'alarme, bref et rare */
+.title-screen__feed::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: rgba(200, 20, 14, .22);
+  content: "";
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:root[data-motion="full"] .title-screen__feed::before { animation: alarme-eclair 14s steps(1) infinite; }
+
+/* la vignette passe au-dessus des teintes */
+.title-screen__feed::after { z-index: 3; }
+.title-screen__grain { z-index: 4; }
+
+.title-screen__logo-red {
+  color: #d3241b;
+  text-shadow: 0 0 34px rgba(211, 36, 27, .45), 0 4px 30px rgba(0, 0, 0, .8);
+}
+
+.title-screen__mark .brand__bars { stroke: #e23a2c; }
+
+.title-screen__sub { color: #c9c3b4; }
+.title-screen__tagline { color: #d08a80; }
+
+.title-menu__item { color: #d6d0c2; }
+
+.title-menu__item:hover,
+.title-menu__item:focus-visible {
+  text-shadow: 0 0 20px rgba(226, 58, 44, .65), 0 2px 12px rgba(0, 0, 0, .9);
+}
+
+.title-menu__item::before { box-shadow: 0 0 14px rgba(226, 58, 44, .8); }
+
+@keyframes gyrophare {
+  0%, 100% { opacity: .45; }
+  50% { opacity: .9; }
+}
+
+@keyframes alarme-eclair {
+  0%, 93%, 100% { opacity: 0; }
+  94% { opacity: 1; }
+  95% { opacity: .2; }
+  96% { opacity: .8; }
+  97% { opacity: 0; }
+}
+
+:root[data-motion="reduced"] .title-screen__siren { animation: gyrophare 9s ease-in-out infinite; }
+
+/* réglage : teintes plus présentes */
+.title-screen__grade { opacity: .85; }
+
+.title-screen__siren {
+  background: radial-gradient(ellipse 75% 85% at 95% 0%, rgba(235, 35, 22, .85), rgba(160, 15, 10, .35) 45%, transparent 75%);
+  opacity: .8;
+}
+
+.title-screen__feed::after {
+  background:
+    linear-gradient(90deg, rgba(5, 6, 6, .94) 0%, rgba(5, 6, 6, .74) 30%, rgba(5, 6, 6, .2) 62%, rgba(5, 6, 6, .05) 100%),
+    linear-gradient(0deg, rgba(20, 3, 2, .85) 0%, transparent 30%),
+    radial-gradient(ellipse 110% 95% at 50% 45%, transparent 58%, rgba(85, 6, 4, .7) 100%);
+}
+
+@keyframes gyrophare {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+
+/* ==========================================================================
+   Palette variée : le rouge reste l'alarme, mais chaque lieu et chaque
+   commande a sa propre lumière (néon toxique, froid de surveillance,
+   rouille des portes, violet d'ecchymose).
+   ========================================================================== */
+.title-page {
+  --c-sang: #e0352a;
+  --c-sang-fonce: #8e1712;
+  --c-toxique: #a3d65e;
+  --c-toxique-fonce: #3b6e24;
+  --c-froid: #5fc8e0;
+  --c-froid-fonce: #156478;
+  --c-rouille: #e2793a;
+  --c-rouille-fonce: #8a3c12;
+  --c-ecchymose: #b28ae6;
+  --c-ecchymose-fonce: #533084;
+}
+
+/* chaque commande du menu a sa couleur de repère */
+.title-menu__item { --accent: var(--c-sang); }
+.title-menu > .title-menu__item:nth-child(2) { --accent: var(--c-froid); }
+.title-menu > .title-menu__item:nth-child(3) { --accent: var(--c-rouille); }
+
+.title-menu__item::before { background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+.title-menu__item:active { color: var(--accent); }
+
+.title-menu__item:hover,
+.title-menu__item:focus-visible {
+  text-shadow: 0 0 22px color-mix(in srgb, var(--accent) 70%, transparent), 0 2px 12px rgba(0, 0, 0, .9);
+}
+
+/* ---------- petites commandes : retour, liens du bas, langue, remise à zéro ---------- */
+.title-screen__back,
+.title-screen__dev,
+.plan-screen__reset,
+.title-page .lang-switch button {
+  --chip: var(--c-froid);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1px solid rgba(240, 236, 226, .2);
+  color: #ebe6da;
+  background: rgba(8, 10, 11, .66);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 6px 16px rgba(0, 0, 0, .45);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 200ms ease, transform 180ms cubic-bezier(.2, .8, .2, 1);
+}
+
+/* barre de couleur à gauche, qui s'allume au survol */
+.title-screen__back::before,
+.title-screen__dev::before,
+.plan-screen__reset::before {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: -1px;
+  width: 3px;
+  background: var(--chip);
+  content: "";
+  opacity: .55;
+  transition: opacity 160ms ease, width 180ms ease;
+}
+
+.title-screen__back:hover,
+.title-screen__back:focus-visible,
+.title-screen__dev:hover,
+.title-screen__dev:focus-visible,
+.plan-screen__reset:hover,
+.plan-screen__reset:focus-visible,
+.title-page .lang-switch button:hover,
+.title-page .lang-switch button:focus-visible {
+  border-color: var(--chip);
+  color: #ffffff;
+  background: color-mix(in srgb, var(--chip) 18%, rgba(8, 10, 11, .8));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 8px 20px rgba(0, 0, 0, .5), 0 0 18px color-mix(in srgb, var(--chip) 35%, transparent);
+  outline: none;
+  transform: translateY(-2px);
+}
+
+.title-screen__back:hover::before,
+.title-screen__back:focus-visible::before,
+.title-screen__dev:hover::before,
+.title-screen__dev:focus-visible::before,
+.plan-screen__reset:hover::before,
+.plan-screen__reset:focus-visible::before { width: 5px; opacity: 1; }
+
+.title-screen__back:active,
+.title-screen__dev:active,
+.plan-screen__reset:active,
+.title-page .lang-switch button:active { transform: translateY(0) scale(.97); }
+
+.title-screen__back:focus-visible,
+.title-screen__dev:focus-visible,
+.plan-screen__reset:focus-visible,
+.title-page .lang-switch button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.title-screen__back:hover { transform: translate(-3px, -2px); }
+
+/* une couleur par rôle */
+.title-screen__dev { --chip: var(--c-ecchymose); }
+.title-screen__dev[href*="options"] { --chip: var(--c-toxique); }
+.plan-screen__reset { --chip: var(--c-sang); color: #ffc2b9; }
+
+/* sélecteur de langue : deux touches collées */
+.title-page .lang-switch {
+  display: inline-flex;
+  gap: 0;
+  border: 0;
+  background: none;
+}
+
+.title-page .lang-switch button { --chip: var(--c-toxique); min-width: 48px; justify-content: center; padding: 0 14px; }
+.title-page .lang-switch button + button { margin-left: -1px; border-left: 1px solid rgba(240, 236, 226, .2); }
+
+.title-page .lang-switch button[aria-pressed="true"] {
+  z-index: 1;
+  border-color: var(--c-toxique);
+  color: #0b1206;
+  background: linear-gradient(180deg, #b8e57a, var(--c-toxique) 55%, #7fb043);
+  box-shadow: 0 0 18px rgba(163, 214, 94, .35);
+  text-shadow: none;
+}
+
+.title-screen__osd { color: rgba(220, 240, 245, .62); }
+
+/* ---------- ambiance par page ---------- */
+/* choix du mode : lumière froide de surveillance, titre vert néon */
+.page-mode .mode-screen__title em {
+  color: var(--c-toxique);
+  text-shadow: 0 0 34px rgba(163, 214, 94, .4), 0 4px 30px rgba(0, 0, 0, .8);
+}
+
+.page-mode .title-screen__siren {
+  background: radial-gradient(ellipse 75% 85% at 95% 0%, rgba(40, 160, 200, .7), rgba(10, 70, 100, .3) 45%, transparent 75%);
+}
+
+.page-mode .title-screen__feed::before { background: rgba(60, 180, 220, .18); }
+.page-mode .mode-menu__item { --accent: var(--c-froid); }
+.page-mode .title-screen__tagline { color: #9fc9d2; }
+
+/* plan d'évasion : néon toxique, titre couleur rouille */
+.page-info .title-screen__siren {
+  background: radial-gradient(ellipse 75% 85% at 95% 0%, rgba(120, 200, 60, .55), rgba(40, 90, 20, .3) 45%, transparent 75%);
+}
+
+.page-info .title-screen__feed::before { background: rgba(140, 210, 80, .14); }
+.page-info .title-screen__tagline { color: #c2d6a4; }
