@@ -4,6 +4,23 @@
    Les valeurs sont enregistrées dans le navigateur (clé « lastrefuge.reglages »). */
 (() => {
   const KEY = "lastrefuge.reglages";
+  const SCRIPT_SRC = (typeof document !== "undefined" && document.currentScript && document.currentScript.src) || (typeof location !== "undefined" ? location.href : "");
+
+  // fenêtre « Test graphique », chargée seulement quand on l'ouvre
+  let testGraphique = null;
+  function chargerTestGraphique() {
+    if (window.LastRefugeTestGraphique) return Promise.resolve(window.LastRefugeTestGraphique);
+    if (!testGraphique) {
+      testGraphique = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = new URL("test-graphique.js?v=20261222c", SCRIPT_SRC).href;
+        s.onload = () => (window.LastRefugeTestGraphique ? resolve(window.LastRefugeTestGraphique) : reject(new Error("Test graphique indisponible")));
+        s.onerror = () => { testGraphique = null; reject(new Error("Impossible de charger le test graphique")); };
+        document.head.appendChild(s);
+      });
+    }
+    return testGraphique;
+  }
 
   const ICONS = {
     affichage: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg>',
@@ -310,7 +327,11 @@
   }
 
   const consoles = new Set();
-  addEventListener("keydown", (e) => { for (const f of consoles) if (f(e) === true) break; }, true);
+  addEventListener("keydown", (e) => {
+    // la fenêtre de test graphique passe devant la console
+    if (window.LastRefugeTestGraphique && window.LastRefugeTestGraphique.isOpen()) { window.LastRefugeTestGraphique.onKey(e); return; }
+    for (const f of consoles) if (f(e) === true) break;
+  }, true);
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
   /* ---------- Interface ---------- */
@@ -329,6 +350,15 @@
           ? "Ouvre le Sas 07 et teste plusieurs profils pendant 30 secondes de jeu actif. Déplacez-vous pour tester différentes zones. Le test se met en pause dans les menus ou si l’onglet est masqué."
           : "Teste plusieurs profils pendant 30 secondes de jeu actif et choisit le plus élevé suffisamment fluide. Déplacez-vous pour tester différentes zones. Le test se met en pause dans les menus ou si l’onglet est masqué.",
         run: opts.onBenchmark
+      });
+    }
+    const graphismes = tabs.find((t) => t.id === "affichage");
+    const sectionGraphismes = graphismes && graphismes.sections.find((s) => s.title === "Graphismes");
+    if (sectionGraphismes) {
+      sectionGraphismes.rows.push({
+        type: "action", label: "Test graphique", button: "Ouvrir le test",
+        desc: "Ouvre une fenêtre qui affiche votre matériel et les FPS en direct, puis teste vos réglages et chaque profil graphique à la résolution de votre écran. Le profil le plus élevé qui reste fluide est recommandé et peut être appliqué en un clic.",
+        run: () => ouvrirTestGraphique()
       });
     }
     let values = load();
@@ -627,6 +657,33 @@
     }
 
     function back() { if (opts.onBack) opts.onBack(); }
+
+    function appliquerGraphismes(next, message) {
+      values = next;
+      const stored = save(values);
+      renderList();
+      if (opts.onChange) ["graphicsPreset", ...graphicsKeys].forEach((id) => opts.onChange(id, values[id], values));
+      flashSaved(stored);
+      if (message) $(".rg-saved").textContent = message;
+    }
+
+    function ouvrirTestGraphique() {
+      chargerTestGraphique().then((tg) => tg.open({
+        values: () => values,
+        benchmarkValues,
+        chooseBenchmarkResult,
+        onApplyAdjusted: (results, maxTexture) => appliquerGraphismes(adjustedValues(values, results, maxTexture), "✔ Preset ajusté appliqué"),
+        onApplyProfile: (profile) => {
+          const next = { ...values, graphicsPreset: profile };
+          graphicsKeys.forEach((key) => { next[key] = presets[profile][key]; });
+          appliquerGraphismes(next);
+        },
+        onClose: () => focusRow(rowIndex, false)
+      })).catch((e) => {
+        console.error(e);
+        $(".rg-saved").textContent = "Impossible d’ouvrir le test graphique.";
+      });
+    }
 
     /* souris */
     root.addEventListener("click", (e) => {
