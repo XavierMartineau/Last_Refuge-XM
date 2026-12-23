@@ -35,8 +35,8 @@ Utilisez ensuite WASD, les flèches ou les touches
 réaffectées pour vous déplacer et la souris pour regarder. Maj permet de
 courir, Espace de sauter et Ctrl ou C de s'accroupir. V alterne entre les vues
 à la première et à la troisième personne. Visez une porte ou un
-objet à 4 m ou moins à l'horizontale et cliquez ou appuyez sur E pour
-interagir. La différence de hauteur avec les yeux est limitée à 1,75 m. Certaines
+objet à 11,4 m ou moins à l'horizontale et cliquez ou appuyez sur E pour
+interagir. La différence de hauteur avec les yeux est limitée à 5 m. Certaines
 portes s'ouvrent automatiquement à l'approche. H ouvre l'inventaire et O le
 carnet. Échap ouvre les réglages ; cliquez sur la scène pour recapturer la
 souris. Les touches de ces actions peuvent être modifiées dans les réglages.
@@ -55,6 +55,20 @@ bunker, l'objectif principal devient « Aller au prochain niveau » et
 l'objectif facultatif « Explorer le sous-sol ». La quête ne persiste pas après
 le rechargement. Le prochain niveau n'est pas encore configuré. L'inventaire
 est vide : la collecte d'objets reste à développer.
+
+## Échelle
+
+Le personnage mesure 5 m (`TAILLE_PERSO` dans `js/index.js`). Le modèle
+`z17_monde.glb` est conçu pour un personnage de 1,75 m : le joueur et l'avatar
+sont agrandis d'environ 2,86, et ses vitesses, son saut, sa gravité et sa
+portée d'interaction suivent ce facteur (marche à 12 m/s, saut d'environ 2,6 m).
+
+Le décor est agrandi séparément (`ECHELLE_DECOR` ≈ 3,24) pour que ses éléments à
+hauteur d'étage mesurent de 7 à 10 m (`HAUTEUR_DECOR_MIN` et `HAUTEUR_DECOR_MAX`) :
+porte du poste 7 m, portes du bunker 8 m, murs et postes 9,7 à 10 m, clôtures
+7,8 m. Les lumières, le brouillard, les portes automatiques (ouverture à 8,1 m),
+le scanner et la quête suivent l'échelle du décor. Les sauvegardes plus
+anciennes sont converties à l'échelle actuelle au chargement.
 
 ## Réglages et limites
 

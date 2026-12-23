@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { creerSuiviDecontamination } from "./quete.mjs?v=20261211a";
+import { creerSuiviDecontamination } from "./quete.mjs?v=20261223d7";
 import { creerEndurance } from "./endurance.mjs";
 import { creerSons } from "./sons.mjs";
 import { creerSauvegardes } from "./sauvegarde.mjs";
@@ -18,6 +18,20 @@ import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from "three-
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
+
+// Échelles, le modèle z17_monde.glb étant conçu pour un personnage de 1,75 m.
+// ECHELLE : le joueur mesure TAILLE_PERSO mètres ; son corps, ses vitesses, son
+// saut, sa gravité et sa portée d'interaction suivent ce facteur (même rythme).
+// ECHELLE_DECOR : le monde est agrandi pour que ses éléments à hauteur d'étage,
+// de 2,16 m (porte du poste) à 3,1 m (poste, murs) dans le modèle, mesurent de
+// HAUTEUR_DECOR_MIN à HAUTEUR_DECOR_MAX mètres. Lumières, brouillard, portes
+// automatiques, scanner et quête suivent ce facteur.
+const TAILLE_PERSO = 5;
+const TAILLE_MODELE = 1.75;
+const ECHELLE = TAILLE_PERSO / TAILLE_MODELE;
+const HAUTEUR_DECOR_MIN = 7;
+const HAUTEUR_DECOR_MAX = 10;
+const ECHELLE_DECOR = HAUTEUR_DECOR_MIN / 2.16; // 3,1 m × 3,24 ≈ HAUTEUR_DECOR_MAX
 
 const PERF =
   /perf=1/.test(location.search) ||
@@ -88,7 +102,7 @@ function afficherPersonnage() {
 }
 afficherPersonnage();
 scene.background = new THREE.Color(0x0c1018);
-scene.fog = new THREE.FogExp2(0x1a2230, 0.012);
+scene.fog = new THREE.FogExp2(0x1a2230, 0.012 / ECHELLE_DECOR);
 const ENV = {
   out: { bg: 0x0c1018, fog: 0x1a2230, d: 0.012, hemi: 0.38, exp: 1.15 },
   under: { bg: 0x07090b, fog: 0x0b1016, d: 0.02, hemi: 0.32, exp: 1.0 },
@@ -105,14 +119,14 @@ scene.add(hemi);
 const camera = new THREE.PerspectiveCamera(
   60,
   innerWidth / innerHeight,
-  0.05,
-  400,
+  0.05 * ECHELLE_DECOR,
+  400 * ECHELLE_DECOR,
 );
-camera.position.set(0, 14, 40);
+camera.position.set(0, 14 * ECHELLE_DECOR, 40 * ECHELLE_DECOR);
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 3, -8);
+controls.target.set(0, 3 * ECHELLE_DECOR, -8 * ECHELLE_DECOR);
 controls.enableDamping = true;
-controls.maxDistance = 160;
+controls.maxDistance = 160 * ECHELLE_DECOR;
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 const bloomPass = new UnrealBloomPass(
@@ -297,7 +311,7 @@ function appliquerReglagesGraphiques(respecterUrl = false) {
   renderer.setSize(innerWidth, innerHeight);
   composer.setSize(innerWidth, innerHeight);
   bloomPass.enabled = !reglages.lowEnd && reglages.bloom;
-  camera.far = reglages.lowEnd ? Math.min(reglages.viewDistance, 60) : reglages.viewDistance;
+  camera.far = (reglages.lowEnd ? Math.min(reglages.viewDistance, 60) : reglages.viewDistance) * ECHELLE_DECOR;
   camera.updateProjectionMatrix();
   renderer.toneMappingExposure = (ENV[envMode || "out"].exp * reglages.brightness) / 100;
 }
@@ -366,9 +380,10 @@ class AutoDoor {
       .setY(0)
       .normalize();
     this.c = g.getWorldPosition(new THREE.Vector3());
-    this.open_d = u.open_dist ?? 2.5;
-    this.close_d = u.close_dist ?? 0.5;
-    this.w = u.width || 2;
+    this.open_d = (u.open_dist ?? 2.5) * ECHELLE_DECOR;
+    this.close_d = (u.close_dist ?? 0.5) * ECHELLE_DECOR;
+    this.w = (u.width || 2) * ECHELLE_DECOR;
+    this.h = u.height * ECHELLE_DECOR;
     this.leaves = [];
     g.traverse((o) => {
       if (o.userData.leaf) {
@@ -387,8 +402,8 @@ class AutoDoor {
       // aucun niveau assigné : porte verrouillée
       const d0 = Math.hypot(P.x - this.c.x, P.z - this.c.z);
       if (
-        d0 < 2.5 &&
-        Math.abs(P.y - (this.c.y - this.g.userData.height / 2)) < 2.2 &&
+        d0 < 2.5 * ECHELLE_DECOR &&
+        Math.abs(P.y - (this.c.y - this.h / 2)) < 2.2 * ECHELLE_DECOR &&
         (this.lockT = (this.lockT || 0) - dt) <= 0
       ) {
         this.lockT = 4;
@@ -404,11 +419,11 @@ class AutoDoor {
       d = Math.hypot(dx, dz),
       s = dx * this.n.x + dz * this.n.z,
       near =
-        Math.abs(P.y - (this.c.y - this.g.userData.height / 2)) < 2.2;
+        Math.abs(P.y - (this.c.y - this.h / 2)) < 2.2 * ECHELLE_DECOR;
     if (this.target === 0) {
       if (!this.armed) {
         this.maxAbs = Math.max(this.maxAbs, Math.abs(s));
-        if (d > this.open_d || Math.abs(s) < this.maxAbs - 0.3)
+        if (d > this.open_d || Math.abs(s) < this.maxAbs - 0.3 * ECHELLE_DECOR)
           this.armed = true;
       }
       if (this.armed && near && d <= this.open_d) {
@@ -422,7 +437,7 @@ class AutoDoor {
         this.armed = false;
         this.maxAbs = Math.abs(s);
       } // passé de 0,5 m : on referme derrière
-      else if (d > this.open_d + 0.5 || !near) {
+      else if (d > this.open_d + 0.5 * ECHELLE_DECOR || !near) {
         this.target = 0;
         this.armed = true;
       } // reparti sans passer
@@ -504,6 +519,8 @@ let suiviDecontamination;
 const pool = { point: [], spot: [] };
 function onLoaded(gltf) {
   const root = gltf.scene;
+  // Agrandir le monde avant de figer les matrices des objets statiques.
+  root.scale.setScalar(ECHELLE_DECOR);
   scene.add(root);
   root.traverse((o) => {
     let p = o,
@@ -526,6 +543,11 @@ function onLoaded(gltf) {
     }
     if (o.isLight) {
       o.decay = 2;
+      if (o.isPointLight || o.isSpotLight) {
+        // Éclairement en 1/d² : à distance multipliée par ECHELLE_DECOR, même rendu.
+        o.intensity *= ECHELLE_DECOR * ECHELLE_DECOR;
+        if (o.distance) o.distance *= ECHELLE_DECOR;
+      }
       fx.lights[o.name] = o;
       if (o.isPointLight) pool.point.push(o);
       if (o.isSpotLight) pool.spot.push(o);
@@ -591,11 +613,11 @@ function onLoaded(gltf) {
       const p = porte.getWorldPosition(new THREE.Vector3());
       return {
         x: p.x, z: p.z,
-        floorY: p.y - porte.userData.height / 2,
-        width: porte.userData.width,
+        floorY: p.y - (porte.userData.height * ECHELLE_DECOR) / 2,
+        width: porte.userData.width * ECHELLE_DECOR,
       };
     };
-    suiviDecontamination = creerSuiviDecontamination(repere(porteVersBunker), repere(porteVersLobby));
+    suiviDecontamination = creerSuiviDecontamination(repere(porteVersBunker), repere(porteVersLobby), ECHELLE_DECOR);
   } else {
     console.error("Portes de décontamination introuvables dans le modèle.");
     document.getElementById("quest-main").textContent = "Suivi de la décontamination indisponible : portes introuvables.";
@@ -793,14 +815,17 @@ file.onchange = () => {
 };
 
 // Mode joueur : position des pieds, hauteur des yeux et rayon du corps en mètres.
-const R = 0.25,
-  STEP = 0.5,
+const R = 0.25 * ECHELLE,
+  STEP = 0.5 * ECHELLE,
+  YEUX = 1.6 * ECHELLE,
+  YEUX_ACCROUPI = 0.85 * ECHELLE,
   keys = {};
 const endurance = creerEndurance();
 let reglages = window.LastRefugeReglages.load();
 let vueTroisieme = reglages.view !== "fp";
 const avatarJoueur = buildCharacter();
 avatarJoueur.visible = false;
+avatarJoueur.scale.setScalar(ECHELLE);
 scene.add(avatarJoueur);
 const sons = creerSons(() => reglages);
 camera.fov = reglages.fov;
@@ -926,7 +951,7 @@ function enregistrerPartie() {
   });
   try {
     creerSauvegardes(localStorage).enregistrer(utilisateurSauvegarde, {
-      version: 1, position: pos.toArray(), yaw, pitch,
+      version: 1, echelle: ECHELLE_DECOR, position: pos.toArray(), yaw, pitch,
       ...suiviDecontamination.etat(), portes
     });
     erreurSauvegardeSignalee = false;
@@ -964,7 +989,8 @@ function restaurerPartie(etat) {
       o.rotation.y = base + (porte.ouverte ? (u.interactive === "door" ? u.swing : -u.swing) : 0);
     }
   }
-  pos.fromArray(etat.position);
+  // Les sauvegardes antérieures à l'agrandissement sont à l'échelle 1.
+  pos.fromArray(etat.position).multiplyScalar(ECHELLE_DECOR / (etat.echelle || 1));
   yaw = etat.yaw;
   pitch = etat.pitch;
   vy = 0;
@@ -990,7 +1016,7 @@ function updateNear(P, force, dt = 1 / 60) {
   nearT = 0.15;
   near = colliders.filter((m) => {
     _s.copy(m.geometry.boundingSphere).applyMatrix4(m.matrixWorld);
-    return _s.center.distanceTo(P) < _s.radius + 7;
+    return _s.center.distanceTo(P) < _s.radius + 7 * ECHELLE_DECOR;
   });
 }
 const _solOrigine = new THREE.Vector3(),
@@ -1011,7 +1037,7 @@ function startWalk(spawnName) {
       camera.position.x,
       camera.position.y,
       camera.position.z,
-      80,
+      80 * ECHELLE_DECOR,
       colliders,
     );
     if (fy !== null) {
@@ -1084,7 +1110,7 @@ addEventListener("keydown", (e) => {
 function sauter() {
   if (!walking || !grounded || crouch) return;
   grounded = false;
-  vy = 4.2;
+  vy = 4.2 * ECHELLE;
 }
 function changerVue() {
   vueTroisieme = !vueTroisieme;
@@ -1150,7 +1176,8 @@ function walkStep(dt) {
   crouch = touche("crouch");
   const demandeSprint = touche("sprint");
   const peutCourir = !crouch && endurance.disponible(demandeSprint);
-  const sp = crouch ? 4.2 * 0.45 : peutCourir ? 4.2 * 1.5 : 4.2;
+  const marche = 4.2 * ECHELLE;
+  const sp = crouch ? marche * 0.45 : peutCourir ? marche * 1.5 : marche;
   const f =
       (touche("forward") ? 1 : 0) -
       (touche("back") ? 1 : 0),
@@ -1163,7 +1190,7 @@ function walkStep(dt) {
     -Math.cos(yaw) * f - Math.sin(yaw) * r,
   );
   if (mv.lengthSq() > 0) mv.normalize().multiplyScalar(sp * dt);
-  const hs = crouch ? [0.35, 0.75] : [0.55, 1.1, 1.6];
+  const hs = (crouch ? [0.35, 0.75] : [0.55, 1.1, 1.6]).map((h) => h * ECHELLE);
   // Retirer la composante qui entre dans un mur pour permettre le glissement.
   for (let pass = 0; pass < 2 && mv.lengthSq() > 1e-8; pass++) {
     const L = mv.length();
@@ -1193,16 +1220,16 @@ function walkStep(dt) {
   for (let k = 0; k < 8; k++) {
     const a = (k * Math.PI) / 4;
     _d.set(Math.cos(a), 0, Math.sin(a));
-    _o.set(pos.x, pos.y + 1.0, pos.z);
+    _o.set(pos.x, pos.y + 1.0 * ECHELLE, pos.z);
     const h = hitWall(_o, _d, R);
     if (h) pos.addScaledVector(_d, -(R - h.distance));
   }
   const distanceParcourue = Math.hypot(pos.x - avant.x, pos.z - avant.z);
-  marchePhase += distanceParcourue * 4.2;
+  marchePhase += (distanceParcourue / ECHELLE) * 4.2;
   endurance.avancer(dt, peutCourir && distanceParcourue > 0.0001, demandeSprint);
   if (grounded) {
     distancePas += distanceParcourue;
-    if (distancePas >= 1.7) {
+    if (distancePas >= 1.7 * ECHELLE) {
       distancePas = 0;
       sons.jouer("step");
     }
@@ -1215,40 +1242,40 @@ function walkStep(dt) {
   const secondesEndurance = Math.ceil(endurance.etat.restant) + " s";
   if (texteEndurance.textContent !== secondesEndurance) texteEndurance.textContent = secondesEndurance;
   if (vy > 0) {
-    _o.set(pos.x, pos.y + 1.6, pos.z);
+    _o.set(pos.x, pos.y + YEUX, pos.z);
     _d.set(0, 1, 0);
-    const plafond = hitWall(_o, _d, vy * dt + 0.05);
-    if (plafond) vy = Math.min(vy, Math.max(0, plafond.distance - 0.05) / dt);
+    const plafond = hitWall(_o, _d, vy * dt + 0.05 * ECHELLE);
+    if (plafond) vy = Math.min(vy, Math.max(0, plafond.distance - 0.05 * ECHELLE) / dt);
   }
   // Rester sur le sol proche ; sinon appliquer la gravité.
   const fy = floorAt(
     pos.x,
     pos.y + STEP,
     pos.z,
-    STEP + Math.max(0.3, -vy * dt + 0.05),
+    STEP + Math.max(0.3 * ECHELLE, -vy * dt + 0.05 * ECHELLE),
   );
   if (
     fy !== null &&
     (grounded || vy <= 0) &&
-    pos.y - fy <= 0.32 + -vy * dt
+    pos.y - fy <= 0.32 * ECHELLE + -vy * dt
   ) {
     pos.y = fy;
     vy = 0;
     grounded = true;
   } else {
     grounded = false;
-    vy -= 9.81 * dt;
+    vy -= 9.81 * ECHELLE * dt;
     pos.y += vy * dt;
     if (fy !== null && pos.y < fy) {
       pos.y = fy;
       vy = 0;
       grounded = true;
     }
-    if (pos.y < -80) {
+    if (pos.y < -80 * ECHELLE_DECOR) {
       startWalk("Spawn_Lobby");
     }
   }
-  const eye = crouch ? 0.85 : 1.6;
+  const eye = crouch ? YEUX_ACCROUPI : YEUX;
   camera.position.set(pos.x, pos.y + eye, pos.z);
   camera.quaternion.setFromEuler(new THREE.Euler(pitch, yaw, 0, "YXZ"));
   avatarJoueur.position.copy(pos);
@@ -1260,12 +1287,12 @@ function walkStep(dt) {
   avatarJoueur.visible = false;
   if (vueTroisieme) {
     const origine = camera.position.clone();
-    const recul = new THREE.Vector3(0.45, 0.2, 3).applyQuaternion(camera.quaternion);
+    const recul = new THREE.Vector3(0.45, 0.2, 3).multiplyScalar(ECHELLE).applyQuaternion(camera.quaternion);
     const distance = recul.length();
     const obstacle = hitWall(origine, recul.clone().normalize(), distance);
-    const libre = obstacle ? Math.max(0, obstacle.distance - 0.15) : distance;
+    const libre = obstacle ? Math.max(0, obstacle.distance - 0.15 * ECHELLE) : distance;
     camera.position.addScaledVector(recul, libre / distance);
-    avatarJoueur.visible = libre > 0.75;
+    avatarJoueur.visible = libre > 0.75 * ECHELLE;
   }
 }
 function vault(door) {
@@ -1332,15 +1359,15 @@ function vault(door) {
 }
 const ray = new THREE.Raycaster(),
   mouse = new THREE.Vector2();
-const PORTEE_INTERACTION = 4;
-const HAUTEUR_INTERACTION = 1.75;
+const PORTEE_INTERACTION = 4 * ECHELLE;
+const HAUTEUR_INTERACTION = 1.75 * ECHELLE;
 const ouvrables = new Set(["vault_wheel", "vault_door", "keypad", "vault_mechanism", "boom_barrier", "door", "gate_swing"]);
 function objetVise() {
   // Le même rayon sert à l'indication et au clic : un mur bloque l'interaction.
   if (!walking) return null;
   mouse.set(0, 0);
   ray.setFromCamera(mouse, camera);
-  const yeux = new THREE.Vector3(pos.x, pos.y + (crouch ? 0.85 : 1.6), pos.z);
+  const yeux = new THREE.Vector3(pos.x, pos.y + (crouch ? YEUX_ACCROUPI : YEUX), pos.z);
   ray.far = Math.hypot(PORTEE_INTERACTION, HAUTEUR_INTERACTION) + camera.position.distanceTo(yeux);
   const hit = ray.intersectObjects(near, false).find((h) => {
     let p = h.object;
@@ -1354,7 +1381,7 @@ function objetVise() {
       Math.abs(hit.point.y - yeux.y) > HAUTEUR_INTERACTION) return null;
   const versObjet = hit.point.clone().sub(yeux);
   const distanceObjet = versObjet.length();
-  const obstruction = hitWall(yeux, versObjet.normalize(), Math.max(0, distanceObjet - 0.01));
+  const obstruction = hitWall(yeux, versObjet.normalize(), Math.max(0, distanceObjet - 0.01 * ECHELLE));
   if (obstruction) return null;
   let o = hit.object;
   while (o && !o.userData.interactive && !o.userData.animated) o = o.parent;
@@ -1380,7 +1407,7 @@ function interagir() {
   if (u.interactive === "auto_door")
     return toast(
       o.name.replace(/_/g, " "),
-      "Porte automatique : approche-toi à 2,5 m",
+      `Porte automatique : approche-toi à ${(2.5 * ECHELLE_DECOR).toFixed(1).replace(".", ",")} m`,
     );
   if (u.interactive === "vault_wheel" || u.interactive === "vault_door") {
     let d = o;
@@ -1543,7 +1570,7 @@ function updatePool() {
     L.forEach((l) => {
       l.getWorldPosition(_lp);
       l.userData._s =
-        _lp.distanceTo(camera.position) - (l.distance || 20) * 0.6;
+        _lp.distanceTo(camera.position) - (l.distance || 20 * ECHELLE_DECOR) * 0.6;
     });
     L.slice()
       .sort((a, b) => a.userData._s - b.userData._s)
@@ -1600,29 +1627,29 @@ renderer.setAnimationLoop(() => {
     }
   }
   if (walking) _P.copy(pos);
-  else _P.copy(camera.position).setY(camera.position.y - 1.6);
+  else _P.copy(camera.position).setY(camera.position.y - YEUX);
   doors.forEach((d) => d.update(_P, dt));
   if (
     walking &&
     NIV.c &&
     NIVEAU_SUIVANT &&
     !NIV.gone &&
-    Math.hypot(pos.x - NIV.c.x, pos.z - NIV.c.z) < 1.4 &&
-    Math.abs(pos.y + 1.4 - NIV.c.y) < 1.6
+    Math.hypot(pos.x - NIV.c.x, pos.z - NIV.c.z) < 1.4 * ECHELLE_DECOR &&
+    Math.abs(pos.y + 1.4 * ECHELLE - NIV.c.y) < 1.6 * ECHELLE_DECOR
   )
     allerNiveauSuivant();
   if ((poolT -= dt) <= 0) {
     poolT = 0.25;
     updatePool();
     const c = camera.position,
-      under = (c.z < -15.5 && c.y < 9) || c.y < -1,
+      under = (c.z < -15.5 * ECHELLE_DECOR && c.y < 9 * ECHELLE_DECOR) || c.y < -1 * ECHELLE_DECOR,
       m = under ? "under" : "out";
     if (m !== envMode) {
       envMode = m;
       const E = ENV[m];
       scene.background.setHex(E.bg);
       scene.fog.color.setHex(E.fog);
-      scene.fog.density = E.d;
+      scene.fog.density = E.d / ECHELLE_DECOR;
       hemi.intensity = E.hemi;
       renderer.toneMappingExposure = E.exp * reglages.brightness / 100;
       lob.sky.forEach((o) => (o.visible = !under));
@@ -1653,7 +1680,7 @@ renderer.setAnimationLoop(() => {
   const fl = Math.random();
   fx.sparks.forEach((o) => (o.visible = fl > 0.45));
   const ls = fx.lights.Point_Etincelles;
-  if (ls) ls.intensity = fl > 0.45 ? 5 + fl * 6 : 0.5;
+  if (ls) ls.intensity = (fl > 0.45 ? 5 + fl * 6 : 0.5) * ECHELLE_DECOR * ECHELLE_DECOR;
   fx.arm.forEach((o) => (o.rotation.y = Math.sin(t * 0.6) * 0.7));
   fx.idle.forEach((o) => {
     o.position.y = o.userData.p0.y + Math.sin(t * 2.2) * 0.012;
@@ -1683,9 +1710,9 @@ renderer.setAnimationLoop(() => {
       s = dx * u.ax.x + dz * u.ax.z,
       lat = Math.hypot(dx - s * u.ax.x, dz - s * u.ax.z),
       inside =
-        Math.abs(s) < 0.45 &&
-        lat < u.width / 2 + 0.1 &&
-        Math.abs(_P.y - (u.c.y - 1.25)) < 1;
+        Math.abs(s) < 0.45 * ECHELLE_DECOR &&
+        lat < ((u.width || 2.6) / 2 + 0.1) * ECHELLE_DECOR &&
+        Math.abs(_P.y - (u.c.y - 1.25 * ECHELLE_DECOR)) < 1 * ECHELLE_DECOR;
     if (inside && !u.hot) {
       u.hot = 2.2;
       toast("Portique scanner", "Scan OK — accès autorisé");

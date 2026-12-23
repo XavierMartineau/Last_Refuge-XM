@@ -7,6 +7,8 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '..', 'docs', 'projet', 'Sas-07', '01-zone-accueil', 'js', 'index.js'), 'utf8');
 const jump = source.slice(source.indexOf('function sauter()'), source.indexOf('function changerVue()'));
 const walk = source.slice(source.indexOf('function walkStep(dt)'), source.indexOf('function vault(door)'));
+// Facteur d'échelle du personnage de 5 m, lu dans le jeu pour suivre toute modification.
+const ECHELLE = Number(source.match(/const TAILLE_PERSO = ([\d.]+);/)[1]) / Number(source.match(/const TAILLE_MODELE = ([\d.]+);/)[1]);
 
 function world(actions = []) {
   class Vector {
@@ -28,7 +30,8 @@ function world(actions = []) {
     camera: { position: new Vector(), quaternion: { setFromEuler() {} } },
     avatarJoueur: { position: new Vector(), rotation: {}, userData: { setWalk() {}, setCrouch() {}, setPitch() {}, update() {} } },
     walking: true, grounded: true, crouch: false, vy: 0, yaw: 0, pitch: 0,
-    vueTroisieme: false, marchePhase: 0, distancePas: 0, R: 0.25, STEP: 0.5,
+    vueTroisieme: false, marchePhase: 0, distancePas: 0, ECHELLE, ECHELLE_DECOR: 7 / 2.16, R: 0.25 * ECHELLE, STEP: 0.5 * ECHELLE,
+    YEUX: 1.6 * ECHELLE, YEUX_ACCROUPI: 0.85 * ECHELLE,
     touche: (action) => actions.includes(action),
     endurance: { disponible: (sprint) => sprint, avancer() {}, etat: { restant: 15 } },
     sons: { jouer() {} }, document: { getElementById: () => ({}) },
@@ -39,15 +42,26 @@ function world(actions = []) {
   return context;
 }
 
+test('le personnage mesure 5 m', () => {
+  assert.ok(Math.abs(ECHELLE * 1.75 - 5) < 1e-9);
+});
+
+test('le décor à hauteur d’étage mesure de 7 à 10 m', () => {
+  const min = Number(source.match(/const HAUTEUR_DECOR_MIN = ([\d.]+);/)[1]);
+  const decor = min / Number(source.match(/const ECHELLE_DECOR = HAUTEUR_DECOR_MIN \/ ([\d.]+);/)[1]);
+  assert.ok(Math.abs(2.16 * decor - 7) < 1e-9);
+  assert.ok(3.1 * decor > 9.9 && 3.1 * decor <= 10.1);
+});
+
 test('la marche et la course parcourent davantage de distance sans dépasser leur vitesse', () => {
-  for (const [actions, expected] of [[['forward'], 4.2], [['forward', 'sprint'], 6.3]]) {
+  for (const [actions, expected] of [[['forward'], 4.2 * ECHELLE], [['forward', 'sprint'], 6.3 * ECHELLE]]) {
     const w = world(actions);
     for (let i = 0; i < 120; i++) w.walkStep(1 / 120);
     assert.ok(Math.abs(w.pos.z + expected) < 0.001);
   }
 });
 
-test('le saut atteint environ 0,9 m, retombe et interdit le double saut', () => {
+test('le saut atteint environ 0,9 m à l’échelle du modèle, retombe et interdit le double saut', () => {
   const w = world();
   w.sauter();
   const impulsion = w.vy;
@@ -58,12 +72,12 @@ test('le saut atteint environ 0,9 m, retombe et interdit le double saut', () => 
     w.walkStep(1 / 120);
     max = Math.max(max, w.pos.y);
   }
-  assert.ok(max > 0.85 && max < 0.95, `hauteur : ${max}`);
+  assert.ok(max > 0.85 * ECHELLE && max < 0.95 * ECHELLE, `hauteur : ${max}`);
   assert.equal(w.pos.y, 0);
   assert.equal(w.grounded, true);
 });
 
-test('la détection atteint 4 m horizontalement dans les deux vues et respecte les obstacles', () => {
+test('la détection atteint 4 m à l’échelle du modèle dans les deux vues et respecte les obstacles', () => {
   class Vector {
     constructor(x, y, z) { this.x = x; this.y = y; this.z = z; }
     clone() { return new Vector(this.x, this.y, this.z); }
@@ -77,19 +91,19 @@ test('la détection atteint 4 m horizontalement dans les deux vues et respecte l
   let height = 0;
   let blocked = false;
   const context = {
-    THREE: { Vector3: Vector },
+    THREE: { Vector3: Vector }, ECHELLE, YEUX: 1.6 * ECHELLE, YEUX_ACCROUPI: 0.85 * ECHELLE,
     walking: true, crouch: false, pos: new Vector(0, 0, 0),
-    mouse: { set() {} }, camera: { position: new Vector(0, 1.6, 0) }, near: [],
-    ray: { setFromCamera() {}, intersectObjects() { return [{ object: target, point: new Vector(0, 1.6 + height, -distance) }]; } },
+    mouse: { set() {} }, camera: { position: new Vector(0, 1.6 * ECHELLE, 0) }, near: [],
+    ray: { setFromCamera() {}, intersectObjects() { return [{ object: target, point: new Vector(0, (1.6 + height) * ECHELLE, -distance * ECHELLE) }]; } },
     hitWall: () => blocked ? {} : null
   };
   vm.createContext(context);
   vm.runInContext(source.slice(source.indexOf('const PORTEE_INTERACTION'), source.indexOf('let down;')), context);
   for (const cameraDistance of [0, 3]) {
-    context.camera.position.z = cameraDistance;
+    context.camera.position.z = cameraDistance * ECHELLE;
     distance = 4;
     assert.equal(context.objetVise(), target);
-    assert.equal(context.ray.far, Math.hypot(4, 1.75) + cameraDistance);
+    assert.ok(Math.abs(context.ray.far - (Math.hypot(4, 1.75) + cameraDistance) * ECHELLE) < 1e-9);
     distance = 4.001;
     assert.equal(context.objetVise(), null);
     distance = 3.99;
