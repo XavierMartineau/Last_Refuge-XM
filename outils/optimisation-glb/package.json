@@ -1,0 +1,16 @@
+{
+  "name": "optimisation-glb",
+  "private": true,
+  "type": "module",
+  "description": "Optimise les modèles GLB de Last Refuge XM",
+  "scripts": {
+    "optimiser": "node optimiser-glb.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "meshoptimizer": "1.3.0",
+    "sharp": "0.35.6"
+  }
+}
