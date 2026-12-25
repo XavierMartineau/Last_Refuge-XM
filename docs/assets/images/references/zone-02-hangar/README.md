@@ -13,30 +13,30 @@ doivent également être harmonisés avant leur modélisation.
 | Dossier | Contenu |
 |---|---|
 | `01-tunnel` | Tunnel militaire blindé et câbles |
-| `02-hangar` | Grand hangar et véhicules |
-| `03-commandement` | Commandement et surveillance |
-| `04-armurerie` | Armurerie et équipements |
-| `05-combinaisons` | Combinaison et locaux associés |
-| `06-vie` | Locaux du personnel et mobilier |
-| `07-technique` | Générateurs et installations techniques |
-| `08-route-blindee` | Route à conduire, épaves et véhicule à chenilles |
-| `09-securite` | Contrôles d'accès et portes |
-| `10-materiaux` | Références de surfaces pour les futurs matériaux |
-| `11-rampe-ascenseur` | Entrée depuis la rue, rampe et ascenseur à véhicules |
-| `12-aviation` | Avion géant : vues d'ensemble et détails, dont le train d'atterrissage |
-| `13-vues-hangar-aviation` | Vues d'aviation et paires vide/occupé : 37 giga-avion seul, 38 bombardier, 39 autres avions |
-| `14-interieur-avion-transport` | Cockpit, sièges et soute du grand transport |
-| `15-interieur-bombardier` | Cockpit et intérieur du bombardier |
-| `16-autres-avions` | Bombardier et autres aéronefs |
+| `02-rampe-ascenseur` | Entrée depuis la rue, rampe et ascenseur à véhicules |
+| `03-route-blindee` | Route à conduire, épaves et véhicule à chenilles |
+| `04-hangar` | Grand hangar et véhicules |
+| `05-commandement` | Commandement et surveillance |
+| `06-securite` | Contrôles d'accès et portes |
+| `07-armurerie` | Armurerie et équipements |
+| `08-combinaisons` | Combinaison et locaux associés |
+| `09-vie` | Locaux du personnel et mobilier |
+| `10-technique` | Générateurs et installations techniques |
+| `11-hangar-aviation` | Vues d'aviation et paires vide/occupé : 37 giga-avion seul, 38 bombardier, 39 autres avions |
+| `12-giga-avion` | Avion géant : vues d'ensemble et détails, dont le train d'atterrissage |
+| `13-interieur-giga-avion` | Cockpit, sièges et soute du grand transport |
+| `14-interieur-bombardier` | Cockpit et intérieur du bombardier |
+| `15-autres-avions` | Bombardier et autres aéronefs |
+| `16-materiaux` | Références de surfaces pour les futurs matériaux |
 | `17-cartes` | Cartes numérotées en couleur et vue aérienne d'ambiance des hangars |
 
-Dans `11-rampe-ascenseur`, les vues de conduite montrent l'accès à l'ascenseur
+Dans `02-rampe-ascenseur`, les vues de conduite montrent l'accès à l'ascenseur
 du véhicule blindé, distinct du monte-charge de l'avion. Deux planches dans
-`14-interieur-avion-transport` explorent le cockpit, les couloirs, les quartiers
+`13-interieur-giga-avion` explorent le cockpit, les couloirs, les quartiers
 d'équipage et la soute du grand avion ; elles restent à harmoniser entre elles.
 
 Les dossiers de concepts `01` à `16` contiennent au moins huit images. Voir aussi les références du
-[départ du joueur](../zone-01_spawn/) et de la [piste 02-B](../zone-02-B-piste/).
+[départ du joueur](../zone-01-spawn/) et de la [piste 02-B](../zone-02b-piste/).
 Les paires `salle-37`, `salle-38` et `salle-39` montrent chaque hangar
 sans puis avec aéronef ; la salle 37 est réservée au giga-avion. Ces vues
 sont indicatives : leurs proportions et le nombre de moteurs peuvent varier.

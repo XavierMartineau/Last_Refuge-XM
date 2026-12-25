@@ -139,7 +139,7 @@ extérieur. Cette ouverture est une exception au schéma général des portes.
 - Le monde extérieur est ravagé : bâtiments détruits au loin, épaves de
   voitures et avions écrasés au-delà du périmètre militaire. Les structures
   sécurisées et les itinéraires nécessaires à la progression restent intacts.
-- Voir les références séparées dans [`zone-01_spawn`](../zone-01_spawn/).
+- Voir les références séparées dans [`zone-01-spawn`](../zone-01-spawn/).
 
 - À la surface, la rue de la zone 01 mène à une entrée militaire protégée :
   portail, poste de garde, éclairage, caméras et début de la rampe couverte.
@@ -222,7 +222,7 @@ extérieur. Cette ouverture est une exception au schéma général des portes.
   Placer les épaves et les immeubles détruits hors de la piste ; leur aspect
   ne doit pas compromettre l'accès ni le décollage. La faisabilité aéronautique
   du dispositif fictif n'est pas garantie par ces dimensions.
-- Références de la plateforme et de la piste : [`zone-02-B-piste`](../zone-02-B-piste/).
+- Références de la plateforme et de la piste : [`zone-02b-piste`](../zone-02b-piste/).
 - La sortie du sas 36 rejoint le bunker de la zone 03 ; le raccord et
   l'aménagement de ce dernier restent à concevoir séparément.
 - Le bloc de conduite est une **transition distincte à définir** : longue
