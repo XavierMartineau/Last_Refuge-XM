@@ -4,7 +4,9 @@ import { creerEndurance } from "./endurance.mjs";
 import { creerSons } from "./sons.mjs";
 import { creerSauvegardes } from "./sauvegarde.mjs";
 import { buildCharacter, sanitize } from "../../../../assets/creation-personnage/personnage-base.js";
+import { creerTextures, tailleReglee } from "../../commun/textures.mjs";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
@@ -239,45 +241,24 @@ let GFX =
   })() ||
   (PERF ? "moyenne" : "haute");
 if (!GFX_NIVEAUX[GFX]) GFX = "haute";
-const TEXS = new Set(),
-  MATS = new Set();
-function texTaille(t, max) {
-  const im0 = t.userData.img0;
-  if (!im0) return;
-  const w = im0.width,
-    h = im0.height;
-  if (Math.max(w, h) <= max) {
-    if (t.image !== im0) {
-      t.image = im0;
-      t.needsUpdate = true;
-    }
-    return;
-  }
-  const C_ = t.userData.cache || (t.userData.cache = {});
-  let c = C_[max];
-  if (!c) {
-    const k = max / Math.max(w, h);
-    c = document.createElement("canvas");
-    c.width = Math.max(4, Math.round(w * k));
-    c.height = Math.max(4, Math.round(h * k));
-    c.getContext("2d").drawImage(im0, 0, 0, c.width, c.height);
-    C_[max] = c;
-  }
-  if (t.image !== c) {
-    t.image = c;
-    t.needsUpdate = true;
-  }
-}
-function appliquerGraphismes(n) {
+const MATS = new Set();
+const anisotropieGPU = (niveau) => Math.min(niveau, renderer.capabilities.getMaxAnisotropy());
+// Les textures sont décodées dès le chargement à la taille des réglages (ou de ?gfx=).
+const textures = creerTextures({
+  THREE,
+  tailleGPU: renderer.capabilities.maxTextureSize,
+  taille: new URLSearchParams(location.search).has("gfx")
+    ? GFX_NIVEAUX[GFX].tex
+    : tailleReglee(window.LastRefugeReglages.load()),
+  anisotropie: anisotropieGPU(GFX_NIVEAUX[GFX].aniso),
+});
+function appliquerGraphismes(n, tailleTextures) {
   const Q = GFX_NIVEAUX[n] || GFX_NIVEAUX.haute;
   GFX = GFX_NIVEAUX[n] ? n : "haute";
   try {
     localStorage.setItem("z17_gfx", GFX);
   } catch (e) {}
-  TEXS.forEach((t) => {
-    texTaille(t, Q.tex);
-    t.anisotropy = Q.aniso;
-  });
+  textures.appliquer(tailleTextures ?? Q.tex, anisotropieGPU(Q.aniso));
   MATS.forEach((m) => {
     const o = m.userData.orig;
     m.normalMap = Q.normal ? o.normalMap : null;
@@ -301,10 +282,7 @@ function appliquerReglagesGraphiques(respecterUrl = false) {
   const profils = { high: "haute", normal: "moyenne", low: "basse", potato: "potato" };
   const urlExplicite = respecterUrl && new URLSearchParams(location.search).has("gfx");
   if (urlExplicite) return;
-  appliquerGraphismes(profils[reglages.graphicsPreset] || "haute");
-  const taille = reglages.textureSize || Infinity;
-  const limite = reglages.lowEnd ? Math.min(taille, 512) : taille;
-  TEXS.forEach((texture) => texTaille(texture, limite));
+  appliquerGraphismes(profils[reglages.graphicsPreset] || "haute", tailleReglee(reglages));
   const echelle = Math.min(reglages.renderScale / 100, reglages.lowEnd ? 1 : Infinity);
   renderer.setPixelRatio(Math.min(devicePixelRatio, echelle));
   composer.setPixelRatio(Math.min(devicePixelRatio, echelle));
@@ -323,50 +301,18 @@ function enregistrerMateriau(m) {
     roughnessMap: m.roughnessMap,
     metalnessMap: m.metalnessMap,
   };
-  [
-    "map",
-    "emissiveMap",
-    "roughnessMap",
-    "metalnessMap",
-    "normalMap",
-    "aoMap",
-    "alphaMap",
-  ].forEach((k) => {
-    const t = m[k];
-    if (t && t.image && !t.userData.img0) {
-      t.userData.img0 = t.image;
-      TEXS.add(t);
-    }
-  });
 }
 window.Z17_GRAPHISMES = {
   niveaux: Object.keys(GFX_NIVEAUX),
   get: () => GFX,
-  set: appliquerGraphismes,
+  set: (niveau) => appliquerGraphismes(niveau),
+  textures: () => textures.etat(),
 };
 addEventListener("message", (e) => {
   const d = e.data;
   if (d && d.type === "z17_graphismes" && GFX_NIVEAUX[d.niveau])
     appliquerGraphismes(d.niveau);
 });
-const PERF_TEX = 512,
-  texDone = new WeakSet();
-function shrink(t) {
-  if (!t || texDone.has(t) || !t.image) return;
-  texDone.add(t);
-  const im = t.image,
-    w = im.width,
-    h = im.height;
-  if (!w || !h || Math.max(w, h) <= PERF_TEX) return;
-  const k = PERF_TEX / Math.max(w, h),
-    c = document.createElement("canvas");
-  c.width = Math.max(4, Math.round(w * k));
-  c.height = Math.max(4, Math.round(h * k));
-  c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-  t.image = c;
-  t.needsUpdate = true;
-}
-
 // ------------------------------------------------------------------ portes automatiques (même logique que src/z17/z17_autodoors.js)
 const doors = [];
 class AutoDoor {
@@ -668,8 +614,9 @@ function onLoaded(gltf) {
   appliquerReglagesGraphiques(true);
   updatePool();
   lmsg.textContent = "Préparation du rendu…";
-  renderer
-    .compileAsync(scene, camera)
+  textures
+    .appliquer(textures.etat().taille)
+    .then(() => renderer.compileAsync(scene, camera))
     .catch((error) => console.warn("Précompilation des shaders impossible :", error))
     .finally(() => {
       console.info(`Zone 01 prête en ${Math.round(performance.now() - debutPreparation)} ms après le chargement du modèle.`);
@@ -748,52 +695,12 @@ function afficherAccueil() {
     document.body.append(ov);
   }
 }
-class NoBlobTextures {
-  constructor(parser) {
-    this.parser = parser;
-    this.name = "Z17_NO_BLOB";
-    this.cache = new Map();
-  }
-  loadTexture(i) {
-    const json = this.parser.json,
-      def = json.textures[i],
-      src = json.images[def.source];
-    if (!src || src.bufferView === undefined) return null;
-    if (this.cache.has(i)) return this.cache.get(i);
-    const p = this.parser
-      .getDependency("bufferView", src.bufferView)
-      .then((buf) =>
-        createImageBitmap(
-          new Blob([buf], { type: src.mimeType || "image/png" }),
-          {
-            imageOrientation: "none",
-            premultiplyAlpha: "none",
-            colorSpaceConversion: "none",
-          },
-        ),
-      )
-      .then((bmp) => {
-        const t = new THREE.Texture(bmp);
-        t.flipY = false;
-        t.wrapS = t.wrapT = THREE.RepeatWrapping;
-        t.minFilter = THREE.LinearMipmapLinearFilter;
-        t.anisotropy = Math.min(
-          8,
-          renderer.capabilities.getMaxAnisotropy(),
-        );
-        t.name = src.name || "";
-        t.needsUpdate = true;
-        return t;
-      });
-    this.cache.set(i, p);
-    return p;
-  }
-}
 const loader = new GLTFLoader();
-loader.register((p) => new NoBlobTextures(p));
+loader.setMeshoptDecoder(MeshoptDecoder);
+textures.brancher(loader);
 const SOURCES = DANS_NIVEAU_SUIVANT
   ? [NIVEAU_SUIVANT.glb]
-  : ["modeles/z17_monde.glb"];
+  : ["modeles/z17_monde.glb?v=20261225a"];
 const prog = (e) => {
   if (e.total)
     lmsg.textContent = `Chargement… ${Math.round((e.loaded / e.total) * 100)} %`;

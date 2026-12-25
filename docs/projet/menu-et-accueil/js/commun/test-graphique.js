@@ -145,6 +145,8 @@ void main(){vec3 c=texture2D(uScene,v).rgb+uHaloOn*texture2D(uHalo,v).rgb*1.1;c=
     let cibles = null, texture = null, tailleTex = 0, reglage = null;
 
     function texturer(taille) {
+      // WebGL 1 ne répète que des textures en puissance de deux (720 → 512).
+      if (!gl.texStorage2D) taille = 2 ** Math.floor(Math.log2(taille));
       if (taille === tailleTex) return;
       if (texture) gl.deleteTexture(texture);
       const n = taille * taille, data = new Uint32Array(n);
@@ -245,7 +247,7 @@ void main(){vec3 c=texture2D(uScene,v).rgb+uHaloOn*texture2D(uHalo,v).rgb*1.1;c=
   function reglageRendu(valeurs, info) {
     const [largeur, hauteur] = resolution(valeurs, info);
     const voulu = valeurs.textureSize > 0 ? valeurs.textureSize : 4096;
-    const texture = [4096, 2048, 1024, 512].find((t) => t <= voulu && t <= (info.maxTexture || 4096)) || 512;
+    const texture = [4096, 2048, 1024, 720, 512].find((t) => t <= voulu && t <= (info.maxTexture || 4096)) || 512;
     return {
       largeur, hauteur, texture,
       halo: !!valeurs.bloom && !valeurs.lowEnd,

@@ -572,7 +572,7 @@
     "Choisissez un profil ou modifiez les réglages individuellement. Le preset ajusté est disponible après le test de performance.": "Choose a preset or change settings individually. The adjusted preset is available after the performance test.",
     "Taille maximale des textures": "Maximum texture size",
     "Originale": "Original",
-    "Limite la taille des textures de la scène chargée. Les fichiers officiels ne sont pas modifiés ; certaines textures techniques ne peuvent pas être redimensionnées.": "Limits texture sizes in the loaded scene. Original project files are unchanged; some technical textures cannot be resized.",
+    "Les textures de la scène sont créées à cette taille et mises à jour en direct. Une image n’est jamais agrandie : au-delà de sa taille d’origine, l’affichage ne change pas.": "Scene textures are created at this size and updated live. An image is never enlarged: above its original size, nothing changes on screen.",
     "Résolution de rendu maximale": "Maximum render resolution",
     "Limite la résolution de rendu 3D. Le moteur peut encore la réduire automatiquement si le jeu ralentit.": "Limits 3D render resolution. The engine can still lower it automatically if the game slows down.",
     "Halo lumineux": "Bloom",

@@ -13,7 +13,7 @@
     if (!testGraphique) {
       testGraphique = new Promise((resolve, reject) => {
         const s = document.createElement("script");
-        s.src = new URL("test-graphique.js?v=20261222c", SCRIPT_SRC).href;
+        s.src = new URL("test-graphique.js?v=20261225a", SCRIPT_SRC).href;
         s.onload = () => (window.LastRefugeTestGraphique ? resolve(window.LastRefugeTestGraphique) : reject(new Error("Test graphique indisponible")));
         s.onerror = () => { testGraphique = null; reject(new Error("Impossible de charger le test graphique")); };
         document.head.appendChild(s);
@@ -88,8 +88,8 @@
           options: [["custom", "Personnalisé"], ["high", "Haut"], ["normal", "Normal"], ["low", "Faible"], ["potato", "Potato PC"], ["adjusted", "Preset ajusté"]], scope: "jeu",
           desc: "Choisissez un profil ou modifiez les réglages individuellement. Le preset ajusté est disponible après le test de performance." },
         { id: "textureSize", label: "Taille maximale des textures", type: "choice", def: 0,
-          options: [[512, "512 px"], [1024, "1024 px"], [2048, "2048 px"], [4096, "4096 px"], [0, "Originale"]], scope: "jeu",
-          desc: "Limite la taille des textures de la scène chargée. Les fichiers officiels ne sont pas modifiés ; certaines textures techniques ne peuvent pas être redimensionnées." },
+          options: [[512, "512 px"], [720, "720 px"], [1024, "1024 px"], [2048, "2048 px"], [4096, "4096 px"], [0, "Originale"]], scope: "jeu",
+          desc: "Les textures de la scène sont créées à cette taille et mises à jour en direct. Une image n’est jamais agrandie : au-delà de sa taille d’origine, l’affichage ne change pas." },
         { id: "renderScale", label: "Résolution de rendu maximale", type: "slider", def: 100, min: 50, max: 150, step: 10, format: pct, scope: "jeu",
           desc: "Limite la résolution de rendu 3D. Le moteur peut encore la réduire automatiquement si le jeu ralentit." },
         { id: "bloom", label: "Halo lumineux", type: "choice", def: true, options: [[false, "Non"], [true, "Oui"]], scope: "jeu",
@@ -231,7 +231,7 @@
   function benchmarkValues(values, profile, maxTexture) {
     const result = { ...presets[profile] };
     if (Number.isFinite(maxTexture) && maxTexture > 0) {
-      result.textureSize = [4096, 2048, 1024, 512].find((size) => size <= result.textureSize && size <= maxTexture) || 512;
+      result.textureSize = [4096, 2048, 1024, 720, 512].find((size) => size <= result.textureSize && size <= maxTexture) || 512;
     }
     return { ...values, ...result };
   }
