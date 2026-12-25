@@ -101,12 +101,6 @@ Images de référence :
 - Hangar souterrain, route et matériaux : images générées par IA ; voir le [plan de référence](docs/assets/images/references/zone-02_hangar/PLAN-3D.md).
 - Planches de prison et de bunker : références visuelles de salles, couloirs et équipements ; leur source n'est pas précisée.
 
-Textures et modèle 3D provenant de CGTrader :
-
-- Texture de boue (mud) : [hoangduc203 — CGTrader](https://www.cgtrader.com/designers/hoangduc203?utm_source=credit&utm_source=credit_item_page)
-- Eau : [zer0eon — CGTrader](https://www.cgtrader.com/designers/zer0eon?utm_source=credit&utm_source=credit_item_page)
-- Camion-benne (dump truck) : [vejtasa-vojtech — CGTrader](https://www.cgtrader.com/designers/vejtasa-vojtech?utm_source=credit&utm_source=credit_item_page)
-
 Sons du Sas 07 : effets d'interface, mécanismes, outils et ambiance synthétisés avec Web Audio, puis enregistrés en WAV. La [liste des sons](docs/assets/audio/README.md) décrit chaque fichier.
 
 Modèles 3D réalisés avec **Claude AI Pro**.
