@@ -91,6 +91,34 @@ Chemins relatifs à `docs/projet/Sas-07/`. L'ancien moteur ci-dessous est conser
 
 Le test de performance de l'ancien moteur n'est pas disponible dans la zone autonome.
 
+### Textures dynamiques et modèles des scènes
+
+`docs/projet/Sas-07/commun/textures.mjs` crée les textures à la taille choisie dans les réglages et les recrée quand elle change. Toute nouvelle scène doit l'utiliser :
+
+```js
+const textures = creerTextures({
+  THREE,
+  tailleGPU: renderer.capabilities.maxTextureSize,
+  taille: tailleReglee(window.LastRefugeReglages.load())
+});
+textures.brancher(loader);                        // images des GLB
+const mur = textures.dessiner("mur", (ctx, largeur, hauteur) => { /* dessin */ });
+addEventListener("lastrefuge-reglages", () =>
+  textures.appliquer(tailleReglee(window.LastRefugeReglages.load())));
+```
+
+Fournir les images des GLB jusqu'à 4096 px pour profiter des grandes tailles : le module réduit, mais n'agrandit pas.
+
+`outils/optimisation-glb/` allège un modèle avant de l'ajouter au jeu (Node.js requis) :
+
+```text
+cd outils/optimisation-glb
+npm install
+node optimiser-glb.mjs original.glb optimise.glb
+```
+
+L'outil refuse d'écrire le fichier si un nom, une position ou une métadonnée a changé. La scène doit appeler `loader.setMeshoptDecoder(MeshoptDecoder)`.
+
 ### Monde et générateurs
 
 Chemins relatifs à `docs/projet/Sas-07/01-zone-accueil/`. Voir aussi le [README de la zone](../docs/projet/Sas-07/01-zone-accueil/README.md).

@@ -13,7 +13,9 @@ connexion Internet est nécessaire. Pour développer en local uniquement, lancez
 - `css/index.css` : présentation du HUD et des commandes.
 - `js/index.js` : scène, déplacements, collisions, interactions et réglages.
 - `js/quete.mjs`, `js/endurance.mjs`, `js/sons.mjs` : quête, sprint et sons.
-- `modeles/z17_monde.glb` : monde importé.
+- `modeles/z17_monde.glb` : monde importé, puis optimisé avec `outils/optimisation-glb/`.
+  L'original reste dans `a_integrer_avec_ia/dans_le_projet/Depart/z17_monde_depart.zip`.
+- `../commun/textures.mjs` : textures dynamiques, partagées par toutes les scènes.
 - `three-mesh-bvh` (jsDelivr, déclaré dans l'importmap de `index.html`) :
   accélère les rayons de collision et de visée. Les BVH et les shaders sont
   préparés pendant l'écran de chargement pour éviter une saccade au départ.
@@ -83,7 +85,11 @@ halo, luminosité et distance sont appliqués en direct. La scène accepte aussi
 `{ type: 'z17_graphismes', niveau: 'potato' }`. Les niveaux de cette API sont
 `ultra`, `haute`, `moyenne`, `basse` et `potato`. Une valeur `gfx` dans l'URL
 prend priorité au chargement ; une modification des réglages reprend ensuite
-la priorité. Les ombres et le test de performance ne sont pas disponibles ici.
+la priorité. Les textures sont créées à 512, 720, 1024, 2048 ou 4096 px selon le
+réglage, sans jamais agrandir une image : celles de cette zone font au plus
+1536 px, donc 2048 et 4096 px y donnent le même rendu que « Originale ».
+`window.Z17_GRAPHISMES.textures()` indique la taille et la mémoire estimée.
+Les ombres et le test de performance ne sont pas disponibles ici.
 
 La zone de départ est accessible en test bêta V1 depuis le dossier SAS-07,
 sans obligation de terminer la fiche d'écrou. L'ancien
