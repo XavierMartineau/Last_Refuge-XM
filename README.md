@@ -103,6 +103,10 @@ Images de référence :
 
 Sons du Sas 07 : effets d'interface, mécanismes, outils et ambiance synthétisés avec Web Audio, puis enregistrés en WAV. La [liste des sons](docs/assets/audio/README.md) décrit chaque fichier.
 
+Sons externes :
+
+- Bulldozer : effet sonore de [freesound_community](https://pixabay.com/users/freesound_community-46691455/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=25700), via [Pixabay](https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=25700) ; [page Freesound](https://freesound.org/s/165199/).
+
 Modèles 3D réalisés avec **Claude AI Pro**.
 
 Bibliothèques et polices utilisées :
