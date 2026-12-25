@@ -120,11 +120,11 @@ véhicule : ce sont uniquement des repères de formes pour le jeu.
 
 ## Images
 
-Les 13 nouvelles vues sont dans le [dossier des 13 vues](13-vues-a-valider/) :
+Les 13 nouvelles vues sont dans le [dossier des 13 vues](01-vues-a-valider/) :
 face, côtés, dessus, trois-quarts, arrière, dessous, détails, baie ouverte,
 génératrice et ambiance. Les vues précédentes validées sont dans le
-[dossier des nouvelles vues](nouvelles-vues-a-verifier/) ; les pièces
-démontées sont dans le [dossier turbos](turbos/). Certaines vues de détail
+[dossier des nouvelles vues](02-nouvelles-vues-a-verifier/) ; les pièces
+démontées sont dans le [dossier turbos](03-turbos/). Certaines vues de détail
 montrent seulement une partie du moteur ou un turbo isolé : elles ne
 représentent pas l'ensemble des douze turbos.
 
