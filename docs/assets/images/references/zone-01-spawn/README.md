@@ -61,8 +61,6 @@ et les accès restent à vérifier en 3D.
   utiliser ses plaques, leur épaisseur et leur disposition pour toutes les
   futures vues et sections. Les vues précédentes ne suivent pas toutes cette
   référence et restent à reprendre.
-- [Archive des références du petit véhicule](04-vehicule-chenilles/petit-crawler-references.zip) :
-  images actuelles, y compris les propositions à vérifier.
 - Premières vues inspirées de cette référence :
   [face](04-vehicule-chenilles/petit-crawler/exterieur/17-face-reference-blindage.webp),
   [profil gauche](04-vehicule-chenilles/petit-crawler/exterieur/18-profil-gauche-reference-blindage.webp) et
@@ -138,21 +136,16 @@ cohérent. Le profil droit ressemble au profil gauche et la vue arrière trois
 quarts ajoute un treuil à l'arrière : ces détails sont à corriger. Les mécanismes,
 dimensions, capacités et accès ne sont pas validés par les images.
 
-Pour le grand véhicule, le schéma ci-dessous fait référence au nombre et à la
+Pour le grand véhicule, la description ci-dessus fait référence au nombre et à la
 position des roues ; les images ne prouvent pas le fonctionnement des
 suspensions ou de la direction.
 
 ### Roues jumelées et petit camion
 
-- [Schéma de référence : 32 roues et 9 essieux](04-vehicule-chenilles/schema-roues-crawler.svg)
-- [Détail d'un essieu à roues jumelées](04-vehicule-chenilles/concept-roues-jumelees-detail.png)
-- [Petit camion dans le compartiment](04-vehicule-chenilles/concept-petit-camion-interieur.png)
-- [Passage piéton vers le petit camion](04-vehicule-chenilles/concept-passage-interieur.png)
-
 Les images de compartiment, de passage et de rampe illustrent l'ancien petit
 camion : elles restent des références d'aménagement, pas du nouveau design.
 
-Le schéma fixe le nombre et la disposition des roues ; sur une vue de profil,
+La description fixe le nombre et la disposition des roues ; sur une vue de profil,
 les roues intérieures jumelées sont cachées derrière les roues extérieures.
 Les images générées peuvent ne pas représenter correctement leur jumelage,
 notamment celui de l'essieu directeur arrière.

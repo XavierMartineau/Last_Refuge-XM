@@ -111,7 +111,7 @@ Les dépendances Python de ces générateurs ne sont pas toutes fournies ; elles
 
 ## Bibliothèque du personnage 3D
 
-`docs/assets/creation-personnage/personnage-base.js` construit le modèle provisoire partagé par l'aperçu et le jeu. Les anciens modèles GLB et leurs modules sont conservés dans `a_integrer_avec_ia/dans_le_projet/personnages_archive.zip` et `armes_archive.zip` ; les deux archives comprennent aussi des copies des fichiers d'intégration originaux. Les sauvegardes existantes dans le navigateur ne sont pas modifiées.
+`docs/assets/creation-personnage/personnage-base.js` construit le modèle provisoire partagé par l'aperçu et le jeu. Les anciens modèles GLB et leurs modules sont conservés dans `a_integrer_avec_ia/dans_le_projet/A refaire/personnages_archive.zip` et `armes_archive.zip` ; les deux archives comprennent aussi des copies des fichiers d'intégration originaux. Les sauvegardes existantes dans le navigateur ne sont pas modifiées.
 
 ## Ressources non textuelles
 
