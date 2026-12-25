@@ -8,4 +8,4 @@ cotés. Certaines montrent un avion avec un nombre de moteurs incorrect : le
 modèle définitif doit avoir six moteurs par aile. En particulier, la vue
 `vue-avion-sur-plateforme-en-surface.webp` ne représente pas encore cet avion.
 Pour les dimensions et le fonctionnement en jeu, se reporter au
-[plan de construction du hangar](../../zone-02_hangar/PLAN-3D.md).
+[plan de construction du hangar](../../zone-02-hangar/PLAN-3D.md).
