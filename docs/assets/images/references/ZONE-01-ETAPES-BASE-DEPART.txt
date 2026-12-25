@@ -13,7 +13,7 @@
 
 Documents lus pour cette étape (et rien d'autre) :
   - LISEZ-MOI-ZONES.md (ordre de lecture et chargement des scènes)
-  - zone-01_spawn/README.md
+  - zone-01-spawn/README.md
   - PLAN-3D.md, section « Départ du joueur et accès depuis la rue »
     + section « Modélisation et vérifications » (seulement ces parties)
   - Images : 01-chambre (11), 02-petit-hangar (10), 04-batiment-exterieur (2)

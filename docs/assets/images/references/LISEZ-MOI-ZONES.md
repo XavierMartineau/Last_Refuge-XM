@@ -3,13 +3,13 @@
 Ne lis pas toutes les images de l'archive au départ. Travaille une zone à la
 fois, dans cet ordre :
 
-1. **`zone-01_spawn`** : lis d'abord son README, puis examine seulement les
+1. **`zone-01-spawn`** : lis d'abord son README, puis examine seulement les
    images de cette zone. Commence la construction de la zone 01 et vérifie ses
    accès avant de passer à la suite.
-2. **`zone-02_hangar`** : au moment de construire le hangar, lis son README et
+2. **`zone-02-hangar`** : au moment de construire le hangar, lis son README et
    son `PLAN-3D.md`, puis examine les images des espaces nécessaires à l'étape
    en cours. Ne charge pas toutes les images du hangar d'un seul coup.
-3. **`zone-02-B-piste`** : lorsque le hangar et l'avion sont prêts pour la
+3. **`zone-02b-piste`** : lorsque le hangar et l'avion sont prêts pour la
    transition, lis les consignes disponibles et examine les références de la
    piste de départ.
 4. **`zone-02c-piste-bunker`** : au moment de construire l'arrivée, lis son

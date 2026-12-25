@@ -83,4 +83,4 @@ manette.
 Ces dispositifs sont fictifs et ne constituent pas des plans d'ingénierie.
 Les [références visuelles](../../../assets/images/references/zone-02c-piste-bunker/)
 servent à l'ambiance ; le nombre de moteurs et les dimensions sont ceux du
-[plan du hangar](../../../assets/images/references/zone-02_hangar/PLAN-3D.md).
+[plan du hangar](../../../assets/images/references/zone-02-hangar/PLAN-3D.md).
