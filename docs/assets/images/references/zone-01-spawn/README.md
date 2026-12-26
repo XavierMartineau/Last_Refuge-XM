@@ -15,6 +15,8 @@
 | [10-chasse-neige](10-chasse-neige/) | Chasse-neige et moteur |
 | [11-ependeuse](11-ependeuse/) | Épandeuse |
 | [12-supercar](12-supercar/) | Supercar : véhicules et moteur |
+| [13-deneigeuse](13-deneigeuse/) | Déneigeuse (à compléter) |
+| [14-roche](14-roche/) | Roches (à compléter) |
 
 ## Nouveau concept du véhicule
 
