@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Décor commun des menus : couleurs sobres (gris, os, un seul rouge éteint),
+   image de fond des pages « dossier » et visuels des salles.
+   À charger après la feuille de la page.
+   ========================================================================== */
+body,
+body.title-page {
+  --os: #d9d4c9;
+  --acier: #a4a6a3;
+  --rouge: #b04a3e;
+  --toxic: var(--acier);
+  --c-sang: var(--rouge);
+  --c-sang-fonce: #4a2a26;
+  --c-toxique: var(--os);
+  --c-toxique-fonce: #2b2d2d;
+  --c-froid: var(--os);
+  --c-froid-fonce: #2b2d2d;
+  --c-rouille: var(--os);
+  --c-rouille-fonce: #2b2d2d;
+  --c-ecchymose: var(--acier);
+}
+
+/* ---------- images de fond : naturelles, un peu désaturées ---------- */
+.title-screen__feed .cctv__feed { filter: grayscale(.35) contrast(1.06) brightness(.8); }
+
+/* plus de teinte verte, de gyrophare ni d'éclair d'alarme */
+.title-screen__grade,
+.title-screen .title-screen__siren { display: none; }
+.title-screen .title-screen__feed::before { content: none; }
+.title-screen__grain { opacity: .18; }
+
+.title-screen__feed::after {
+  background:
+    linear-gradient(90deg, rgba(6, 7, 8, .88) 0%, rgba(6, 7, 8, .62) 32%, rgba(6, 7, 8, .08) 66%, transparent 100%),
+    linear-gradient(0deg, rgba(6, 7, 8, .82) 0%, transparent 30%);
+}
+
+/* le plan d'évasion pose ses cartes sur l'image : fond plus discret */
+.page-info .title-screen__feed .cctv__feed { filter: grayscale(.4) brightness(.5); }
+
+/* ---------- titres et commandes ---------- */
+.title-screen__logo-red { color: var(--rouge); text-shadow: 0 4px 30px rgba(0, 0, 0, .8); }
+.title-screen__mark .brand__bars { stroke: var(--rouge); }
+.title-screen__rec { color: var(--rouge); }
+.title-screen__tagline,
+.page-mode .title-screen__tagline,
+.page-info .title-screen__tagline { color: #bdb8ad; }
+
+.page-mode .mode-screen__title em,
+.page-info .plan-screen__title em { color: #a9a59b; text-shadow: 0 4px 30px rgba(0, 0, 0, .8); }
+
+.title-menu__item::before { box-shadow: none; }
+.title-menu__item:hover,
+.title-menu__item:focus-visible { text-shadow: 0 2px 12px rgba(0, 0, 0, .9); }
+.page-mode .mode-menu__lock { border-color: rgba(217, 212, 201, .4); color: var(--os); background: none; }
+
+.title-page .lang-switch button[aria-pressed="true"] { border-color: var(--os); color: #111; background: var(--os); box-shadow: none; }
+.plan-screen__reset { color: var(--os); }
+
+/* ---------- plan d'évasion ---------- */
+.page-info .plan-step::before { background: rgba(217, 212, 201, .45); box-shadow: none; }
+.page-info .plan-step__image img { filter: grayscale(.3) brightness(.85); }
+.page-info .plan-step:not(.is-locked):hover .plan-step__image img { filter: grayscale(.15) brightness(1); }
+.page-info .plan-step__image::after { background: linear-gradient(0deg, rgba(8, 9, 10, .92), transparent 55%); }
+.page-info .plan-step:not(.is-locked):hover,
+.page-info .plan-step:not(.is-locked):focus-within { box-shadow: 0 22px 48px rgba(0, 0, 0, .6); }
+.page-info .plan-step__number { text-shadow: 0 4px 20px rgba(0, 0, 0, .9); }
+.page-info .step-lock strong { border-color: rgba(217, 212, 201, .4); color: var(--os); }
+
+.page-info .plan-step .hub-button--primary,
+.page-info .plan-step .hub-button--alarm:not([aria-disabled="true"]) {
+  border-color: rgba(217, 212, 201, .5);
+  background: linear-gradient(180deg, #3b3e3e, #262828);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .5);
+}
+
+.page-info .plan-step .hub-button--primary:hover,
+.page-info .plan-step .hub-button--primary:focus-visible,
+.page-info .plan-step .hub-button--alarm:not([aria-disabled="true"]):hover,
+.page-info .plan-step .hub-button--alarm:not([aria-disabled="true"]):focus-visible {
+  border-color: var(--os);
+  background: linear-gradient(180deg, #555958, #363939);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .55);
+}
+
+/* ---------- pages « dossier » : un lieu derrière chaque page ---------- */
+.page-choix,
+.page-dev,
+.page-not-found,
+.page-createur {
+  background:
+    linear-gradient(180deg, rgba(8, 9, 10, .74), rgba(8, 9, 10, .92) 75%),
+    var(--decor-image) center / cover no-repeat fixed,
+    #08090a;
+}
+
+.page-choix { --decor-image: url("../../../../assets/images/menu/cctv/cam12-ville-detruite.webp"); }
+.page-dev { --decor-image: url("../../../../assets/images/menu/cctv/cam08-centre-de-controle.webp"); }
+.page-not-found { --decor-image: url("../../../../assets/images/menu/cctv/cam10-tunnel-epaves.webp"); }
+.page-createur { --decor-image: url("../../../../assets/images/menu/cctv/cam07-couloir-quartiers.webp"); }
+
+.page-createur #stage {
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 45%, rgba(10, 12, 12, .2), rgba(8, 9, 10, .75)),
+    var(--decor-image) center / cover no-repeat;
+}
+
+.page-options .options-host .rg { --rg-toxic: #a4a6a3; --rg-hz: #8a372e; --rg-hz2: #b04a3e; background: linear-gradient(180deg, #141616, #0a0b0c); }
+
+/* rouge éteint sur les boutons, titres et repères */
+.page-choix, .page-dev, .page-not-found, .page-createur {
+  --hazard: #a8463a;
+  --hazard-light: #b04a3e;
+  --alarm: #8a372e;
+  --alarm-light: #c4685b;
+}
+
+.action-button--primary,
+.page-choix .er-choose { border-color: #b04a3e; background: linear-gradient(180deg, #8a372e, #652821); }
+.action-button--primary:hover,
+.page-choix .er-choose:hover { background: linear-gradient(180deg, #a24438, #7a3128); }
+.page-dev .dev-hero svg,
+.page-dev .bunker-strip,
+.page-not-found .bunker-strip { filter: grayscale(.75); }
+.page-dev .dev-header__status { border-color: rgba(217, 212, 201, .3); background: #101213; }
+
+/* petits textes : rouge plus clair pour rester lisibles */
+.eyebrow,
+.page-choix .choix-warning a,
+.page-choix .er-detail__code,
+.page-choix .er-item__code,
+.page-choix .er-detail__story span { color: #d08a7e; }
+
+/* contraste renforcé : fonds unis */
+:root[data-contrast="high"] :is(.page-choix, .page-dev, .page-not-found, .page-createur),
+:root[data-contrast="high"] .page-createur #stage { background: #050606; }
+
+/* ---------- choix de la salle ---------- */
+.page-choix .choix-intro {
+  background: linear-gradient(90deg, rgba(10, 12, 12, .94), rgba(10, 12, 12, .72));
+}
+
+.page-choix .er-item { overflow: hidden; background: rgba(12, 14, 13, .9); }
+
+.page-choix .er-item__photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 46%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .6;
+  filter: grayscale(.25);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%);
+  mask-image: linear-gradient(90deg, transparent, #000 70%);
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.page-choix .er-item > span { position: relative; }
+.page-choix .er-item--soon .er-item__photo { filter: grayscale(.9) brightness(.6); }
+.page-choix .er-item:hover .er-item__photo,
+.page-choix .er-item[aria-checked="true"] .er-item__photo { opacity: .95; }
+:root[data-contrast="high"] .page-choix .er-item__photo { display: none; }
+
+.page-choix .er-detail { padding-top: 0; background: rgba(11, 13, 12, .94); }
+
+.page-choix .er-detail__photo {
+  position: relative;
+  height: clamp(170px, 24vh, 260px);
+  margin: 0 -20px -58px;
+  overflow: hidden;
+}
+
+.page-choix .er-detail__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(.25) brightness(.9);
+}
+
+.page-choix .er-detail__photo.is-soon img { filter: grayscale(.85) brightness(.55); }
+
+.page-choix .er-detail__photo::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(11, 13, 12, 1), rgba(11, 13, 12, .1) 70%);
+  content: "";
+}
+
+.page-choix .er-detail header { position: relative; text-shadow: 0 2px 10px #000; }

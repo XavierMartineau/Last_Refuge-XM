@@ -6,9 +6,9 @@ import { buildCharacter } from '../../../../assets/creation-personnage/personnag
 const stage = document.getElementById('stage');
 const loading = document.getElementById('stage-loading');
 try {
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.setClearColor(0x171b16);
+  renderer.setClearColor(0x000000, 0); // le décor vient de commun/decor.css
   stage.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   scene.add(new THREE.HemisphereLight(0xe4e9dc, 0x464039, 2));
