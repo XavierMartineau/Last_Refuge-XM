@@ -29,7 +29,7 @@ doivent également être harmonisés avant leur modélisation.
 | `15-autres-avions` | Bombardier et autres aéronefs |
 | `16-materiaux` | Références de surfaces pour les futurs matériaux |
 | `17-cartes` | Cartes numérotées en couleur et vue aérienne d'ambiance des hangars |
-| [`18-vehicules`](18-vehicules/) | Véhicules : cabine à soute grillagée, giga-avion (vues à valider), [moteur V16](18-vehicules/moteur-v16/README.md), hélicoptère CH-47, ambulance et voitures |
+| [`18-vehicules`](18-vehicules/) | Véhicules : cabine à soute grillagée et giga-avion (vues à valider) |
 
 Dans `02-rampe-ascenseur`, les vues de conduite montrent l'accès à l'ascenseur
 du véhicule blindé, distinct du monte-charge de l'avion. Deux planches dans
