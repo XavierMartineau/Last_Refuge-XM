@@ -30,7 +30,6 @@
       : "Terminez l’étape 01 pour pouvoir choisir une salle.";
     $("er-list").innerHTML = [...rooms].sort(sorters[sortKey]).map((room) => `
       <button type="button" role="radio" class="er-item${room.url ? "" : " er-item--soon"}" data-id="${esc(room.id)}" aria-checked="${room.id === focusedId}">
-        ${room.image ? `<img class="er-item__photo" src="${esc(room.image)}" alt="" width="1120" height="630" decoding="async">` : ""}
         <span class="er-item__code">${esc(room.code)}</span>
         <span class="er-item__name">${esc(room.name)}${room.url && room.id === progress.roomId ? " <em>✔ CHOISIE</em>" : ""}</span>
         <span class="er-item__stats">
