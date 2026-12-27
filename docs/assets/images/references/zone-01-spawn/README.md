@@ -12,11 +12,10 @@
 | [07-camion-support](07-camion-support/) | Camion de support |
 | [08-dumptruck](08-dumptruck/) | Camion-benne minier et moteur |
 | [09-bulldozer](09-bulldozer/) | Bulldozer |
-| [10-chasse-neige](10-chasse-neige/) | Chasse-neige et moteur |
-| [11-ependeuse](11-ependeuse/) | Épandeuse |
-| [12-supercar](12-supercar/) | Supercar : véhicules et moteur |
-| [13-deneigeuse](13-deneigeuse/) | Déneigeuse (à compléter) |
-| [14-roche](14-roche/) | Roches (à compléter) |
+| [10-supercar](10-supercar/) | Supercar : véhicules et moteur |
+| [11-fondoir-neige](11-fondoir-neige/) | Fondoir à neige mobile thermique (à compléter) |
+| [12-poseur-pont](12-poseur-pont/) | Poseur de ponts articulé (à compléter) |
+| [13-foreuse-geante](13-foreuse-geante/) | Foreuse géante à roue-pelle (à compléter) |
 
 ## Nouveau concept du véhicule
 
