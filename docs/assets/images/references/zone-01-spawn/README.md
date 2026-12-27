@@ -15,9 +15,7 @@
 | [10-supercar](10-supercar/) | Supercar : véhicules et moteur |
 | [11-poseur-pont](11-poseur-pont/) | Poseur de ponts articulé (à compléter) |
 | [12-foreuse-geante](12-foreuse-geante/) | Foreuse géante à roue-pelle (à compléter) |
-| [13-asphalteuse](13-asphalteuse/) | Finisseuse d'asphalte (à compléter) |
-| [14-rouleau-compresseur](14-rouleau-compresseur/) | Rouleau compresseur (à compléter) |
-| [15-camion-benne-glace](15-camion-benne-glace/) | Camion-benne pour les blocs de glace (à compléter) |
+| [13-camion-glace](13-camion-glace/) | Camion à glace : véhicule et moteur cryogénique |
 
 ## Nouveau concept du véhicule
 
