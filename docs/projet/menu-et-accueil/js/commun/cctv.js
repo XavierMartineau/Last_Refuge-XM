@@ -20,7 +20,6 @@
     const etiquette = mur.querySelector("[data-cctv-label]");
     const horloges = mur.querySelectorAll("[data-cctv-clock]");
     const cameras = Array.from(mur.querySelectorAll("[data-cctv-cam]"));
-    const rotation = Number(mur.dataset.cctvRotation) || ROTATION_MS;
     let courante = Math.max(0, cameras.findIndex((b) => b.getAttribute("aria-pressed") === "true"));
     let minuterie = 0;
     let horloge = 0;
@@ -42,17 +41,8 @@
       const camera = cameras[i];
       courante = i;
       cameras.forEach((b, k) => b.setAttribute("aria-pressed", k === i ? "true" : "false"));
-      const appliquer = async () => {
-        const suivante = new Image();
-        suivante.src = camera.dataset.src;
-        try { await suivante.decode(); } catch (erreur) {
-          console.warn("Image de caméra indisponible :", camera.dataset.src);
-          if (courante === i) mur.classList.remove("is-switching");
-          return;
-        }
-        if (courante !== i) return; // une autre caméra a été demandée entre-temps
+      const appliquer = () => {
         flux.src = camera.dataset.src;
-        if (camera.dataset.theme) mur.dataset.theme = camera.dataset.theme;
         flux.alt = t(camera.dataset.alt || "");
         if (etiquette) etiquette.textContent = t(camera.dataset.label || "");
         mur.classList.remove("is-switching");
@@ -72,7 +62,7 @@
       minuterie = setTimeout(() => {
         afficher(courante + 1, false);
         planifier();
-      }, rotation);
+      }, ROTATION_MS);
     }
 
     function tic() {

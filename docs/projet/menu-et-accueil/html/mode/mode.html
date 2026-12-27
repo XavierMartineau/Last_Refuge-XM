@@ -10,15 +10,13 @@
     <link rel="stylesheet" href="../../css/commun/site.css?v=20261222">
     <link rel="stylesheet" href="../../css/commun/ecran-titre.css?v=20261222b">
     <link rel="stylesheet" href="../../css/mode/mode.css?v=20261222c">
-    <link rel="stylesheet" href="../../css/commun/decor.css?v=20261227b">
-    <script src="../../js/commun/langue.js?v=20261227b"></script>
+    <script src="../../js/commun/langue.js?v=20261225a"></script>
     <script src="../../js/commun/preferences.js" defer></script>
     <script src="../../js/commun/reglages.js?v=20261225a" defer></script>
     <script src="../../js/commun/ambiance-menu.js" defer></script>
     <script src="../../js/commun/manette-menus.js?v=20261204d" defer></script>
     <script src="../../js/commun/content.js" data-page="mode" data-source="../../data/content.json" defer></script>
-    <script src="../../js/commun/cctv.js?v=20261227b" defer></script>
-    <script src="../../js/commun/decor.js?v=20261227b" defer></script>
+    <script src="../../js/commun/cctv.js" defer></script>
     <script src="../../js/mode/mode.js?v=20261222" defer></script>
   </head>
   <body class="page-mode title-page" data-device-gate>
@@ -28,10 +26,12 @@
       <p>Le terminal du pénitencier exige une tablette ou un ordinateur d’au moins 768 pixels de largeur.</p>
     </div></div>
     <a class="skip-link" href="#mode-content">Choisir un plan d’évasion</a>
-    <main class="title-screen title-screen--noir mode-screen" id="mode-content">
+    <main class="title-screen mode-screen" id="mode-content">
       <div class="title-screen__feed" aria-hidden="true">
-        <img class="cctv__feed" data-mode-feed src="../../../../assets/images/menu/deux-portes.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
-        <span class="title-screen__noir"></span>
+        <img class="cctv__feed" data-mode-feed src="../../../../assets/images/menu/cctv/cam04-tunnel-porte-blindee.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+        <span class="title-screen__grade"></span>
+        <span class="title-screen__siren"></span>
+        <span class="title-screen__grain"></span>
       </div>
 
       <header class="title-screen__top mode-screen__top">
@@ -40,12 +40,13 @@
 
       <section class="title-screen__menu mode-screen__menu" aria-labelledby="mode-title">
         <h1 id="mode-title" class="mode-screen__title"><span data-content="heading">Comment comptez-vous</span> <em data-content="headingEmphasis">vous évader ?</em></h1>
+        <p class="title-screen__tagline mode-screen__intro" data-content="intro">Les cellules sont ouvertes, les gardes ont disparu. Choisissez votre plan d’évasion avant que les infectés ne remplissent le bloc.</p>
         <nav class="title-menu mode-menu" aria-label="Plans d’évasion">
-          <a class="title-menu__item mode-menu__item" href="../info/info.html" data-feed="../../../../assets/images/menu/deux-portes.webp">
+          <a class="title-menu__item mode-menu__item" href="../info/info.html" data-feed="../../../../assets/images/menu/cctv/cam04-tunnel-porte-blindee.webp" data-label="CAM 04 · TUNNEL / PORTE BLINDÉE">
             <span class="mode-menu__label" data-content="soloTitle">En solo</span>
             <span class="mode-menu__desc" data-content="soloText">Un détenu, une cellule, une seule chance. Préparez votre survivant et tentez l’évasion seul.</span>
           </a>
-          <button class="title-menu__item mode-menu__item is-locked" type="button" aria-disabled="true" data-feed="../../../../assets/images/menu/deux-portes.webp">
+          <button class="title-menu__item mode-menu__item is-locked" type="button" aria-disabled="true" data-feed="../../../../assets/images/menu/cctv/cam09-poste-exterieur.webp" data-label="CAM 09 · POSTE DE GARDE / PORTE FORTIFIÉE">
             <span class="mode-menu__label"><span data-content="multiTitle">Multijoueur</span> <small class="mode-menu__lock">À VENIR</small></span>
             <span class="mode-menu__desc" data-content="multiText">Une évasion en équipe se prépare dans la cour. Le mode multijoueur n’est pas encore disponible.</span>
           </button>
@@ -54,6 +55,7 @@
 
       <footer class="title-screen__bottom">
         <a class="title-screen__dev" href="../dev/dev.html">DEV MODE</a>
+        <p class="title-screen__osd" aria-live="off"><span class="title-screen__rec">REC</span> <span data-mode-label>CAM 04 · TUNNEL / PORTE BLINDÉE</span> <time data-cctv-clock>--</time></p>
       </footer>
     </main>
   </body>

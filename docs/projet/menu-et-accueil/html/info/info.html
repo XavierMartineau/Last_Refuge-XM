@@ -10,17 +10,15 @@
     <link rel="stylesheet" href="../../css/commun/site.css?v=20261222">
     <link rel="stylesheet" href="../../css/commun/ecran-titre.css?v=20261222b">
     <link rel="stylesheet" href="../../css/info/info.css?v=20261222b">
-    <link rel="stylesheet" href="../../css/commun/decor.css?v=20261227b">
-    <script src="../../js/commun/langue.js?v=20261227b"></script>
+    <script src="../../js/commun/langue.js?v=20261225a"></script>
     <script src="../../js/commun/preferences.js" defer></script>
     <script src="../../js/commun/reglages.js?v=20261225a" defer></script>
     <script src="../../js/commun/ambiance-menu.js" defer></script>
     <script src="../../js/commun/manette-menus.js?v=20261204d" defer></script>
     <script src="../../js/commun/content.js" data-page="info" data-source="../../data/content.json?v=20261204h" defer></script>
     <script src="../../js/commun/progression.js" defer></script>
-    <script src="../../js/commun/escape-rooms.js?v=20261227b" defer></script>
-    <script src="../../js/commun/cctv.js?v=20261227b" defer></script>
-    <script src="../../js/commun/decor.js?v=20261227b" defer></script>
+    <script src="../../js/commun/escape-rooms.js?v=20261211a" defer></script>
+    <script src="../../js/commun/cctv.js" defer></script>
     <script src="../../js/info/info.js?v=20261222" defer></script>
   </head>
   <body class="page-info title-page" data-device-gate>
@@ -30,10 +28,12 @@
       <p>Le terminal du pénitencier exige une tablette ou un ordinateur d’au moins 768 pixels de largeur.</p>
     </div></div>
     <a class="skip-link" href="#hub-content">Aller au plan d’évasion</a>
-    <main class="title-screen title-screen--noir plan-screen" id="hub-content">
+    <main class="title-screen plan-screen" id="hub-content">
       <div class="title-screen__feed" aria-hidden="true">
         <img class="cctv__feed" src="../../../../assets/images/menu/cctv/cam07-couloir-quartiers.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
-        <span class="title-screen__noir"></span>
+        <span class="title-screen__grade"></span>
+        <span class="title-screen__siren"></span>
+        <span class="title-screen__grain"></span>
       </div>
 
       <div id="hub-overview" class="plan-screen__overview">
@@ -43,6 +43,7 @@
 
         <section class="plan-screen__intro" aria-labelledby="hub-title">
           <h1 id="hub-title" class="plan-screen__title"><span data-content="heading">Votre évasion</span> <em data-content="headingEmphasis">se prépare.</em></h1>
+          <p class="title-screen__tagline plan-screen__lead" data-content="intro">Bienvenue au pénitencier militaire XM, une escape room de survie en développement. Créez votre détenu, repérez les secteurs du bloc et préparez-vous avant le signal.</p>
         </section>
 
         <div class="plan-steps" role="list">
@@ -51,6 +52,7 @@
             <div class="plan-step__body">
               <div class="plan-step__head"><span class="plan-step__number">01</span><span class="hub-badge hub-badge--active"><i></i> DISPONIBLE</span></div>
               <h2 id="character-title" data-content="stepOneTitle">Fiche d’écrou</h2>
+              <p class="plan-step__text" data-content="stepOneText">Découvrez le personnage provisoire ; sa personnalisation et les armes sont temporairement indisponibles.</p>
               <a class="hub-button hub-button--primary" id="open-creator" href="../createur-personnage/createur-personnage.html"><span class="open-creator__label">Voir le personnage provisoire</span><span aria-hidden="true">▶</span></a>
             </div>
             <div class="step-lock" aria-hidden="true"><strong></strong></div>
@@ -61,6 +63,7 @@
             <div class="plan-step__body">
               <div class="plan-step__head"><span class="plan-step__number">02</span><span class="hub-badge">VERROUILLÉE</span></div>
               <h2 id="rooms-title" data-content="stepTwoTitle">Salle d’évasion</h2>
+              <p class="plan-step__text" data-content="stepTwoText">Consultez les dossiers des escape rooms, classés par difficulté, nombre de salles et durée, puis choisissez la vôtre.</p>
               <p class="launch-summary" id="room-summary">Aucune salle choisie.</p>
               <a class="hub-button hub-button--primary" id="choose-room" href="../choix-salle/choix-salle.html"><span id="choose-room-label">Trouver ma salle d’évasion</span><span aria-hidden="true">▶</span></a>
             </div>
@@ -72,6 +75,7 @@
             <div class="plan-step__body">
               <div class="plan-step__head"><span class="plan-step__number">03</span><span class="hub-badge hub-badge--test"><i></i> PROTOTYPE JOUABLE</span></div>
               <h2 id="launch-title" data-content="stepThreeTitle">Prêt à franchir le mur ?</h2>
+              <p class="plan-step__text" data-content="stepThreeText">Vérifiez votre détenu et le dossier choisi, puis lancez l’évasion.</p>
               <p class="launch-summary" id="launch-summary">Aucune escape room sélectionnée.</p>
               <a class="hub-button hub-button--alarm" id="launch-button" href="../../../Sas-07/html/escape-room.html" aria-disabled="true"><span>Lancer l’évasion</span><span aria-hidden="true">▶</span></a>
               <p class="plan-step__note" data-content="launchNote">Prototype : la progression n’est pas encore définitive.</p>
@@ -86,6 +90,7 @@
             <a class="title-screen__dev" href="../options/options.html">Options &amp; commandes</a>
             <a class="title-screen__dev" href="../dev/dev.html">DEV MODE</a>
           </div>
+          <p class="title-screen__osd" aria-live="off"><span class="title-screen__rec">REC</span> <span>CAM 07 · BLOC C / QUARTIERS</span> <time data-cctv-clock>--</time></p>
         </footer>
       </div>
 

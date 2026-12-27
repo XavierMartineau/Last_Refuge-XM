@@ -51,7 +51,6 @@
     else if (!progress.characterDone && !room.beta) action = `<div class="er-locked">🔒︎ Terminez votre fiche d’écrou pour choisir cette salle</div>`;
     else action = `<button type="button" class="action-button action-button--primary er-choose" data-choose="${esc(room.id)}"><span>${chosen ? "Confirmer et revenir au plan" : "Choisir cette salle"}</span><span aria-hidden="true">▶</span></button>`;
     $("er-detail").innerHTML = `
-      ${room.image ? `<div class="er-detail__photo${room.url ? "" : " is-soon"}" aria-hidden="true"><img src="${esc(room.image)}" alt="" width="1120" height="630" decoding="async"></div>` : ""}
       <header>
         <span class="er-detail__code">DOSSIER ${esc(room.code)}${chosen ? " · SALLE CHOISIE" : ""}</span>
         <h2>${esc(room.name)}</h2>

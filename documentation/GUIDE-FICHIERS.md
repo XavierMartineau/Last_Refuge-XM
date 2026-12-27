@@ -54,8 +54,6 @@ Les chemins ci-dessous sont relatifs à `docs/projet/menu-et-accueil/`. Les HTML
 | `css/commun/en-correction.css` | Présentation de l'avis pour une page temporairement indisponible. |
 | `data/content.json` | Textes et données de contenu consommés par les pages configurées pour les charger. |
 | `js/commun/content.js` | Charge le JSON indiqué par les attributs du script, valide les textes et construit le tableau des commandes. |
-| `css/commun/decor.css` | Palette, fonds des mondes et mise en page des menus ; se charge après la feuille de la page. |
-| `js/commun/decor.js` | Particules du monde affiché (cendres, neige, poussière, pluie, roche), seulement avec les animations « Fluides ». |
 | `js/commun/ambiance-menu.js` | Ambiance sonore des menus et reprise après interaction si nécessaire. |
 | `js/commun/escape-rooms.js` | Catalogue des salles : difficulté, durée, description et URL jouable éventuelle. |
 | `js/commun/langue.js` | Choix FR/EN et traduction des textes du site. |
