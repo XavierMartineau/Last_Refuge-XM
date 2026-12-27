@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Décor commun des menus : cendres et parallaxe des écrans-titres
+   (commun/decor.js), image de fond des pages « dossier » et visuels des salles.
+   À charger après la feuille de la page.
+   ========================================================================== */
+
+/* ---------- écrans-titres ---------- */
+/* la parallaxe déplace le calque ; le plan lent anime l'image à l'intérieur */
+.title-screen__feed .cctv__feed {
+  filter: saturate(.92) contrast(1.12) brightness(.72);
+}
+
+:root[data-motion="full"] .title-screen__feed .cctv__feed { translate: var(--decor-x, 0) var(--decor-y, 0); }
+
+.title-screen__ash {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* nappe de brume au ras du sol */
+.title-screen__fog {
+  position: absolute;
+  z-index: 1;
+  right: -30%;
+  bottom: -12%;
+  left: -30%;
+  height: 55%;
+  background:
+    radial-gradient(ellipse 34% 48% at 28% 70%, rgba(190, 205, 200, .2), transparent 70%),
+    radial-gradient(ellipse 40% 42% at 66% 78%, rgba(170, 190, 188, .17), transparent 70%);
+  pointer-events: none;
+}
+
+:root[data-motion="full"] .title-screen__fog { animation: brume 34s ease-in-out infinite alternate; }
+
+@keyframes brume {
+  from { transform: translateX(-9%); }
+  to { transform: translateX(9%); }
+}
+
+/* changement de caméra : bouffée de parasites au lieu d'un simple noir */
+.title-screen__grain { transition: opacity 120ms linear; }
+.title-screen.is-switching .title-screen__grain { opacity: 1; }
+
+/* logo : grand titre, filet rouge dessous */
+.page-home .title-screen__logo { font-size: clamp(64px, 8.4vw, 132px); }
+
+.page-home .title-screen__logo-red {
+  background: linear-gradient(180deg, #ff4a36 0%, #d3241b 48%, #7d100b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(211, 36, 27, .4));
+  text-shadow: none;
+}
+
+.page-home .title-screen__sub { display: flex; align-items: center; gap: 16px; }
+
+.page-home .title-screen__sub::before {
+  width: 54px;
+  height: 2px;
+  background: #e23a2c;
+  box-shadow: 0 0 12px rgba(226, 58, 44, .8);
+  content: "";
+}
+
+/* commandes : la ligne active s'éclaire sur un dégradé de sa couleur */
+.title-menu__item {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 26%, transparent), transparent 85%) no-repeat 0 50% / 0 100%;
+  transition: color 160ms ease, background-size 260ms cubic-bezier(.2, .8, .2, 1), transform 200ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.page-home .title-menu__item { min-width: 320px; text-align: left; }
+
+.title-menu__item:not(.is-locked):hover,
+.title-menu__item:not(.is-locked):focus-visible { background-size: 100% 100%; }
+
+/* ---------- pages « dossier » : un lieu derrière chaque page ---------- */
+.page-choix,
+.page-dev,
+.page-not-found,
+.page-createur {
+  background:
+    linear-gradient(180deg, rgba(6, 8, 8, .62), rgba(6, 8, 8, .9) 75%),
+    var(--decor-image) center / cover no-repeat fixed,
+    #08090a;
+}
+
+.page-choix { --decor-image: url("../../../../assets/images/menu/cctv/cam05-poste-de-surveillance.webp"); }
+.page-dev { --decor-image: url("../../../../assets/images/menu/cctv/cam08-centre-de-controle.webp"); }
+.page-not-found { --decor-image: url("../../../../assets/images/menu/cctv/cam10-tunnel-epaves.webp"); }
+.page-createur { --decor-image: url("../../../../assets/images/menu/cctv/cam07-couloir-quartiers.webp"); }
+
+.page-options .options-host .rg {
+  background:
+    linear-gradient(90deg, rgba(6, 8, 8, .96), rgba(6, 8, 8, .92) 60%, rgba(6, 8, 8, .84)),
+    url("../../../../assets/images/menu/cctv/cam03-sas-de-controle.webp") center / cover no-repeat,
+    #08090a;
+}
+
+/* fiche d'écrou : le détenu se tient dans le couloir des quartiers */
+.page-createur #stage {
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 45%, rgba(10, 13, 11, .25), rgba(6, 8, 8, .82)),
+    var(--decor-image) center / cover no-repeat;
+}
+
+/* contraste renforcé : fonds unis */
+:root[data-contrast="high"] .page-choix,
+:root[data-contrast="high"] .page-dev,
+:root[data-contrast="high"] .page-not-found,
+:root[data-contrast="high"] .page-createur,
+:root[data-contrast="high"] .page-createur #stage,
+:root[data-contrast="high"] .page-options .options-host .rg { background: #050606; }
+
+/* ---------- choix de la salle ---------- */
+.page-choix .choix-intro {
+  background: linear-gradient(90deg, rgba(10, 12, 12, .94), rgba(10, 12, 12, .72));
+}
+
+.page-choix .er-item { overflow: hidden; background: rgba(12, 14, 13, .9); }
+
+.page-choix .er-item__photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 46%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .6;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%);
+  mask-image: linear-gradient(90deg, transparent, #000 70%);
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.page-choix .er-item > span { position: relative; }
+.page-choix .er-item--soon .er-item__photo { filter: grayscale(.9) brightness(.6); }
+.page-choix .er-item:hover .er-item__photo,
+.page-choix .er-item[aria-checked="true"] .er-item__photo { opacity: .95; }
+:root[data-contrast="high"] .page-choix .er-item__photo { display: none; }
+
+.page-choix .er-detail { padding-top: 0; background: rgba(11, 13, 12, .94); }
+
+.page-choix .er-detail__photo {
+  position: relative;
+  height: clamp(170px, 24vh, 260px);
+  margin: 0 -20px -58px;
+  overflow: hidden;
+}
+
+.page-choix .er-detail__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.08) brightness(.85);
+}
+
+.page-choix .er-detail__photo.is-soon img { filter: grayscale(.85) brightness(.55); }
+
+.page-choix .er-detail__photo::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(11, 13, 12, 1), rgba(11, 13, 12, .1) 70%);
+  content: "";
+}
+
+.page-choix .er-detail header { position: relative; text-shadow: 0 2px 10px #000; }

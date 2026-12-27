@@ -1,9 +1,11 @@
 /* Catalogue des escape rooms du pénitencier.
    difficulty : 1 à 5 · rooms : nombre de salles · minutes : [durée min, durée max] estimée
+   image : visuel du dossier, relatif aux pages html/<page>/
    url : page jouable (null = en préparation). Ajoutez une entrée ici pour publier une nouvelle escape room. */
 window.LAST_REFUGE_ESCAPE_ROOMS = [
   {
     id: "sas-07",
+    image: "../../../../assets/images/menu/salles/sas-07.webp",
     code: "SAS 07",
     name: "SAS-07",
     sector: "Sous-sol du bloc C · Bunker de commandement",
@@ -18,6 +20,7 @@ window.LAST_REFUGE_ESCAPE_ROOMS = [
   },
   {
     id: "bloc-c",
+    image: "../../../../assets/images/menu/salles/bloc-c.webp",
     code: "BLOC C",
     name: "Couloir des cellules",
     sector: "Quartier de détention",
@@ -31,6 +34,7 @@ window.LAST_REFUGE_ESCAPE_ROOMS = [
   },
   {
     id: "infirmerie",
+    image: "../../../../assets/images/menu/salles/infirmerie.webp",
     code: "INF-3",
     name: "Patient zéro",
     sector: "Aile médicale",
@@ -44,6 +48,7 @@ window.LAST_REFUGE_ESCAPE_ROOMS = [
   },
   {
     id: "armurerie",
+    image: "../../../../assets/images/menu/salles/armurerie.webp",
     code: "ARM-1",
     name: "Dernière cartouche",
     sector: "Armurerie et mirador",

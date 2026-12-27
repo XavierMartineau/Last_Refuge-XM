@@ -30,6 +30,7 @@
       : "Terminez l’étape 01 pour pouvoir choisir une salle.";
     $("er-list").innerHTML = [...rooms].sort(sorters[sortKey]).map((room) => `
       <button type="button" role="radio" class="er-item${room.url ? "" : " er-item--soon"}" data-id="${esc(room.id)}" aria-checked="${room.id === focusedId}">
+        ${room.image ? `<img class="er-item__photo" src="${esc(room.image)}" alt="" width="1120" height="630" decoding="async">` : ""}
         <span class="er-item__code">${esc(room.code)}</span>
         <span class="er-item__name">${esc(room.name)}${room.url && room.id === progress.roomId ? " <em>✔ CHOISIE</em>" : ""}</span>
         <span class="er-item__stats">
@@ -51,6 +52,7 @@
     else if (!progress.characterDone && !room.beta) action = `<div class="er-locked">🔒︎ Terminez votre fiche d’écrou pour choisir cette salle</div>`;
     else action = `<button type="button" class="action-button action-button--primary er-choose" data-choose="${esc(room.id)}"><span>${chosen ? "Confirmer et revenir au plan" : "Choisir cette salle"}</span><span aria-hidden="true">▶</span></button>`;
     $("er-detail").innerHTML = `
+      ${room.image ? `<div class="er-detail__photo${room.url ? "" : " is-soon"}" aria-hidden="true"><img src="${esc(room.image)}" alt="" width="1120" height="630" decoding="async"></div>` : ""}
       <header>
         <span class="er-detail__code">DOSSIER ${esc(room.code)}${chosen ? " · SALLE CHOISIE" : ""}</span>
         <h2>${esc(room.name)}</h2>

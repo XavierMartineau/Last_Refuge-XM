@@ -41,7 +41,15 @@
       const camera = cameras[i];
       courante = i;
       cameras.forEach((b, k) => b.setAttribute("aria-pressed", k === i ? "true" : "false"));
-      const appliquer = () => {
+      const appliquer = async () => {
+        const suivante = new Image();
+        suivante.src = camera.dataset.src;
+        try { await suivante.decode(); } catch (erreur) {
+          console.warn("Image de caméra indisponible :", camera.dataset.src);
+          if (courante === i) mur.classList.remove("is-switching");
+          return;
+        }
+        if (courante !== i) return; // une autre caméra a été demandée entre-temps
         flux.src = camera.dataset.src;
         flux.alt = t(camera.dataset.alt || "");
         if (etiquette) etiquette.textContent = t(camera.dataset.label || "");
