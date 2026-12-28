@@ -42,7 +42,7 @@
 
   function render() {
     const room = selectedRoom();
-    const summary = (r) => `<b>${r.code} — ${r.name}</b><span><em class="er-skulls">${skulls(r.difficulty)}</em> · ${r.rooms} salles · ${r.minutes[0]}–${r.minutes[1]} min</span>`;
+    const summary = (r) => `<b>${r.code} — ${r.name}</b><span><em class="er-skulls">${skulls(r.difficulty)}</em> · ${r.rooms} salles · ${r.minutes[0] === r.minutes[1] ? r.minutes[0] : r.minutes.join("–")} min</span>`;
 
     // Étape 1 : toujours ouverte
     stepOne.classList.toggle("is-done", progress.characterDone);

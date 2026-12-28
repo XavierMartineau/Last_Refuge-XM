@@ -12,7 +12,7 @@ window.LAST_REFUGE_ESCAPE_ROOMS = [
     sector: "Sous-sol du bloc C · Bunker de commandement",
     difficulty: 4,
     rooms: 3,
-    minutes: [5, 15],
+    minutes: [20, 20],
     url: "../../../Sas-07/01-zone-accueil/index.html",
     libre: true,
     version: "VERSION FINALE 01",

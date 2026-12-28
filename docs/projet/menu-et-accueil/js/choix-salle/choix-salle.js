@@ -13,7 +13,7 @@
   root.dataset.contrast = preferences.contrast ? "high" : "standard";
 
   const skulls = (n) => "☠".repeat(n) + "<i>" + "☠".repeat(5 - n) + "</i>";
-  const formatTime = ([min, max]) => `${min}–${max} min`;
+  const formatTime = ([min, max]) => min === max ? `${min} min` : `${min}–${max} min`;
   const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" })[c]);
   const sorters = {
     difficulty: (a, b) => a.difficulty - b.difficulty || a.rooms - b.rooms,
