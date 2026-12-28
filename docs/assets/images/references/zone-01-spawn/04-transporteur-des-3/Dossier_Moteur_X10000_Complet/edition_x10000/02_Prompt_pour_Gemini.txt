@@ -1,0 +1,5 @@
+Tu vas m’aider à développer un moteur de science-fiction ultra-futuriste de l’an 10 000, nommé OMEGATHÉRIUM — TITAN X-10000.
+
+Lis le document 01_Materiaux_et_concept.md. Il contient 21 matériaux originels colorés et leurs propriétés fictives. Leur fusion donne un 22e matériau ultime, l’Omegathérium X-10000.
+
+Conserve les noms, couleurs et propriétés définis dans le document. Je veux une esthétique industrielle colossale, réaliste et très détaillée, avec des matériaux visuellement distincts. Développe le concept visuel du moteur, son apparence extérieure, ses textures et ses effets lumineux, sans présenter les propriétés fictives comme des faits scientifiques. Le matériau final est noir métallique avec des veines multicolores lumineuses. Propose une description créative cohérente pour un projet de science-fiction.

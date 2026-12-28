@@ -6,7 +6,7 @@
 | [01-vehicule-chenilles](01-vehicule-chenilles/) | Véhicule blindé et poste de conduite |
 | [02-transporteur-offroad](02-transporteur-offroad/) | Camion transporteur, version tout-terrain, et moteur |
 | [03-transporteur-hiver](03-transporteur-hiver/) | Camion transporteur, version hiver |
-| [04-transporteur-des-3](04-transporteur-des-3/) | Camion transporteur des 3 (à compléter) |
+| [04-transporteur-des-3](04-transporteur-des-3/) | Camion transporteur des 3 : véhicule, plans, soute et dossier du moteur X-10000 |
 | [05-camions-transporteur-heavy-machine](05-camions-transporteur-heavy-machine/) | Camions transporteurs de machinerie lourde (à compléter) |
 | [06-vehicule-deplacement-hangar](06-vehicule-deplacement-hangar/) | Véhicule de déplacement dans le hangar (à compléter) |
 | [07-camion-support](07-camion-support/) | Camion de support |
@@ -16,6 +16,7 @@
 | [11-poseur-pont](11-poseur-pont/) | Poseur de ponts articulé (à compléter) |
 | [12-foreuse-geante](12-foreuse-geante/) | Foreuse géante à roue-pelle (à compléter) |
 | [13-camion-glace](13-camion-glace/) | Camion à glace : véhicule et moteur cryogénique |
+| [14-bateaux](14-bateaux/) | Brise-glace cargo armé : planche de concepts |
 
 ## Nouveau concept du véhicule
 
