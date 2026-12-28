@@ -142,7 +142,8 @@ composer.addPass(new OutputPass());
 
 // =====================================================================================================
 //  NIVEAU SUIVANT — à configurer ici quand le prochain niveau existera.
-//  null  -> aucun niveau assigné : la porte « NIVEAU SUIVANT » reste verrouillée et ses voyants restent ROUGES.
+//  null  -> aucun niveau assigné : la porte « NIVEAU SUIVANT » est la sortie de la salle. Elle se déverrouille
+//           (voyants VERTS) après la décontamination, et la franchir termine la partie.
 //  Exemples :
 //    const NIVEAU_SUIVANT = { nom:'Complexe Z-17 — Niveau 1', glb:'/_blob/xxxxxxxxxxxxxxxx', spawn:'Spawn_Depuis_Niveau_Precedent' };
 //        -> charge ce .glb dans ce viewer et place le joueur sur le spawn indiqué
@@ -150,6 +151,11 @@ composer.addPass(new OutputPass());
 //        -> ouvre le viewer de ce niveau
 // =====================================================================================================
 const NIVEAU_SUIVANT = null;
+let salleFinie = false;
+// Temps de jeu en secondes, hors menus ; NaN pour une ancienne sauvegarde sans chronomètre.
+let tempsJeu = 0;
+const sortieOuverte = () =>
+  !!NIVEAU_SUIVANT || !!(suiviDecontamination && suiviDecontamination.etat().terminee);
 const DANS_NIVEAU_SUIVANT =
   new URLSearchParams(location.search).get("niveau") === "suivant" &&
   !!(NIVEAU_SUIVANT && NIVEAU_SUIVANT.glb);
@@ -344,8 +350,7 @@ class AutoDoor {
     this.maxAbs = 0;
   }
   update(P, dt) {
-    if (this.g.userData.niveau_suivant && !NIVEAU_SUIVANT) {
-      // aucun niveau assigné : porte verrouillée
+    if (this.g.userData.niveau_suivant && !sortieOuverte()) {
       const d0 = Math.hypot(P.x - this.c.x, P.z - this.c.z);
       if (
         d0 < 2.5 * ECHELLE_DECOR &&
@@ -355,7 +360,7 @@ class AutoDoor {
         this.lockT = 4;
         toast(
           "Niveau suivant",
-          "Verrouillé — aucun niveau assigné pour l’instant",
+          "Verrouillé — passez d’abord la décontamination",
         );
       }
       return;
@@ -436,6 +441,13 @@ function allerNiveauSuivant() {
       }, 2500);
     }
   }, 900);
+}
+function actualiserVoyantsSortie() {
+  const m = fx.mats.LED_Niveau;
+  if (!m) return;
+  const on = sortieOuverte();
+  m.color.setRGB(0.05, 0.05, 0.05);
+  m.emissive.setRGB(on ? 0.2 : 1, on ? 1 : 0.06, on ? 0.35 : 0.04);
 }
 const lob = {
   beacons: [],
@@ -588,14 +600,7 @@ function onLoaded(gltf) {
     if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
   });
   doors.splice(0, doors.length, ...doors.map((g) => new AutoDoor(g)));
-  {
-    const m = fx.mats.LED_Niveau;
-    if (m) {
-      const on = !!NIVEAU_SUIVANT;
-      m.color.setRGB(0.05, 0.05, 0.05);
-      m.emissive.setRGB(on ? 0.2 : 1, on ? 1 : 0.06, on ? 0.35 : 0.04);
-    }
-  }
+  actualiserVoyantsSortie();
   if (NIV.trig) NIV.c = NIV.trig.getWorldPosition(new THREE.Vector3());
   doors.forEach((d) =>
     d.leaves.forEach((l) =>
@@ -638,13 +643,13 @@ function afficherAccueil() {
   }
   toast(
     "Z-17 - Départ",
-    "Ouvre le porte-coffre (clic sur le volant), puis passe la porte automatique au fond du tunnel",
+    "Ouvre le porte-coffre (clic sur le volant), traverse le Sas-07 puis trouve la sortie du bunker",
   );
   {
     const ov = document.createElement("div");
     ov.className = "save-overlay";
     ov.innerHTML =
-      '<form class="save-card"><h1>Z-17 - DÉPART</h1><p>ACCÈS TEST BÊTA V1</p><p>Lobby Gate 4 — devant le porte-coffre</p><label for="save-name">Nom d’utilisateur</label><input id="save-name" maxlength="32" autocomplete="username" required><p class="save-note">Sauvegarde locale : toute personne connaissant ce nom peut y accéder.</p><p class="save-error" role="alert"></p><button class="save-start" type="submit">▶ Commencer</button><button class="save-reset" type="button" disabled>Réinitialiser la progression</button></form>';
+      '<form class="save-card"><h1>Z-17 - DÉPART</h1><p>VERSION FINALE 01</p><p>Lobby Gate 4 — devant le porte-coffre</p><label for="save-name">Nom d’utilisateur</label><input id="save-name" maxlength="32" autocomplete="username" required><p class="save-note">Sauvegarde locale : toute personne connaissant ce nom peut y accéder.</p><p class="save-error" role="alert"></p><button class="save-start" type="submit">▶ Commencer</button><button class="save-reset" type="button" disabled>Réinitialiser la progression</button></form>';
     const form = ov.querySelector("form");
     const champ = ov.querySelector("input");
     const erreur = ov.querySelector(".save-error");
@@ -846,8 +851,65 @@ let erreurSauvegardeSignalee = false;
 const typesPortesSauvegardees = new Set(["vault_door", "door", "gate_swing", "boom_barrier"]);
 function afficherQueteTerminee() {
   document.getElementById("quest-complete").hidden = false;
-  document.getElementById("quest-main").textContent = "Aller au prochain niveau.";
+  document.getElementById("quest-main").textContent = salleFinie
+    ? "Salle terminée. Exploration libre."
+    : "Rejoindre la porte « Niveau suivant » au fond du bunker.";
   document.getElementById("quest-optional").textContent = "Explorer le sous-sol.";
+  actualiserVoyantsSortie();
+}
+function terminerSalle() {
+  if (salleFinie || interfaceOuverte()) return;
+  salleFinie = true;
+  afficherQueteTerminee();
+  enregistrerPartie();
+  for (const key in keys) keys[key] = false;
+  if (document.pointerLockElement) document.exitPointerLock();
+  sons.suspendre();
+  document.getElementById("game-dialog-title").textContent = "Évasion réussie";
+  const contenu = document.getElementById("game-dialog-content");
+  const ligne = (texte) => {
+    const p = document.createElement("p");
+    p.textContent = texte;
+    contenu.append(p);
+    return p;
+  };
+  contenu.replaceChildren();
+  ligne("Vous avez traversé le Sas-07 et trouvé la sortie du bunker.");
+  if (Number.isFinite(tempsJeu)) {
+    const s = Math.floor(tempsJeu);
+    const temps = document.createElement("strong");
+    temps.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    const p = ligne("");
+    const libelle = document.createElement("span");
+    libelle.textContent = "Temps de jeu";
+    p.append(libelle, " : ", temps);
+  }
+  const actions = document.createElement("div");
+  actions.className = "end-actions";
+  const bouton = (texte, action) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = texte;
+    b.addEventListener("click", action);
+    actions.append(b);
+    return b;
+  };
+  const continuer = bouton("Continuer l’exploration", () => dialogue.close());
+  bouton("Rejouer", () => {
+    try {
+      creerSauvegardes(localStorage).supprimer(utilisateurSauvegarde);
+    } catch (error) {
+      console.error("Impossible de supprimer la sauvegarde.", error);
+      return toast("Impossible de supprimer la sauvegarde locale.", "");
+    }
+    // Sans nom, la fermeture de la page n'enregistre pas de nouveau la partie finie.
+    utilisateurSauvegarde = "";
+    location.reload();
+  });
+  bouton("Quitter la partie", () => quitterPartie.click());
+  contenu.append(actions);
+  dialogue.showModal();
+  continuer.focus();
 }
 function enregistrerPartie() {
   if (!utilisateurSauvegarde || !walking || !grounded || !suiviDecontamination) return;
@@ -859,7 +921,7 @@ function enregistrerPartie() {
   try {
     creerSauvegardes(localStorage).enregistrer(utilisateurSauvegarde, {
       version: 1, echelle: ECHELLE_DECOR, position: pos.toArray(), yaw, pitch,
-      ...suiviDecontamination.etat(), portes
+      ...suiviDecontamination.etat(), portes, salleFinie, temps: tempsJeu
     });
     erreurSauvegardeSignalee = false;
   } catch (error) {
@@ -903,6 +965,8 @@ function restaurerPartie(etat) {
   vy = 0;
   grounded = true;
   suiviDecontamination.restaurer(etat);
+  salleFinie = etat.salleFinie === true;
+  tempsJeu = Number.isFinite(etat.temps) ? etat.temps : NaN;
   if (etat.terminee) afficherQueteTerminee();
   for (const porte of doors) {
     porte.update(pos, 0);
@@ -1490,7 +1554,8 @@ let interactionTimer = 0;
 let renduPauseRequis = true;
 addEventListener("lastrefuge-reglages", () => (renduPauseRequis = true));
 renderer.setAnimationLoop(() => {
-  const dt = Math.min(clock.getDelta(), 0.05),
+  const ecoule = clock.getDelta(),
+    dt = Math.min(ecoule, 0.05),
     t = clock.elapsedTime;
   if (document.hidden) return;
   if (interfaceOuverte()) {
@@ -1516,6 +1581,7 @@ renderer.setAnimationLoop(() => {
     }
   }
   if (walking) {
+    if (!salleFinie) tempsJeu += Math.min(ecoule, 1);
     walkStep(dt);
     // Le ciblage est actualisé périodiquement pour éviter un raycast à chaque image.
     if ((interactionTimer -= dt) <= 0) {
@@ -1526,7 +1592,7 @@ renderer.setAnimationLoop(() => {
     // Seul le déplacement du joueur peut faire progresser la quête.
     if (suiviDecontamination && suiviDecontamination.avancer(pos)) {
       afficherQueteTerminee();
-      toast("Quête terminée", "Décontamination franchie. Aller au prochain niveau.");
+      toast("Quête terminée", "Décontamination franchie. Trouvez la sortie au fond du bunker.");
     }
     if ((tempsSauvegarde -= dt) <= 0) {
       tempsSauvegarde = 2;
@@ -1539,12 +1605,13 @@ renderer.setAnimationLoop(() => {
   if (
     walking &&
     NIV.c &&
-    NIVEAU_SUIVANT &&
     !NIV.gone &&
+    !salleFinie &&
+    sortieOuverte() &&
     Math.hypot(pos.x - NIV.c.x, pos.z - NIV.c.z) < 1.4 * ECHELLE_DECOR &&
     Math.abs(pos.y + 1.4 * ECHELLE - NIV.c.y) < 1.6 * ECHELLE_DECOR
   )
-    allerNiveauSuivant();
+    NIVEAU_SUIVANT ? allerNiveauSuivant() : terminerSalle();
   if ((poolT -= dt) <= 0) {
     poolT = 0.25;
     updatePool();

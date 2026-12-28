@@ -49,8 +49,8 @@
     badge(stepOne, progress.characterDone ? "<i></i> TERMINÉE" : "<i></i> DISPONIBLE", "active");
     $("open-creator").querySelector(".open-creator__label").textContent = "Voir le personnage provisoire";
 
-    // Étape 2 : la fiche est facultative pour les salles en bêta
-    const canChooseRoom = progress.characterDone || rooms.some((r) => r.url && r.beta);
+    // Étape 2 : la fiche est facultative pour les salles ouvertes à tous
+    const canChooseRoom = progress.characterDone || rooms.some((r) => r.url && r.libre);
     setLocked(stepTwo, !canChooseRoom, "Terminez votre fiche d’écrou");
     stepTwo.classList.toggle("is-done", Boolean(room));
     if (!canChooseRoom) badge(stepTwo, "VERROUILLÉE", "locked");

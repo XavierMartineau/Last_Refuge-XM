@@ -1,8 +1,8 @@
 # Zone 01 — départ Z-17
 
-Cette scène jouable, importée de `z17_monde_depart.zip`, sera accessible sur
-[GitHub Pages](https://xaviermartineau.github.io/Last_Refuge-XM/docs/projet/Sas-07/01-zone-accueil/)
-une fois les modifications publiées. Three.js est chargé depuis un CDN : une
+Cette scène jouable, importée de `z17_monde_depart.zip`, est accessible sur
+[GitHub Pages](https://xaviermartineau.github.io/Last_Refuge-XM/docs/projet/Sas-07/01-zone-accueil/).
+Three.js est chargé depuis un CDN : une
 connexion Internet est nécessaire. Pour développer en local uniquement, lancez
 `python -m http.server 8000` depuis la racine du dépôt et ouvrez
 `http://localhost:8000/docs/projet/Sas-07/01-zone-accueil/`.
@@ -53,9 +53,11 @@ scène pour regarder.
 
 Le HUD affiche le nom et le portrait provisoire du personnage enregistré,
 l'endurance et les objectifs. Après la traversée de la décontamination vers le
-bunker, l'objectif principal devient « Aller au prochain niveau » et
-l'objectif facultatif « Explorer le sous-sol ». La quête ne persiste pas après
-le rechargement. Le prochain niveau n'est pas encore configuré. L'inventaire
+bunker, la porte « Niveau suivant » se déverrouille (voyants verts) et devient
+l'objectif principal ; l'objectif facultatif est « Explorer le sous-sol ». La
+franchir termine la salle : un écran affiche le temps de jeu et propose de
+continuer l'exploration, de rejouer ou de quitter. La quête, la fin et le temps
+sont sauvegardés. Aucun niveau suivant n'est encore configuré. L'inventaire
 est vide : la collecte d'objets reste à développer.
 
 ## Échelle
@@ -91,7 +93,6 @@ réglage, sans jamais agrandir une image : celles de cette zone font au plus
 `window.Z17_GRAPHISMES.textures()` indique la taille et la mémoire estimée.
 Les ombres et le test de performance ne sont pas disponibles ici.
 
-La zone de départ est accessible en test bêta V1 depuis le dossier SAS-07,
-sans obligation de terminer la fiche d'écrou. L'ancien
-lancement du Sas 07 reste en reconstruction et les zones suivantes ne sont pas
-encore disponibles.
+La salle est publiée en version finale 01 : lobby Gate 4, Sas-07 et bunker.
+Elle est ouverte à tous depuis le dossier SAS-07, sans obligation de terminer la
+fiche d'écrou. Les zones suivantes ne sont pas encore disponibles.

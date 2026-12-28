@@ -1,6 +1,7 @@
 /* Catalogue des escape rooms du pénitencier.
    difficulty : 1 à 5 · rooms : nombre de salles · minutes : [durée min, durée max] estimée
    image : visuel du dossier, relatif aux pages html/<page>/
+   libre : ouverte à tous, sans terminer la fiche d’écrou · version : mention affichée sur le dossier
    url : page jouable (null = en préparation). Ajoutez une entrée ici pour publier une nouvelle escape room. */
 window.LAST_REFUGE_ESCAPE_ROOMS = [
   {
@@ -11,11 +12,12 @@ window.LAST_REFUGE_ESCAPE_ROOMS = [
     sector: "Sous-sol du bloc C · Bunker de commandement",
     difficulty: 4,
     rooms: 3,
-    minutes: [40, 60],
+    minutes: [5, 15],
     url: "../../../Sas-07/01-zone-accueil/index.html",
-    beta: true,
+    libre: true,
+    version: "VERSION FINALE 01",
     tags: ["3D", "Exploration"],
-    description: "Explorez la zone de départ Z-17 et rejoignez le sas de décontamination. Les zones suivantes sont en préparation.",
+    description: "Ouvrez le porte-coffre de la Gate 4, traversez le Sas-07 et trouvez la sortie au fond du bunker.",
     narration: "Les portes du pénitencier se sont ouvertes. Explorez les alentours et trouvez le sas de décontamination."
   },
   {

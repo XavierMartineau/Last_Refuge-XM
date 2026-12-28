@@ -1,6 +1,6 @@
 # LAST-REFUGE-XM
 
-Escape room de survie dans un **pénitencier militaire tombé aux mains des infectés**. Le site permet de préparer l'évasion. Le lancement principal du Sas 07 reste en reconstruction, mais sa zone de départ est jouable séparément.
+Escape room de survie dans un **pénitencier militaire tombé aux mains des infectés**. Le site permet de préparer l'évasion. La première salle, le **Sas-07** (lobby Gate 4, sas de décontamination et bunker), est publiée en version finale 01 et ouverte à tous.
 
 ## Lancer le projet
 
@@ -12,8 +12,8 @@ depuis la racine du dépôt, puis ouvrez `http://localhost:8000/`. Les modules
 3D ne fonctionnent pas en ouvrant les fichiers directement en `file://`.
 Three.js est chargé depuis jsDelivr : une connexion Internet est nécessaire.
 
-Après publication de ces modifications, la zone 01 sera accessible directement
-sur la [zone de départ en ligne](https://xaviermartineau.github.io/Last_Refuge-XM/docs/projet/Sas-07/01-zone-accueil/).
+Le Sas-07 est aussi accessible directement
+sur sa [page en ligne](https://xaviermartineau.github.io/Last_Refuge-XM/docs/projet/Sas-07/01-zone-accueil/).
 
 ## Parcours
 
@@ -22,11 +22,11 @@ sur la [zone de départ en ligne](https://xaviermartineau.github.io/Last_Refuge-
 3. `docs/projet/menu-et-accueil/html/info/info.html` — plan d’évasion en 3 étapes verrouillées :
    - **01 Fiche d’écrou** : aperçu du personnage provisoire ; « Continuer avec le modèle provisoire » débloque l’étape 02 ;
    - **02 Salle d’évasion** : ouvre `docs/projet/menu-et-accueil/html/choix-salle/choix-salle.html` (catalogue classé par difficulté, nombre de salles et durée, avec description et rapport de situation) ;
-   - **03 Lancement** : temporairement verrouillé, aucune salle n'étant disponible.
-4. `docs/projet/Sas-07/html/escape-room.html` — avis d'indisponibilité du Sas 07 pendant sa reconstruction. L'archive `a_integrer_avec_ia/dans_le_projet/z17_bunker.zip` est conservée.
+   - **03 Lancement** : s'ouvre dès qu'une salle est choisie. Le Sas-07 ne demande pas de terminer la fiche d'écrou.
+4. `docs/projet/Sas-07/html/escape-room.html` — ancienne adresse du Sas 07, qui renvoie vers la salle publiée. L'archive `a_integrer_avec_ia/dans_le_projet/z17_bunker.zip` est conservée.
 
 La [zone 01 importée](docs/projet/Sas-07/01-zone-accueil/README.md) est une
-scène jouable autonome ; elle n'est pas encore connectée au lancement du Sas 07.
+scène autonome, lancée par le plan d'évasion ; elle contient toute la salle publiée.
 
 **Langues :** le site existe en français et en anglais. Le sélecteur FR / EN est en haut du menu principal (et dans Options › Affichage › Langue / Language) ; le choix est mémorisé avec les réglages. La traduction est faite à l’affichage par `docs/projet/menu-et-accueil/js/commun/langue.js` (dictionnaire français → anglais) : pour un nouveau texte, ajoutez sa traduction dans ce fichier.
 
@@ -61,7 +61,7 @@ Les objets ouvrables sont activables jusqu'à **4 m à l'horizontale**, avec une
 
 ## Ajouter une escape room
 
-Ajoutez une entrée dans `docs/projet/menu-et-accueil/js/commun/escape-rooms.js` (code, nom, difficulté 1–5, nombre de salles, durée, description, narration, `url`). Sans `url`, le dossier s’affiche « en préparation ».
+Ajoutez une entrée dans `docs/projet/menu-et-accueil/js/commun/escape-rooms.js` (code, nom, difficulté 1–5, nombre de salles, durée, description, narration, `url`). `libre: true` ouvre la salle sans fiche d'écrou et `version` affiche une mention sur le dossier. Sans `url`, le dossier s’affiche « en préparation ».
 
 ## Organisation
 

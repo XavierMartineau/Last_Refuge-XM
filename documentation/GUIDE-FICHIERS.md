@@ -65,11 +65,11 @@ Les chemins ci-dessous sont relatifs à `docs/projet/menu-et-accueil/`. Les HTML
 
 ## Jeu Sas 07
 
-Chemins relatifs à `docs/projet/Sas-07/`. L'ancien moteur ci-dessous est conservé mais le lancement principal est désactivé pendant la reconstruction. La zone 01 autonome utilise ses propres fichiers.
+Chemins relatifs à `docs/projet/Sas-07/`. L'ancien moteur ci-dessous est conservé mais désactivé. La salle publiée, dans `01-zone-accueil/`, utilise ses propres fichiers.
 
 | Fichier | Fonction |
 |---|---|
-| `html/escape-room.html` | Avis d'indisponibilité du lancement principal. |
+| `html/escape-room.html` | Ancienne adresse : renvoie vers la salle publiée dans `01-zone-accueil/`. |
 | `css/escape-room.css` | Styles du rendu plein écran, du HUD et des fenêtres du jeu. |
 | `js/escape-room.js` | Charge les dépendances, assemble les scripts dans `FICHIERS`, prépare puis démarre la partie. |
 | `js/rapport-crash.js` | Signale les erreurs et propose le téléchargement d'un rapport local. |

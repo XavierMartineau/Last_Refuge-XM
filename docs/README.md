@@ -19,8 +19,8 @@ Les fichiers du jeu et du HUD sont dans `docs/projet/Sas-07/`, classés dans `cs
 `02-zone-hangar/` est réservé au hangar, dont le [plan](assets/images/references/zone-02-hangar/PLAN-3D.md) se trouve avec les références,
 `02b-zone-piste/` à la piste de départ, après le hangar,
 `02c-zone-piste-bunker/` à la piste d'arrivée et à l'accès au bunker,
-`03-zone-bunker/` est réservé au futur bunker. La zone de départ est accessible
-en bêta depuis le dossier SAS-07 ; les zones suivantes restent indisponibles.
+`03-zone-bunker/` est réservé au futur bunker. La salle publiée (lobby,
+sas et bunker de `01-zone-accueil/`) est ouverte à tous depuis le dossier SAS-07 ; les zones suivantes restent indisponibles.
 Dans `js/`, les scripts sont regroupés par rôle : `hud/`, `commandes/`,
 `fonctionnement/` et `personnage/`. Le chargeur à la racine
 de `js/` conserve leur ordre d'exécution.
