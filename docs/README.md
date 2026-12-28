@@ -1,5 +1,14 @@
 # Ressources du projet
 
+# A CORRIGER
+
+- Le README doit être mis à jour pour refléter la structure actuelle du projet et les ressources disponibles.
+- Les chemins relatifs doivent être vérifiés pour s'assurer qu'ils correspondent à la structure actuelle des dossiers.
+- Vérifier que les sections décrivent correctement les dossiers et fichiers actuels du projet.
+- Vérifier que les liens vers les médias et les références sont corrects et accessibles.
+  La salle principale du jeu est organisée en différentes zones, chacune correspondant à un environnement spécifique à explorer et à interagir.
+- corrige que le bunker sois le "zone bunker" et non l'entrée du bunker.
+
 Les médias restent dans `docs/assets/` :
 
 - `assets/audio/`, `assets/images/` et `assets/svg/` : médias du jeu.
