@@ -21,6 +21,20 @@ window.LAST_REFUGE_ESCAPE_ROOMS = [
     narration: "Les portes du pénitencier se sont ouvertes. Explorez les alentours et trouvez le sas de décontamination."
   },
   {
+    id: "apocalitpic",
+    image: "../../../../assets/images/menu/salles/apocalitpic.webp",
+    code: "APO-1",
+    name: "Apocalyptic",
+    sector: "Surface · Ville détruite",
+    difficulty: 4,
+    rooms: 4,
+    minutes: [30, 45],
+    url: null,
+    tags: ["3D", "Exploration"],
+    description: "Dehors, c’est la fin du monde. Traversez la ville détruite et trouvez un passage vers un refuge.",
+    narration: "Le bunker est derrière vous. La route longe un avion écrasé, des barrages abandonnés et des tours éventrées. Quelque part dans ces ruines, un accès mène encore à un refuge : trouvez-le."
+  },
+  {
     id: "bloc-c",
     image: "../../../../assets/images/menu/salles/bloc-c.webp",
     code: "BLOC C",

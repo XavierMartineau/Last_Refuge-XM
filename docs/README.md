@@ -16,13 +16,15 @@ Les pages avant le lancement et leurs ressources sont dans `docs/projet/menu-et-
 
 Les fichiers du jeu et du HUD sont dans `docs/projet/Sas-07/`, classés dans `css/`,
 `html/` et `js/`. `01-zone-accueil/` est réservé à l'accueil,
-`02-zone-hangar/` est réservé au hangar, dont le [plan](assets/images/references/zone-02-hangar/PLAN-3D.md) se trouve avec les références,
-`02b-zone-piste/` à la piste de départ, après le hangar,
-`02c-zone-piste-bunker/` à la piste d'arrivée et à l'accès au bunker,
 `03-zone-bunker/` est réservé au futur bunker. La salle publiée (lobby,
 sas et bunker de `01-zone-accueil/`) est ouverte à tous depuis le dossier SAS-07 ; les zones suivantes restent indisponibles.
 Dans `js/`, les scripts sont regroupés par rôle : `hud/`, `commandes/`,
 `fonctionnement/` et `personnage/`. Le chargeur à la racine
 de `js/` conserve leur ordre d'exécution.
+
+La deuxième salle, Apocalyptic, est dans `docs/projet/apocalitpic/` et n'est pas encore jouable :
+`02-zone-hangar/` est réservé au hangar, dont le [plan](assets/images/references/zone-02-hangar/PLAN-3D.md) se trouve avec les références,
+`02b-zone-piste/` à la piste de départ, après le hangar,
+`02c-zone-piste-bunker/` à la piste d'arrivée et à l'accès au bunker.
 
 Les pages `index.html` et `404.html` restent à la racine.

@@ -254,7 +254,7 @@ pas encore implémentées et le Sas 07 reste indisponible.
    porte latérale d'embarquement ne sont pas entièrement fermées. Des boutons à
    bord permettent de les fermer et indiquent leur état. Une fois validé, jouer le
    son des moteurs et du décollage et lancer la séquence de départ de l'avion.
-    La destination est la [piste 02C](../../../../projet/Sas-07/02c-zone-piste-bunker/README.md) :
+    La destination est la [piste 02C](../../../../projet/apocalitpic/02c-zone-piste-bunker/README.md) :
     atterrissage, roulage, descente de l'avion et accès piéton au bunker Z-17.
 5. **Salle 38 — bombardier** : restaurer son alimentation, inspecter son état
    et confirmer le carburant avant de déverrouiller sa porte d'accès. Sa sortie

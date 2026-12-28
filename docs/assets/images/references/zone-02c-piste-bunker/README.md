@@ -10,4 +10,4 @@ proportions, portes et raccordements doivent être harmonisés lors de la
 construction. L'avion est volontairement absent des images : son modèle
 définitif comporte douze moteurs, six par aile.
 
-Voir le [parcours et les repères 02C](../../../../projet/Sas-07/02c-zone-piste-bunker/README.md).
+Voir le [parcours et les repères 02C](../../../../projet/apocalitpic/02c-zone-piste-bunker/README.md).

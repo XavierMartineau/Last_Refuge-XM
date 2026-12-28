@@ -72,10 +72,12 @@ LAST-REFUGE-XM/
     ├── assets/                       médias et bibliothèque 3D du détenu
     └── projet/
         ├── menu-et-accueil/          pages, styles, données et scripts avant le jeu
+        ├── apocalitpic/              deuxième salle, en préparation
+        │   └── 02-zone-hangar/ · 02b-zone-piste/ · 02c-zone-piste-bunker/
         └── Sas-07/
             ├── css/ · html/          interface du jeu
             ├── js/                   hud, commandes, fonctionnement, personnage
-            └── 01-zone-accueil/ · 02-zone-hangar/ · 02b-zone-piste/ · 02c-zone-piste-bunker/ · 03-zone-bunker/
+            └── 01-zone-accueil/ · 03-zone-bunker/
 ```
 
 Les modèles du détenu sont **générés par le code**, ce qui permet toutes les combinaisons de couleurs et de pièces. Les détenus enregistrés restent disponibles dans le navigateur.
