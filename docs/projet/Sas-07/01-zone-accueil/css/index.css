@@ -273,30 +273,3 @@ canvas {
 @media (max-width: 700px) {
   #quest { top: 12px; right: 12px; width: min(260px, calc(100vw - 24px)); padding: 12px 14px; }
 }
-#load {
-  position: fixed;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  background: var(--bg);
-  z-index: 5;
-}
-#load b {
-  font:
-    400 34px Anton,
-    Impact,
-    sans-serif;
-  color: var(--y);
-}
-#load p {
-  margin: 6px 0 14px;
-  opacity: 0.8;
-}
-#load label {
-  display: none;
-  padding: 12px 18px;
-  border: 2px dashed var(--y);
-  cursor: pointer;
-  color: var(--y);
-}

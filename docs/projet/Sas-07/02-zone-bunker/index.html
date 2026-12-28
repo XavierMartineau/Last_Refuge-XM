@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z-17 · Monde — Lobby Gate 4 + Bunker</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--y:#ecbe1e;--c:#5fd8ff;--ink:#e9e6dc;--bg:#07090b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;overflow:hidden}
+canvas{display:block}
+#title{position:fixed;left:16px;top:14px;display:flex;gap:10px;align-items:baseline;pointer-events:none}
+#title b{font:400 24px/1 Anton,Impact,sans-serif;color:var(--y);letter-spacing:.5px}
+#title span{font-size:13px;opacity:.75}
+#hint{position:fixed;left:16px;top:46px;font-size:12px;opacity:.65;pointer-events:none;max-width:70vw}
+#views{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:10px 12px;overflow-x:auto;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+#views button{flex:none;min-height:44px;padding:0 14px;border:2px solid var(--y);background:rgba(10,10,9,.85);color:var(--y);font:400 15px Anton,Impact,sans-serif;letter-spacing:.4px;cursor:pointer;border-radius:3px}
+#views button.walk{border-color:var(--c);color:var(--c)}
+#views button:hover,#views button:focus-visible{background:var(--y);color:#111;outline:none}
+#views button.walk:hover,#views button.walk:focus-visible{background:var(--c)}
+#toast{position:fixed;right:14px;top:14px;max-width:min(360px,80vw);padding:10px 14px;border-left:4px solid var(--y);background:rgba(8,8,8,.88);opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}#toast b{display:block;font:400 18px Anton,Impact,sans-serif;color:var(--y)}
+#cross{position:fixed;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;pointer-events:none;display:none}
+#cross:before,#cross:after{content:"";position:absolute;background:rgba(255,255,255,.75)}#cross:before{left:6px;top:0;width:2px;height:14px}#cross:after{top:6px;left:0;height:2px;width:14px}
+#walkhud{position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:6px 12px;background:rgba(0,0,0,.6);border:1px solid var(--c);color:var(--c);font-size:12px;display:none;pointer-events:none;white-space:nowrap}
+#load{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:var(--bg);z-index:5}
+#load b{font:400 34px Anton,Impact,sans-serif;color:var(--y)}#load p{margin:6px 0 14px;opacity:.8}
+#load label{display:none;padding:12px 18px;border:2px dashed var(--y);cursor:pointer;color:var(--y)}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="load"><div><b>Z-17</b><p id="lmsg">Chargement du monde…</p><label id="pick">Choisir z17_monde.glb<input type="file" accept=".glb" hidden id="file"></label></div></div>
+<div id="title"><b>Z-17</b><span id="zone">Lobby Gate 4 → bunker souterrain</span></div>
+<div id="hint">Glisser : tourner · clic droit : déplacer · molette : zoom · <b>Marcher</b> : ouvre le porte-coffre (clic sur le volant), traverse le tunnel puis la porte automatique du fond pour entrer dans le bunker</div>
+<div id="walkhud">ZQSD / WASD : marcher · Maj : courir · C : s’accroupir · souris : regarder · Échap : quitter</div>
+<div id="cross"></div>
+<div id="toast"><b id="tt"></b><span id="ts"></span></div>
+<nav id="views"></nav>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const PERF = /perf=1/.test(location.search) || (()=>{ try{ return localStorage.getItem('z17_perf')==='1' && !/perf=0/.test(location.search); }catch(e){ return false; } })();
+const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0c1018); scene.fog = new THREE.FogExp2(0x1a2230, 0.012);
+const ENV = { out:{bg:0x0c1018, fog:0x1a2230, d:.012, hemi:.38, exp:1.15}, under:{bg:0x07090b, fog:0x0b1016, d:.02, hemi:.32, exp:1.0} }; let envMode='';
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.14;
+const hemi=new THREE.HemisphereLight(0x8a96ab, 0x1a1612, 0.38); scene.add(hemi);
+const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.05, 400);
+camera.position.set(0, 14, 40);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 3, -8); controls.enableDamping = true; controls.maxDistance = 160;
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth/2, innerHeight/2), 0.55, 0.5, 0.85));
+composer.addPass(new OutputPass());
+
+const NAMES = { Vue_L01_Perimetre_Gate4:'Périmètre (large)', Vue_L02_Checkpoint_Gate4:'Checkpoint Gate 4', Vue_L03_Depot_Chars:'Dépôt de chars',
+  Vue_L04_Parc_Vehicules:'Parc de véhicules', Vue_L05_Porte_Coffre:'Porte-coffre', Vue_L06_Rampe_Contre_Plongee:'Rampe (contre-plongée)',
+  Vue_L07_Postes_Controle:'Postes de contrôle', Vue_L08_Mecanisme_Coffre:'Mécanisme du coffre', Vue_L09_Epaves_Aerodrome:'Épaves de l’aérodrome',
+  Vue_L10_Hangar_Maintenance:'Hangar de maintenance', Vue_L11_Antennes_Comms:'Antennes comms', Vue_L12_Trappe_Secours:'Trappe de secours', Vue_L13_Bureau_Trappe:'Bureau (trappe)', Vue_L14_Tunnel_Coffre:'Tunnel du coffre',
+  Vue_B01_Sas_Coffre_Interieur:'Sas du coffre intérieur', Vue_B02_Decontamination:'Décontamination', Vue_B03_Escalier_Haut:'Escalier (haut)',
+  Vue_B04_Escalier_Contre_Plongee:'Escalier (contre-plongée)', Vue_B05_Salle_Mere:'Salle mère', Vue_B06_Operations_Centrales:'Opérations centrales',
+  Vue_B07_Couloir_Principal:'Couloir principal', Vue_B08_Poste_Interne:'Poste de contrôle interne', Vue_B09_Generateurs:'Générateurs',
+  Vue_B10_Couplage:'Couplage électrique', Vue_B11_Eau:'Recyclage de l’eau', Vue_B12_Air:'Filtration d’air', Vue_B13_Stase:'Salle de stase',
+  Vue_B14_Armurerie:'Armurerie', Vue_B15_Archives:'Archives' };
+const toast_ = document.getElementById('toast');
+const toast = (t,s)=>{ tt.textContent=t; ts.textContent=s; toast_.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>toast_.classList.remove('on'),2600); };
+const anims = [];
+function tween(obj, key, to, dur, done){ const from = obj[key].clone ? obj[key].clone() : obj[key]; anims.push({obj,key,from,to,t:0,dur,done}); }
+function flyTo(p,t){ tween(camera,'position',p,1.4); tween(controls,'target',t,1.4); }
+
+const PERF_TEX = 512, texDone = new WeakSet();
+function shrink(t){ if(!t||texDone.has(t)||!t.image) return; texDone.add(t); const im=t.image,w=im.width,h=im.height; if(!w||!h||Math.max(w,h)<=PERF_TEX) return;
+  const k=PERF_TEX/Math.max(w,h), c=document.createElement('canvas'); c.width=Math.max(4,Math.round(w*k)); c.height=Math.max(4,Math.round(h*k));
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height); t.image=c; t.needsUpdate=true; }
+
+// ------------------------------------------------------------------ portes automatiques (même logique que src/z17/z17_autodoors.js)
+const doors = [];
+class AutoDoor{
+  constructor(g){ this.g=g; const u=g.userData; this.n=new THREE.Vector3(...u.normal).applyQuaternion(g.parent.getWorldQuaternion(new THREE.Quaternion())).setY(0).normalize();
+    this.c=g.getWorldPosition(new THREE.Vector3()); this.open_d=u.open_dist??2.5; this.close_d=u.close_dist??0.5; this.w=u.width||2;
+    this.leaves=[]; g.traverse(o=>{ if(o.userData.leaf){ o.userData.p0=o.position.clone(); this.leaves.push(o); } });
+    this.k=0; this.target=0; this.armed=true; this.side=0; this.maxAbs=0; }
+  update(P, dt){
+    const dx=P.x-this.c.x, dz=P.z-this.c.z, d=Math.hypot(dx,dz), s=dx*this.n.x+dz*this.n.z, near=Math.abs(P.y-(this.c.y-this.g.userData.height/2))<2.2;
+    if(this.target===0){
+      if(!this.armed){ this.maxAbs=Math.max(this.maxAbs,Math.abs(s)); if(d>this.open_d || Math.abs(s)<this.maxAbs-.3) this.armed=true; }
+      if(this.armed && near && d<=this.open_d){ this.target=1; this.side=Math.sign(s)||1; }
+    } else {
+      if(Math.sign(s)!==this.side && Math.abs(s)>=this.close_d){ this.target=0; this.armed=false; this.maxAbs=Math.abs(s); }   // passé de 0,5 m : on referme derrière
+      else if(d>this.open_d+.5 || !near){ this.target=0; this.armed=true; }                                                  // reparti sans passer
+    }
+    const k0=this.k; this.k+=Math.sign(this.target-this.k)*Math.min(Math.abs(this.target-this.k),dt/.55);
+    if(this.k!==k0){ const e=this.k<.5?2*this.k*this.k:1-Math.pow(-2*this.k+2,2)/2;
+      this.leaves.forEach(l=>l.position.copy(l.userData.p0).add(new THREE.Vector3(...l.userData.slide).multiplyScalar(e))); }
+  }
+}
+// ------------------------------------------------------------------ chargement
+const lob = { beacons:[], gears:[], dishes:[], bolts:[], spinning:[], sky:[], suns:[] };
+const fx = { spin:[], fan:[], sparks:[], arm:[], idle:[], turret:[], beams:[], scanners:[], mist:[], lights:{}, mats:{} };
+const colliders = []; let spawns = {};
+const pool = {point:[], spot:[]};
+function onLoaded(gltf){
+  const root = gltf.scene; scene.add(root);
+  root.traverse(o=>{
+    let p=o, dyn=false; while(p){ const u=p.userData; if(u && (u.interactive || u.animated || u.leaf)) { dyn=true; break; } p=p.parent; }
+    if(!dyn && !o.isLight && !o.isCamera){ o.updateMatrix(); o.matrixAutoUpdate=false; }
+    if(o.isMesh && PERF){ const m=o.material; ['map','emissiveMap','roughnessMap','metalnessMap'].forEach(k=>shrink(m[k])); if(m.normalMap){ m.normalMap=null; m.needsUpdate=true; } }
+    if(o.isMesh && o.material){ fx.mats[o.material.name]=o.material; }
+    if(o.isLight){ o.decay=2; fx.lights[o.name]=o; if(o.isPointLight) pool.point.push(o); if(o.isSpotLight) pool.spot.push(o); if(o.isDirectionalLight) lob.suns.push(o); }
+    if(o.isMesh && o.material.name==='Ciel_Orage'){ o.material.fog=false; o.material.depthWrite=false; o.renderOrder=-10; o.frustumCulled=false; lob.sky.push(o); }
+    const u=o.userData;
+    if(u.collider){ o.visible=false; if(o.name.startsWith('Bunker_Collisions')) o.traverse(c=>{ if(c.isMesh) colliders.push(c); }); }
+    if(u.interactive==='beacon') lob.beacons.push(o);
+    if(u.animated==='gear') lob.gears.push(o);
+    if(u.animated==='bolt'){ u.p0=o.position.clone(); lob.bolts.push(o); }
+    if(u.interactive==='dish'){ u.phase=Math.random()*6; lob.dishes.push(o); }
+    if(u.interactive==='auto_door') doors.push(o);
+    if(u.spawn) spawns[o.name]=o;
+    if(u.animated==='holo_spin') fx.spin.push(o);
+    if(u.animated==='fan') fx.fan.push(o);
+    if(u.animated==='sparks') fx.sparks.push(o);
+    if(u.animated==='robot_arm') fx.arm.push(o);
+    if(u.animated==='robot_idle'){ u.p0=o.position.clone(); fx.idle.push(o); }
+    if(u.animated==='turret') fx.turret.push(o);
+    if(u.animated==='scan_beam'){ u.p0=o.position.clone(); fx.beams.push(o); }
+    if(u.interactive==='scanner') fx.scanners.push(o);
+    if(u.animated==='mist'){ u.p0=o.position.clone(); fx.mist.push(o); }
+  });
+  root.updateMatrixWorld(true);
+  // collisions : maillages visibles opaques (lobby + bunker) + collisions dédiées du bunker
+  const SKIP=/^(Glass|Ciel_Orage|Brume|Holo|Vitre|Givre|Scan_Faisceau|Trace|Huile|Flaque|Mot_|Sign|Danger|Light|LED|Etincelle|UV_|Lampe|Feu|Panneau|Screen|Cell_Numbers|Blood|Floor_Decal|Floor_Dash|Stencil|Zone09|Banner)/;
+  root.traverse(o=>{ if(!o.isMesh||SKIP.test(o.material.name)) return; let p=o, vis=true; while(p){ if(!p.visible||p.userData.collider){ vis=false; break; } p=p.parent; } if(vis) colliders.push(o); });
+  colliders.forEach(m=>{ if(!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); });
+  doors.splice(0, doors.length, ...doors.map(g=>new AutoDoor(g)));
+  doors.forEach(d=>d.leaves.forEach(l=>l.traverse(c=>{ if(c.isMesh) colliders.push(c); })));
+  const bar = document.getElementById('views');
+  const wk = document.createElement('button'); wk.className='walk'; wk.textContent='🚶 Marcher (depuis la vue)'; bar.append(wk); wk.onclick=()=>startWalk(false);
+  const wl = document.createElement('button'); wl.className='walk'; wl.textContent='🚶 Départ du lobby'; bar.append(wl); wl.onclick=()=>startWalk('Spawn_Lobby');
+  const ws = document.createElement('button'); ws.className='walk'; ws.textContent='🚶 Entrée du bunker'; bar.append(ws); ws.onclick=()=>startWalk('Spawn_Depuis_Lobby');
+  const fr = document.createElement('button'); fr.textContent='Vue libre'; bar.append(fr); fr.onclick=()=>{ stopWalk(); flyTo(new THREE.Vector3(0,14,40), new THREE.Vector3(0,3,-8)); };
+  const pf = document.createElement('button'); pf.textContent = PERF ? '⚡ Performance : ON' : '⚡ Performance : OFF'; bar.append(pf);
+  pf.onclick=()=>{ try{ localStorage.setItem('z17_perf', PERF?'0':'1'); }catch(e){} location.search = PERF ? '?perf=0' : '?perf=1'; };
+  gltf.cameras.forEach(c=>{
+    const b=document.createElement('button'); b.textContent=NAMES[c.name]||c.name; bar.append(b);
+    b.onclick=()=>{ stopWalk(); c.updateWorldMatrix(true,false); const p=new THREE.Vector3().setFromMatrixPosition(c.matrixWorld);
+      const d=new THREE.Vector3(0,0,-1).applyQuaternion(c.getWorldQuaternion(new THREE.Quaternion())); flyTo(p, p.clone().add(d.multiplyScalar(5))); };
+  });
+  document.getElementById('load').remove();
+  toast('Z-17', 'Ouvre le porte-coffre (clic sur le volant), puis passe la porte automatique au fond du tunnel');
+}
+class NoBlobTextures{
+  constructor(parser){ this.parser=parser; this.name='Z17_NO_BLOB'; this.cache=new Map(); }
+  loadTexture(i){ const json=this.parser.json, def=json.textures[i], src=json.images[def.source];
+    if(!src||src.bufferView===undefined) return null; if(this.cache.has(i)) return this.cache.get(i);
+    const p=this.parser.getDependency('bufferView',src.bufferView)
+      .then(buf=>createImageBitmap(new Blob([buf],{type:src.mimeType||'image/png'}),{imageOrientation:'none',premultiplyAlpha:'none',colorSpaceConversion:'none'}))
+      .then(bmp=>{ const t=new THREE.Texture(bmp); t.flipY=false; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.minFilter=THREE.LinearMipmapLinearFilter;
+        t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); t.name=src.name||''; t.needsUpdate=true; return t; });
+    this.cache.set(i,p); return p; }
+}
+const loader = new GLTFLoader(); loader.register(p=>new NoBlobTextures(p));
+const SOURCES = ['/_blob/3ee8382f9f5430020a1ee90b2a1fff56', 'z17_monde.glb'];
+const prog = e=>{ if(e.total) lmsg.textContent=`Chargement… ${Math.round(e.loaded/e.total*100)} %`; };
+(function tryLoad(i){ if(i>=SOURCES.length){ lmsg.textContent='Ouvre le fichier .glb pour l’afficher ici.'; pick.style.display='inline-block'; return; }
+  loader.load(SOURCES[i], onLoaded, prog, ()=>tryLoad(i+1)); })(0);
+file.onchange=()=>{ const f=file.files[0]; if(f) f.arrayBuffer().then(buf=>loader.parse(buf,'',onLoaded)); };
+
+// ------------------------------------------------------------------ mode marche (yeux 1,60 m / 0,85 m accroupi, cylindre r 0,25 m)
+const R=.25, STEP=.5, keys={}; let walking=false, yaw=0, pitch=0, crouch=false, vy=0, grounded=false, locked=false, dragLook=null;
+const pos=new THREE.Vector3(), rc=new THREE.Raycaster(); rc.layers.enableAll(); rc.firstHitOnly=true;
+const hud=document.getElementById('walkhud'), cross=document.getElementById('cross');
+let near=[], nearT=0; const _s=new THREE.Sphere();
+function updateNear(P,force){ if(!force&&(nearT-=1/60)>0) return; nearT=.15; near=colliders.filter(m=>{ _s.copy(m.geometry.boundingSphere).applyMatrix4(m.matrixWorld); return _s.center.distanceTo(P)<_s.radius+7; }); }
+function floorAt(x,y,z,maxDown,list){ rc.set(new THREE.Vector3(x,y,z),new THREE.Vector3(0,-1,0)); rc.far=maxDown; const h=rc.intersectObjects(list||near,false)[0]; return h?h.point.y:null; }
+function startWalk(spawnName){
+  if(!colliders.length) return;
+  let ok=false;
+  if(!spawnName){ const fy=floorAt(camera.position.x,camera.position.y,camera.position.z,80,colliders); if(fy!==null){ pos.set(camera.position.x,fy,camera.position.z); ok=true; } }
+  if(!ok){ const s=spawns[spawnName||'Spawn_Lobby']; if(s){ s.getWorldPosition(pos); const q=s.getWorldQuaternion(new THREE.Quaternion()); const e=new THREE.Euler().setFromQuaternion(q,'YXZ'); yaw=(s.userData.yaw||0)+e.y; } }
+  else { const d=new THREE.Vector3(); camera.getWorldDirection(d); yaw=Math.atan2(-d.x,-d.z); }
+  updateNear(pos,true);
+  pitch=0; vy=0; walking=true; controls.enabled=false; hud.style.display='block'; cross.style.display='block';
+  renderer.domElement.requestPointerLock?.()?.catch?.(()=>{});
+  toast('Mode marche','Les portes s’ouvrent à 2,5 m et se referment quand tu es passé de 0,5 m');
+}
+function stopWalk(){ if(!walking) return; walking=false; controls.enabled=true; hud.style.display='none'; cross.style.display='none';
+  if(document.pointerLockElement) document.exitPointerLock();
+  const d=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)); controls.target.copy(camera.position).add(d.multiplyScalar(3)); }
+document.addEventListener('pointerlockchange',()=>{ locked=document.pointerLockElement===renderer.domElement; });
+addEventListener('keydown',e=>{ keys[e.code]=true; if(e.code==='KeyC'&&walking) crouch=!crouch; if(e.code==='Escape') stopWalk(); });
+addEventListener('keyup',e=>{ keys[e.code]=false; });
+addEventListener('mousemove',e=>{ if(!walking) return; let mx=0,my=0;
+  if(locked){ mx=e.movementX; my=e.movementY; } else if(dragLook){ mx=e.clientX-dragLook[0]; my=e.clientY-dragLook[1]; dragLook=[e.clientX,e.clientY]; } else return;
+  yaw-=mx*.0022; pitch=Math.max(-1.45,Math.min(1.45,pitch-my*.0022)); });
+renderer.domElement.addEventListener('mousedown',e=>{ if(walking&&!locked) dragLook=[e.clientX,e.clientY]; });
+addEventListener('mouseup',()=>dragLook=null);
+const _d=new THREE.Vector3(), _o=new THREE.Vector3(), _n=new THREE.Vector3();
+function hitWall(o, dir, far){ rc.set(o,dir); rc.far=far; return rc.intersectObjects(near,false)[0]; }
+function walkStep(dt){
+  updateNear(pos);
+  const sp=(crouch?1.5:(keys.ShiftLeft||keys.ShiftRight)?6.0:3.2);
+  const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0), r=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+  let mv=new THREE.Vector3(-Math.sin(yaw)*f+Math.cos(yaw)*r,0,-Math.cos(yaw)*f-Math.sin(yaw)*r);
+  if(mv.lengthSq()>0) mv.normalize().multiplyScalar(sp*dt);
+  const hs=crouch?[.35,.75]:[.55,1.1,1.6];
+  for(let pass=0;pass<2&&mv.lengthSq()>1e-8;pass++){
+    const L=mv.length(); _d.copy(mv).divideScalar(L); let blocked=false;
+    for(const h of hs){ _o.set(pos.x,pos.y+h,pos.z); const hit=hitWall(_o,_d,L+R); if(hit&&hit.face){
+      _n.copy(hit.face.normal).transformDirection(hit.object.matrixWorld).setY(0); if(_n.lengthSq()<1e-6) continue; _n.normalize();
+      if(_n.dot(_d)>0) _n.negate(); const into=mv.dot(_n); if(into<0){ mv.addScaledVector(_n,-into); blocked=true; } } }
+    if(!blocked) break;
+  }
+  pos.add(mv);
+  for(let k=0;k<8;k++){ const a=k*Math.PI/4; _d.set(Math.cos(a),0,Math.sin(a)); _o.set(pos.x,pos.y+1.0,pos.z); const h=hitWall(_o,_d,R); if(h) pos.addScaledVector(_d,-(R-h.distance)); }
+  const fy=floorAt(pos.x,pos.y+STEP,pos.z,STEP+Math.max(.3,-vy*dt+.05));
+  if(fy!==null && (grounded || vy<=0) && pos.y-fy<=.32+(-vy*dt)){ pos.y=fy; vy=0; grounded=true; }
+  else { grounded=false; vy-=9.81*dt; pos.y+=vy*dt; if(fy!==null&&pos.y<fy){ pos.y=fy; vy=0; grounded=true; } if(pos.y<-80){ startWalk('Spawn_Lobby'); } }
+  const eye=crouch?.85:1.6; camera.position.set(pos.x,pos.y+eye,pos.z);
+  camera.quaternion.setFromEuler(new THREE.Euler(pitch,yaw,0,'YXZ'));
+}
+function vault(door){
+  const u=door.userData; if(u.busy) return; u.busy=true;
+  const wheel = door.getObjectByName(u.wheel);
+  if(u.open){ lob.spinning.push(...lob.gears); tween(door.rotation,'y',0,2.6,()=>{ lob.bolts.forEach(b=>tween(b,'position',b.userData.p0.clone(),.8)); lob.spinning.length=0; u.open=false; u.busy=false; toast(door.name.replace(/_/g,' '),'Verrouillé'); }); toast(door.name.replace(/_/g,' '),'Fermeture'); return; }
+  toast(door.name.replace(/_/g,' '),'Déverrouillage…'); lob.spinning.push(...lob.gears);
+  const myBolts = lob.bolts.filter(b=>{ let p=b.parent; while(p&&p!==door) p=p.parent; return !!p; });
+  const go=()=>tween(door.rotation,'y',u.swing||-1.6,3.2,()=>{ u.open=true; u.busy=false; lob.spinning.length=0; toast(door.name.replace(/_/g,' '),'Ouvert'); });
+  const retract=()=>{ if(!myBolts.length) return go(); toast(door.name.replace(/_/g,' '),'Rétraction des verrous…');
+    myBolts.forEach((b,i)=>{ const d=b.userData.dir, c=b.userData.course; tween(b,'position',b.userData.p0.clone().add(new THREE.Vector3(-d[0]*c,-d[1]*c,0)),1.1,i===0?()=>setTimeout(go,150):null); }); };
+  if(wheel) tween(wheel.rotation,'z',wheel.rotation.z+Math.PI*4,2.4,retract); else retract();
+}
+// clic : infos (vue libre) / objet visé au centre (mode marche)
+const ray=new THREE.Raycaster(), mouse=new THREE.Vector2(); let down;
+renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5) return;
+  if(walking&&!locked){ renderer.domElement.requestPointerLock?.()?.catch?.(()=>{}); }
+  if(walking) mouse.set(0,0); else mouse.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);
+  ray.setFromCamera(mouse,camera);
+  const hit=ray.intersectObjects(scene.children,true).find(h=>h.object.isMesh&&h.object.visible); if(!hit) return;
+  let o=hit.object; while(o&&!o.userData.interactive&&!o.userData.animated) o=o.parent; if(!o) return;
+  const u=o.userData;
+  if(u.interactive==='auto_door') return toast(o.name.replace(/_/g,' '),'Porte automatique : approche-toi à 2,5 m');
+  if(u.interactive==='vault_wheel'||u.interactive==='vault_door'){ let d=o; while(d&&d.userData.interactive!=='vault_door') d=d.parent; if(d) vault(d); return; }
+  if(u.interactive==='keypad'){ const d=scene.getObjectByName(u.door); if(d) vault(d); return; }
+  if(u.interactive==='vault_mechanism'){ const d=scene.getObjectByName('Vault_Gate4_Porte'); if(d) vault(d); return; }
+  if(u.interactive==='boom_barrier'){ u.open=!u.open; tween(o.rotation,'z',u.open?u.open_angle:0,1.2); toast('Barrière Gate 4',u.open?'Levée':'Baissée'); return; }
+  if(u.interactive==='door'||u.interactive==='gate_swing'){ u.open=!u.open; const base=u._r0??(u._r0=o.rotation.y);
+    tween(o.rotation,'y',base+(u.open?(u.interactive==='door'?u.swing:-u.swing):0),1.2); toast(o.name.replace(/_/g,' '),u.open?'Ouvert':'Fermé'); return; }
+  if(u.interactive==='vault') return toast('Porte du coffre intérieur','Derrière : le tunnel du lobby Gate 4');
+  const info={holo_spin:'Table holographique — opérations centrales',fan:'Ventilateur de filtration',sparks:'Couplage de transfert d’énergie',robot_arm:'Bras robotisé',robot_idle:'Robot archiviste',turret:'Tourelle du poste interne',holo_pulse:'Schéma des générateurs',pod_glow:'Capsule de stase',uv_glow:'Réacteur UV'};
+  toast(o.name.replace(/_/g,' '), info[u.animated]||u.interactive||'');
+});
+
+const POOL_MAX = { point: 8, spot: 6 }; let poolT = 0; const _lp = new THREE.Vector3();
+function updatePool(){ for(const k of ['point','spot']){ const L=pool[k]; if(L.length<=POOL_MAX[k]) continue;
+  L.forEach(l=>{ l.getWorldPosition(_lp); l.userData._s = _lp.distanceTo(camera.position) - (l.distance||20) * .6; });
+  L.slice().sort((a,b)=>a.userData._s-b.userData._s).forEach((l,i)=>l.visible = i<POOL_MAX[k]); } }
+const clock=new THREE.Clock(); const _P=new THREE.Vector3(); const zoneEl=document.getElementById('zone');
+renderer.setAnimationLoop(()=>{
+  const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
+  for(let i=anims.length-1;i>=0;i--){ const a=anims[i]; a.t+=dt; const k=Math.min(1,a.t/a.dur), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    if(a.from.isVector3) a.obj[a.key].lerpVectors(a.from,a.to,e); else a.obj[a.key]=a.from+(a.to-a.from)*e;
+    if(k>=1){ anims.splice(i,1); a.done&&a.done(); } }
+  if(walking) walkStep(dt);
+  if(walking) _P.copy(pos); else _P.copy(camera.position).setY(camera.position.y-1.6);
+  doors.forEach(d=>d.update(_P,dt));
+  if((poolT-=dt)<=0){ poolT=.25; updatePool();
+    const c=camera.position, under=(c.z<-15.5&&c.y<9)||c.y<-1, m=under?'under':'out';
+    if(m!==envMode){ envMode=m; const E=ENV[m]; scene.background.setHex(E.bg); scene.fog.color.setHex(E.fog); scene.fog.density=E.d; hemi.intensity=E.hemi; renderer.toneMappingExposure=E.exp;
+      lob.sky.forEach(o=>o.visible=!under); lob.suns.forEach(l=>l.visible=!under); zoneEl.textContent=under?'Bunker souterrain':'Lobby Gate 4 (surface)'; } }
+  lob.beacons.forEach(b=>b.rotation.y=t*4);
+  lob.spinning.forEach((g,i)=>g.rotation.z += dt*(i%2?-1.6:1.0)*(g.userData.teeth?24/g.userData.teeth:1));
+  lob.dishes.forEach(d=>d.rotation.y=Math.sin(t*.15+d.userData.phase)*.04);
+  fx.spin.forEach(o=>o.rotation.y+=dt*(o.userData.speed||.2));
+  fx.fan.forEach(o=>o.rotateOnAxis(new THREE.Vector3(...o.userData.axis),dt*(o.userData.speed||3)));
+  const fl=Math.random(); fx.sparks.forEach(o=>o.visible=fl>.45); const ls=fx.lights.Point_Etincelles; if(ls) ls.intensity=fl>.45?5+fl*6:.5;
+  fx.arm.forEach(o=>o.rotation.y=Math.sin(t*.6)*.7);
+  fx.idle.forEach(o=>{ o.position.y=o.userData.p0.y+Math.sin(t*2.2)*.012; o.rotation.y=Math.sin(t*.25)*.5; });
+  fx.turret.forEach(o=>o.rotation.y=Math.sin(t*.45)*.8);
+  fx.mist.forEach(o=>{ o.position.y=o.userData.p0.y+Math.sin(t*.6)*.12; const k=1+.05*Math.sin(t*.9); o.scale.set(k,1,k); });
+  fx.beams.forEach(o=>o.position.y=o.userData.p0.y+Math.sin(t*2.4)*1.05);
+  fx.scanners.forEach(o=>{ const u=o.userData; if(!u.c){ u.c=o.getWorldPosition(new THREE.Vector3()); u.ax=new THREE.Vector3(...u.axis).applyQuaternion(o.parent.getWorldQuaternion(new THREE.Quaternion())).normalize(); }
+    const dx=_P.x-u.c.x, dz=_P.z-u.c.z, s=dx*u.ax.x+dz*u.ax.z, lat=Math.hypot(dx-s*u.ax.x, dz-s*u.ax.z), inside=Math.abs(s)<.45&&lat<u.width/2+.1&&Math.abs(_P.y-(u.c.y-1.25))<1;
+    if(inside&&!u.hot){ u.hot=2.2; toast('Portique scanner','Scan OK — accès autorisé'); }
+    if(u.hot>0){ u.hot-=dt; const g=u.hot>0; ['Scan_Lampe','Scan_Faisceau'].forEach(n=>{ const m=fx.mats[n]; if(m){ m.emissive.setRGB(g?.15:1, g?1:.15, g?.3:.08); if(n==='Scan_Faisceau') m.color.setRGB(g?.2:1,g?1:.2,g?.35:.1); } }); if(!g) u.hot=0; } });
+  const M=fx.mats; if(M.Givre_Capsule) M.Givre_Capsule.emissiveIntensity=.5+.15*Math.sin(t*1.3);
+  if(M.Holo_Cyan) M.Holo_Cyan.emissiveIntensity=1.6+.4*Math.sin(t*3); if(M.Holo_Voile) M.Holo_Voile.emissiveIntensity=.45+.2*Math.sin(t*2.1);
+  if(M.Holo_Carte) M.Holo_Carte.emissiveIntensity=1.4+.25*Math.sin(t*1.7);
+  if(M.UV_Bleu) M.UV_Bleu.emissiveIntensity=2.2+.4*Math.sin(t*9)*Math.sin(t*2.3);
+  if(!walking) controls.update(); composer.render();
+});
+addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight); });
+</script>
+</body>
+</html>

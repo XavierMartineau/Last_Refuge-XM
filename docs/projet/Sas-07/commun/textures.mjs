@@ -162,6 +162,15 @@ export function creerTextures({ THREE, tailleGPU, taille = Infinity, anisotropie
       enCours ??= boucle().finally(() => { enCours = null; });
       return enCours;
     },
+    /** Libère les textures d'une scène retirée, sur la carte graphique et en mémoire. */
+    liberer(liste) {
+      for (const fiche of fiches) {
+        if (!fiche.copies.some((texture) => liste.has(texture))) continue;
+        fiches.delete(fiche);
+        for (const texture of fiche.copies) texture.dispose();
+        fiche.texture.image?.close?.();
+      }
+    },
     /** Taille et mémoire GPU estimée (RVBA et mipmaps), utile pour les mesures. */
     etat() {
       let octets = 0;

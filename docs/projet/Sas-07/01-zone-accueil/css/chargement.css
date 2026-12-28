@@ -1,0 +1,131 @@
+/* Écrans de chargement : accueil (surface) et bunker (descente).
+   --avance, de 0 à 1, est mise à jour par js/chargement.mjs. */
+#load {
+  --avance: 0;
+  --accent: #d9d4c9;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  background: #07090b;
+  color: #d9d4c9;
+}
+#load[hidden] { display: none; }
+#load[data-zone="bunker"] { --accent: #c9ad75; }
+.load__image {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  filter: saturate(.6) brightness(.95);
+  animation: load-approche 14s ease-out both;
+}
+#load[data-zone="accueil"] .load__image { background-image: url("../../../../assets/images/menu/cctv/cam02-entree-souterraine.webp"); }
+#load[data-zone="bunker"] .load__image {
+  background-image: url("../../../../assets/images/menu/cctv/cam04-tunnel-porte-blindee.webp");
+  animation-name: load-descente;
+}
+@keyframes load-approche { from { transform: scale(1); } to { transform: scale(1.08); } }
+@keyframes load-descente { from { transform: scale(1.02); } to { transform: scale(1.22); } }
+.load__voile {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(7, 9, 11, .97) 0%, rgba(7, 9, 11, .72) 38%, rgba(7, 9, 11, .12) 75%),
+    linear-gradient(to right, rgba(7, 9, 11, .7), transparent 60%);
+}
+/* Le bunker s'assombrit au fil de la descente. */
+#load[data-zone="bunker"] .load__voile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #07090b;
+  opacity: calc(var(--avance) * .25);
+}
+.load__contenu {
+  position: absolute;
+  left: clamp(20px, 6vw, 90px);
+  right: clamp(20px, 6vw, 90px);
+  bottom: clamp(24px, 7vh, 70px);
+  text-align: left;
+}
+.load__repere {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 3px solid #b04a3e;
+  color: #aaa69c;
+  font: 600 12px/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.load__titre {
+  margin: 12px 0 8px;
+  color: #ece8de;
+  font: 400 clamp(44px, 8vw, 96px)/1 Anton, Impact, sans-serif;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.load__texte { max-width: 560px; margin: 0 0 26px; font-size: 16px; }
+.load__ligne { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
+.load__ligne [data-load="pourcent"] { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.load__barre {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 8px 0 14px;
+  border: 0;
+  background: rgba(217, 212, 201, .16);
+  appearance: none;
+}
+.load__barre::-webkit-progress-bar { background: rgba(217, 212, 201, .16); }
+.load__barre::-webkit-progress-value { background: var(--accent); transition: width .25s; }
+.load__barre::-moz-progress-bar { background: var(--accent); }
+.load__conseil { margin: 0; color: #aaa69c; font-size: 13px; }
+.load__conseil b { color: #d9d4c9; }
+.load__reessayer {
+  margin-top: 16px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid #d9d4c9;
+  background: #171a1b;
+  color: #ece8de;
+  font: 600 15px Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+.load__reessayer[hidden] { display: none; }
+.load__reessayer:focus-visible { outline: 2px solid #5fd8ff; outline-offset: 3px; }
+#load.is-erreur [data-load="etape"] { color: #e79a90; }
+/* Jauge de profondeur, seulement pour la descente vers le bunker. */
+.load__jauge { display: none; }
+#load[data-zone="bunker"] .load__jauge {
+  position: absolute;
+  top: clamp(24px, 8vh, 80px);
+  right: clamp(28px, 6vw, 90px);
+  display: block;
+  height: 38vh;
+  border-right: 2px solid rgba(217, 212, 201, .3);
+}
+.load__jauge i {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  width: 2px;
+  height: calc(var(--avance) * 100%);
+  background: var(--accent);
+}
+.load__jauge span {
+  position: absolute;
+  right: 14px;
+  top: calc(var(--avance) * 100%);
+  transform: translateY(-50%);
+  color: #ece8de;
+  font: 400 26px/1 Anton, Impact, sans-serif;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .load__texte { font-size: 14px; }
+  #load[data-zone="bunker"] .load__jauge { height: 26vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .load__image { animation: none; }
+  .load__barre::-webkit-progress-value { transition: none; }
+}

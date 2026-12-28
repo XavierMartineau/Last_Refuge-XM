@@ -13,7 +13,12 @@ connexion Internet est nécessaire. Pour développer en local uniquement, lancez
 - `css/index.css` : présentation du HUD et des commandes.
 - `js/index.js` : scène, déplacements, collisions, interactions et réglages.
 - `js/quete.mjs`, `js/endurance.mjs`, `js/sons.mjs` : quête, sprint et sons.
-- `modeles/z17_monde.glb` : monde importé, puis optimisé avec `outils/optimisation-glb/`.
+- `js/zones.mjs` : les deux zones de la salle, l'accueil et le bunker, et la porte qui les relie.
+- `js/chargement.mjs`, `css/chargement.css` : écrans de chargement, un par zone.
+- `modeles/z17_accueil.glb` et `../02-zone-bunker/modeles/z17_bunker.glb` : modèles
+  chargés par le jeu. Pour les refaire, lancez `separer-zones.mjs` (dans
+  `outils/optimisation-glb/`), puis mettez à jour `octets` dans `js/zones.mjs`.
+- `modeles/z17_monde.glb` : monde réuni, source des deux modèles. Il a été importé, puis optimisé avec `outils/optimisation-glb/`.
   L'original reste dans `a_integrer_avec_ia/dans_le_projet/Depart/z17_monde_depart.zip`.
 - `../commun/textures.mjs` : textures dynamiques, partagées par toutes les scènes.
 - `three-mesh-bvh` (jsDelivr, déclaré dans l'importmap de `index.html`) :
@@ -51,6 +56,10 @@ joystick apparaissent pour les déplacements et les actions, dont le changement
 de vue ; glissez sur la
 scène pour regarder.
 
+La porte au fond du tunnel de l'accueil ouvre un écran de chargement, puis place
+le joueur au point d'arrivée du bunker (`Spawn_Depuis_Lobby`). La même porte
+ramène à l'accueil. La zone, les portes et la quête sont sauvegardées.
+
 Le HUD affiche le nom et le portrait provisoire du personnage enregistré,
 l'endurance et les objectifs. Après la traversée de la décontamination vers le
 bunker, la porte « Niveau suivant » se déverrouille (voyants verts) et devient
@@ -62,8 +71,8 @@ est vide : la collecte d'objets reste à développer.
 
 ## Échelle
 
-Le personnage mesure 5 m (`TAILLE_PERSO` dans `js/index.js`). Le modèle
-`z17_monde.glb` est conçu pour un personnage de 1,75 m : le joueur et l'avatar
+Le personnage mesure 5 m (`TAILLE_PERSO` dans `js/index.js`). Les modèles
+Z-17 sont conçus pour un personnage de 1,75 m : le joueur et l'avatar
 sont agrandis d'environ 2,86, et ses vitesses, son saut, sa gravité et sa
 portée d'interaction suivent ce facteur (marche à 12 m/s, saut d'environ 2,6 m).
 
@@ -78,7 +87,8 @@ anciennes sont converties à l'échelle actuelle au chargement.
 
 La langue FR/EN, le champ de vision, les volumes général et effets, ainsi que
 les réglages de commandes pris en charge sont partagés avec le site. Les pas,
-portes et vent utilisent les sons du projet ; il n'y a pas encore de musique
+les portes et le souffle utilisent les sons du projet ; le souffle ne s'entend
+que pendant la course ; il n'y a pas encore de musique
 dans cette scène. Les menus et l'inventaire mettent le jeu en pause.
 
 Les profils graphiques du site et leurs réglages de textures, résolution,

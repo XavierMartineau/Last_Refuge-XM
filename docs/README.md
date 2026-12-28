@@ -16,7 +16,7 @@ Les pages avant le lancement et leurs ressources sont dans `docs/projet/menu-et-
 
 Les fichiers du jeu et du HUD sont dans `docs/projet/Sas-07/`, classés dans `css/`,
 `html/` et `js/`. `01-zone-accueil/` est réservé à l'accueil,
-`03-zone-bunker/` est réservé au futur bunker. La salle publiée (lobby,
+`02-zone-bunker/` contient le bunker Z-17 : le modèle du jeu dans `modeles/`, et l'archive d'origine extraite à côté. La salle publiée (lobby,
 sas et bunker de `01-zone-accueil/`) est ouverte à tous depuis le dossier SAS-07 ; les zones suivantes restent indisponibles.
 Dans `js/`, les scripts sont regroupés par rôle : `hud/`, `commandes/`,
 `fonctionnement/` et `personnage/`. Le chargeur à la racine

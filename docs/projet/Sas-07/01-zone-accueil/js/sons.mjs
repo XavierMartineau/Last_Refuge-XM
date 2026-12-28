@@ -3,9 +3,11 @@ export function creerSons(lireReglages) {
   const fichiers = {
     step: "sound-effects/mechanics/step.wav",
     door: "sound-effects/mechanics/door.wav",
-    wind: "ambient/wind.wav",
+    // Souffle de 2 s : en boucle, il s'entend comme une respiration.
+    souffle: "ambient/wind.wav",
   };
   const sons = new Map();
+  let enCourse = false;
   function obtenir(nom) {
     if (!sons.has(nom)) {
       const son = new Audio(new URL(fichiers[nom], base));
@@ -26,17 +28,20 @@ export function creerSons(lireReglages) {
   }
   return {
     jouer,
-    demarrer() {
-      const son = obtenir("wind");
+    // Souffle du joueur : seulement pendant la course, arrêté dès qu'elle cesse.
+    courir(actif) {
+      if (actif === enCourse) return;
+      enCourse = actif;
+      const son = obtenir("souffle");
+      if (!actif) return son.pause();
       son.loop = true;
+      son.currentTime = 0;
       volume(son);
       son.play().catch((error) => {
-        if (error.name !== "AbortError" || !son.paused) {
-          console.warn("Ambiance sonore impossible :", error);
-        }
+        if (error.name !== "AbortError") console.warn("Souffle impossible :", error);
       });
     },
-    suspendre() { if (sons.has("wind")) sons.get("wind").pause(); },
+    suspendre() { this.courir(false); },
     actualiser() { sons.forEach(volume); }
   };
 }

@@ -63,34 +63,30 @@ test('le test mesure quatre profils pendant 30 secondes actives et ignore les pa
 });
 
 test('la sélection des lumières calcule chaque distance une fois et suit les déplacements', () => {
-  const file = path.join(__dirname, '..', 'docs', 'projet', 'Sas-07', '01-zone-accueil', 'integration.js');
-  const full = fs.readFileSync(file, 'utf8');
-  const code = full.slice(full.indexOf('  api.update ='), full.indexOf('  return api;'));
+  const { source: jeu } = require('./outils/monde-accueil.cjs');
+  const code = jeu.slice(jeu.indexOf('const POOL_MAX ='), jeu.indexOf('const clock ='));
   let calls = 0;
-  const lights = Array.from({ length: 10 }, (_, x) => ({
-    x, isPointLight: true, visible: false,
+  const lights = (nombre) => Array.from({ length: nombre }, (_, x) => ({
+    x, distance: 10, visible: false, userData: {},
     getWorldPosition(vector) { calls++; vector.x = this.x; return vector; }
-  })).concat(Array.from({ length: 8 }, (_, x) => ({
-    x, isSpotLight: true, visible: false,
-    getWorldPosition(vector) { calls++; vector.x = this.x; return vector; }
-  })));
+  }));
+  const pool = { point: lights(10), spot: lights(8) };
   const context = {
-    api: { active: true }, doors: { update() {} }, feet: { x: 0, y: 0, z: 0 },
-    effects: { beacons: [], spinning: [], dishes: [], animated: [], materials: {}, scanners: [], lights, sky: [], suns: [] },
-    origin: { x: 0, distanceToSquared(feet) { return (this.x - feet.x) ** 2; } },
-    lightTimer: 0, scene: { background: { setHex() {} }, fog: { color: { setHex() {} } } }
+    pool, ECHELLE_DECOR: 1, camera: { position: { x: 0 } },
+    THREE: { Vector3: class { distanceTo(v) { return Math.abs(this.x - v.x); } } }
   };
   vm.createContext(context);
   vm.runInContext(code, context);
-  context.api.update(0.25, 0);
-  assert.equal(calls, lights.length);
-  assert.deepEqual(lights.filter((light) => light.visible).map((light) => light.x),
-    [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5]);
-  context.feet.x = 9;
-  context.api.update(0.25, 1);
-  assert.equal(calls, lights.length * 2);
-  assert.deepEqual(lights.filter((light) => light.visible).map((light) => light.x),
-    [2, 3, 4, 5, 6, 7, 8, 9, 2, 3, 4, 5, 6, 7]);
+  const visibles = (liste) => liste.filter((light) => light.visible).map((light) => light.x);
+  context.updatePool();
+  assert.equal(calls, 18);
+  assert.deepEqual(visibles(pool.point), [0, 1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(visibles(pool.spot), [0, 1, 2, 3, 4, 5]);
+  context.camera.position.x = 9;
+  context.updatePool();
+  assert.equal(calls, 36);
+  assert.deepEqual(visibles(pool.point), [2, 3, 4, 5, 6, 7, 8, 9]);
+  assert.deepEqual(visibles(pool.spot), [2, 3, 4, 5, 6, 7]);
 });
 
 test('adapter la résolution ne redimensionne chaque cible de rendu qu’une fois', () => {

@@ -23,7 +23,7 @@ sur sa [page en ligne](https://xaviermartineau.github.io/Last_Refuge-XM/docs/pro
    - **01 Fiche d’écrou** : aperçu du personnage provisoire ; « Continuer avec le modèle provisoire » débloque l’étape 02 ;
    - **02 Salle d’évasion** : ouvre `docs/projet/menu-et-accueil/html/choix-salle/choix-salle.html` (catalogue classé par difficulté, nombre de salles et durée, avec description et rapport de situation) ;
    - **03 Lancement** : s'ouvre dès qu'une salle est choisie. Le Sas-07 ne demande pas de terminer la fiche d'écrou.
-4. `docs/projet/Sas-07/html/escape-room.html` — ancienne adresse du Sas 07, qui renvoie vers la salle publiée. L'archive `a_integrer_avec_ia/dans_le_projet/z17_bunker.zip` est conservée.
+4. `docs/projet/Sas-07/html/escape-room.html` — ancienne adresse du Sas 07, qui renvoie vers la salle publiée. L'archive `a_integrer_avec_ia/dans_le_projet/a_refaire_zone_3/z17_bunker.zip` est conservée.
 
 La [zone 01 importée](docs/projet/Sas-07/01-zone-accueil/README.md) est une
 scène autonome, lancée par le plan d'évasion ; elle contient toute la salle publiée.
@@ -77,7 +77,7 @@ LAST-REFUGE-XM/
         └── Sas-07/
             ├── css/ · html/          interface du jeu
             ├── js/                   hud, commandes, fonctionnement, personnage
-            └── 01-zone-accueil/ · 03-zone-bunker/
+            └── 01-zone-accueil/ · 02-zone-bunker/
 ```
 
 Les modèles du détenu sont **générés par le code**, ce qui permet toutes les combinaisons de couleurs et de pièces. Les détenus enregistrés restent disponibles dans le navigateur.

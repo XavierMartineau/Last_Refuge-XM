@@ -1,10 +1,12 @@
 import * as THREE from "three";
 import { creerSuiviDecontamination } from "./quete.mjs?v=20261223d7";
 import { creerEndurance } from "./endurance.mjs";
-import { creerSons } from "./sons.mjs";
+import { creerSons } from "./sons.mjs?v=20261228b";
 import { creerSauvegardes } from "./sauvegarde.mjs";
 import { buildCharacter, sanitize } from "../../../../assets/creation-personnage/personnage-base.js";
-import { creerTextures, tailleReglee } from "../../commun/textures.mjs";
+import { creerTextures, tailleReglee } from "../../commun/textures.mjs?v=20261228c";
+import { creerEcranChargement } from "./chargement.mjs?v=20261228c";
+import { ZONES, PORTE_PASSAGE, zoneDeSauvegarde } from "./zones.mjs?v=20261228c";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -21,7 +23,7 @@ THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
-// Échelles, le modèle z17_monde.glb étant conçu pour un personnage de 1,75 m.
+// Échelles, les modèles Z-17 étant conçus pour un personnage de 1,75 m.
 // ECHELLE : le joueur mesure TAILLE_PERSO mètres ; son corps, ses vitesses, son
 // saut, sa gravité et sa portée d'interaction suivent ce facteur (même rythme).
 // ECHELLE_DECOR : le monde est agrandi pour que ses éléments à hauteur d'étage,
@@ -140,25 +142,22 @@ const bloomPass = new UnrealBloomPass(
 composer.addPass(bloomPass);
 composer.addPass(new OutputPass());
 
-// =====================================================================================================
-//  NIVEAU SUIVANT — à configurer ici quand le prochain niveau existera.
-//  null  -> aucun niveau assigné : la porte « NIVEAU SUIVANT » est la sortie de la salle. Elle se déverrouille
-//           (voyants VERTS) après la décontamination, et la franchir termine la partie.
-//  Exemples :
-//    const NIVEAU_SUIVANT = { nom:'Complexe Z-17 — Niveau 1', glb:'/_blob/xxxxxxxxxxxxxxxx', spawn:'Spawn_Depuis_Niveau_Precedent' };
-//        -> charge ce .glb dans ce viewer et place le joueur sur le spawn indiqué
-//    const NIVEAU_SUIVANT = { nom:'Niveau 2', lien:'https://claude.ai/artifact/xxxxxxxx' };
-//        -> ouvre le viewer de ce niveau
-// =====================================================================================================
-const NIVEAU_SUIVANT = null;
+// Zones jouables : l'accueil puis le bunker, reliés par PORTE_PASSAGE (voir zones.mjs).
+let zone = "accueil";
+let monde = null;
+let portePassage = null;
+// Vrai pendant l'écran de chargement entre deux zones : le jeu est figé.
+let transition = false;
+// Quête et portes, gardées en mémoire quand leur zone n'est pas chargée.
+let quete = { dansZone: false, terminee: false };
+const portesMemorisees = new Map();
+const etatQuete = () => (suiviDecontamination ? suiviDecontamination.etat() : quete);
 let salleFinie = false;
 // Temps de jeu en secondes, hors menus ; NaN pour une ancienne sauvegarde sans chronomètre.
 let tempsJeu = 0;
-const sortieOuverte = () =>
-  !!NIVEAU_SUIVANT || !!(suiviDecontamination && suiviDecontamination.etat().terminee);
-const DANS_NIVEAU_SUIVANT =
-  new URLSearchParams(location.search).get("niveau") === "suivant" &&
-  !!(NIVEAU_SUIVANT && NIVEAU_SUIVANT.glb);
+// La porte au fond du bunker est la sortie de la salle : elle se déverrouille
+// (voyants verts) après la décontamination, et la franchir termine la partie.
+const sortieOuverte = () => etatQuete().terminee;
 const toast_ = document.getElementById("toast");
 const toast = (t, s) => {
   tt.textContent = t;
@@ -411,37 +410,7 @@ class AutoDoor {
   }
 }
 // ------------------------------------------------------------------ chargement
-const NIV = { trig: null, c: null, gone: false };
-function allerNiveauSuivant() {
-  if (NIV.gone || !NIVEAU_SUIVANT) return;
-  NIV.gone = true;
-  const f = document.createElement("div");
-  f.style.cssText =
-    "position:fixed;inset:0;background:#000;opacity:0;transition:opacity .8s;z-index:50;display:flex;align-items:center;justify-content:center;color:#ddd;font:600 18px system-ui";
-  f.textContent =
-    "Chargement : " + (NIVEAU_SUIVANT.nom || "niveau suivant") + "…";
-  document.body.append(f);
-  requestAnimationFrame(() => (f.style.opacity = "1"));
-  setTimeout(() => {
-    if (NIVEAU_SUIVANT.glb) {
-      const q = new URLSearchParams(location.search);
-      q.set("niveau", "suivant");
-      location.search = q.toString();
-    } else if (NIVEAU_SUIVANT.lien) {
-      window.open(NIVEAU_SUIVANT.lien, "_blank");
-      f.textContent =
-        "Le niveau suivant s’est ouvert dans un nouvel onglet.";
-      setTimeout(() => {
-        f.remove();
-        NIV.gone = false;
-        if (walking) {
-          const s = spawns.Spawn_Retour_Complexe;
-          if (s) s.getWorldPosition(pos);
-        }
-      }, 2500);
-    }
-  }, 900);
-}
+const SORTIE = { trig: null, c: null };
 function actualiserVoyantsSortie() {
   const m = fx.mats.LED_Niveau;
   if (!m) return;
@@ -475,8 +444,8 @@ const colliders = [];
 let spawns = {};
 let suiviDecontamination;
 const pool = { point: [], spot: [] };
-function onLoaded(gltf) {
-  const root = gltf.scene;
+function installerMonde(gltf) {
+  const root = (monde = gltf.scene);
   // Agrandir le monde avant de figer les matrices des objets statiques.
   root.scale.setScalar(ECHELLE_DECOR);
   scene.add(root);
@@ -541,7 +510,7 @@ function onLoaded(gltf) {
     }
     if (u.interactive === "auto_door") doors.push(o);
     if (u.spawn) spawns[o.name] = o;
-    if (u.trigger && u.target_level === "niveau_suivant") NIV.trig = o;
+    if (u.trigger && u.target_level === "niveau_suivant") SORTIE.trig = o;
     if (u.animated === "holo_spin") fx.spin.push(o);
     if (u.animated === "fan") fx.fan.push(o);
     if (u.animated === "sparks") fx.sparks.push(o);
@@ -576,7 +545,8 @@ function onLoaded(gltf) {
       };
     };
     suiviDecontamination = creerSuiviDecontamination(repere(porteVersBunker), repere(porteVersLobby), ECHELLE_DECOR);
-  } else {
+    suiviDecontamination.restaurer(quete);
+  } else if (zone === "bunker") {
     console.error("Portes de décontamination introuvables dans le modèle.");
     document.getElementById("quest-main").textContent = "Suivi de la décontamination indisponible : portes introuvables.";
   }
@@ -601,7 +571,9 @@ function onLoaded(gltf) {
   });
   doors.splice(0, doors.length, ...doors.map((g) => new AutoDoor(g)));
   actualiserVoyantsSortie();
-  if (NIV.trig) NIV.c = NIV.trig.getWorldPosition(new THREE.Vector3());
+  if (SORTIE.trig) SORTIE.c = SORTIE.trig.getWorldPosition(new THREE.Vector3());
+  portePassage = doors.find((d) => d.g.name === PORTE_PASSAGE) || null;
+  if (!portePassage) console.error("Porte de passage introuvable :", PORTE_PASSAGE);
   doors.forEach((d) =>
     d.leaves.forEach((l) =>
       l.traverse((c) => {
@@ -609,38 +581,128 @@ function onLoaded(gltf) {
       }),
     ),
   );
-  // Préparer tout ce qui provoquerait une saccade à la première image pendant
-  // que l'écran de chargement est encore affiché : BVH des collisions, profil
-  // graphique (qui modifie les matériaux), sélection des lumières, puis
-  // compilation des shaders avec la configuration finale.
-  const debutPreparation = performance.now();
+}
+// Prépare tout ce qui provoquerait une saccade à la première image pendant que
+// l'écran de chargement est affiché : BVH des collisions, profil graphique (qui
+// modifie les matériaux), sélection des lumières, puis compilation des shaders.
+async function preparerRendu() {
+  const debut = performance.now();
   for (const m of colliders) if (!m.geometry.boundsTree) m.geometry.computeBoundsTree();
   appliquerGraphismes(GFX);
   appliquerReglagesGraphiques(true);
   updatePool();
-  lmsg.textContent = "Préparation du rendu…";
-  textures
-    .appliquer(textures.etat().taille)
-    .then(() => renderer.compileAsync(scene, camera))
-    .catch((error) => console.warn("Précompilation des shaders impossible :", error))
-    .finally(() => {
-      console.info(`Zone 01 prête en ${Math.round(performance.now() - debutPreparation)} ms après le chargement du modèle.`);
-      afficherAccueil();
+  ecran.etape("Préparation du rendu…", 90);
+  try {
+    await textures.appliquer(textures.etat().taille);
+    await renderer.compileAsync(scene, camera);
+    composer.render();
+  } catch (error) {
+    console.warn("Précompilation des shaders impossible :", error);
+  }
+  ecran.etape("Prêt", 100);
+  console.info(`Zone ${zone} prête en ${Math.round(performance.now() - debut)} ms après le chargement du modèle.`);
+}
+function dechargerMonde() {
+  if (!monde) return;
+  memoriserPortes();
+  quete = etatQuete();
+  suiviDecontamination = undefined;
+  scene.remove(monde);
+  const texturesMonde = new Set();
+  for (const m of MATS) {
+    for (const v of [...Object.values(m), ...Object.values(m.userData.orig)]) if (v?.isTexture) texturesMonde.add(v);
+    m.dispose();
+  }
+  monde.traverse((o) => {
+    if (o.geometry) {
+      o.geometry.disposeBoundsTree?.();
+      o.geometry.dispose();
+    }
+    if (o.isLight) o.dispose?.();
+  });
+  textures.liberer(texturesMonde);
+  MATS.clear();
+  for (const groupe of [lob, fx, pool])
+    for (const cle in groupe) {
+      if (Array.isArray(groupe[cle])) groupe[cle].length = 0;
+      else groupe[cle] = {};
+    }
+  anims.length = doors.length = colliders.length = near.length = 0;
+  spawns = {};
+  SORTIE.trig = SORTIE.c = portePassage = monde = null;
+  envMode = "";
+  poolT = 0;
+}
+const ecran = creerEcranChargement();
+async function telecharger(nom) {
+  ecran.ouvrir(nom);
+  const { glb, octets } = ZONES[nom];
+  // La taille connue sert de total : le serveur peut compresser le fichier.
+  const gltf = await loader.loadAsync(glb, (e) => ecran.etape("Chargement du monde…", Math.min(85, (e.loaded / octets) * 85)));
+  ecran.etape("Construction du décor…", 86);
+  // Laisser l'écran s'afficher avant le travail qui bloque la page.
+  await new Promise((suite) => setTimeout(suite, 60));
+  return gltf;
+}
+async function demarrer() {
+  let gltf;
+  try {
+    gltf = await telecharger(zone);
+  } catch (error) {
+    console.error("Impossible de charger la zone :", zone, error);
+    return ecran.echec(demarrer);
+  }
+  installerMonde(gltf);
+  await preparerRendu();
+  afficherAccueil();
+}
+// Charge une autre zone derrière l'écran de chargement, puis y place le joueur.
+async function changerZone(vers, placer) {
+  if (transition) return;
+  transition = true;
+  for (const key in keys) keys[key] = false;
+  for (const action in actionsTactiles) actionsTactiles[action] = false;
+  interaction.hidden = true;
+  sons.suspendre();
+  let gltf;
+  try {
+    gltf = await telecharger(vers);
+  } catch (error) {
+    console.error("Impossible de charger la zone :", vers, error);
+    // La zone actuelle est encore en place : on peut réessayer sans rien perdre.
+    return ecran.echec(() => {
+      transition = false;
+      changerZone(vers, placer);
     });
+  }
+  dechargerMonde();
+  zone = vers;
+  installerMonde(gltf);
+  appliquerPortes();
+  placer();
+  walkStep(0);
+  await preparerRendu();
+  transition = false;
+  enregistrerPartie();
+  ecran.fermer();
+}
+function franchirPassage() {
+  const { vers, arrivee } = ZONES[zone];
+  changerZone(vers, () => {
+    startWalk(arrivee);
+    if (vers === "bunker" && !etatQuete().terminee)
+      toast("Bunker Z-17", "Traversez la décontamination pour déverrouiller la sortie");
+  });
+}
+// Le joueur est dans l'embrasure de la porte de passage, battants ouverts.
+function dansPassage() {
+  const d = portePassage;
+  if (!d || d.k < 0.9 || Math.abs(pos.y - (d.c.y - d.h / 2)) > 2.2 * ECHELLE_DECOR) return false;
+  const dx = pos.x - d.c.x, dz = pos.z - d.c.z;
+  return Math.abs(dx * d.n.x + dz * d.n.z) < 0.6 * ECHELLE_DECOR && Math.abs(dx * d.n.z - dz * d.n.x) < d.w / 2;
 }
 function afficherAccueil() {
-  document.getElementById("load").remove();
-  if (DANS_NIVEAU_SUIVANT) {
-    toast(NIVEAU_SUIVANT.nom || "Niveau suivant", "Bienvenue");
-    setTimeout(
-      () =>
-        startWalk(
-          NIVEAU_SUIVANT.spawn || "Spawn_Depuis_Niveau_Precedent",
-        ),
-      300,
-    );
-    return;
-  }
+  ecran.fermer();
   toast(
     "Z-17 - Départ",
     "Ouvre le porte-coffre (clic sur le volant), traverse le Sas-07 puis trouve la sortie du bunker",
@@ -691,10 +753,9 @@ function afficherAccueil() {
       if (b.disabled) return;
       utilisateurSauvegarde = champ.value.trim();
       ov.remove();
-      sons.demarrer();
-      startWalk("Spawn_Lobby");
-      if (sauvegarde) restaurerPartie(sauvegarde);
-      else enregistrerPartie();
+      if (sauvegarde) return restaurerPartie(sauvegarde);
+      startWalk(ZONES[zone].depart);
+      enregistrerPartie();
     });
     actualiserSauvegarde();
     document.body.append(ov);
@@ -703,28 +764,7 @@ function afficherAccueil() {
 const loader = new GLTFLoader();
 loader.setMeshoptDecoder(MeshoptDecoder);
 textures.brancher(loader);
-const SOURCES = DANS_NIVEAU_SUIVANT
-  ? [NIVEAU_SUIVANT.glb]
-  : ["modeles/z17_monde.glb?v=20261225a"];
-const prog = (e) => {
-  if (e.total)
-    lmsg.textContent = `Chargement… ${Math.round((e.loaded / e.total) * 100)} %`;
-};
-(function tryLoad(i) {
-  if (i >= SOURCES.length) {
-    lmsg.textContent = "Ouvre le fichier .glb pour l’afficher ici.";
-    pick.style.display = "inline-block";
-    return;
-  }
-  loader.load(SOURCES[i], onLoaded, prog, (error) => {
-    console.error("Impossible de charger le monde :", SOURCES[i], error);
-    tryLoad(i + 1);
-  });
-})(0);
-file.onchange = () => {
-  const f = file.files[0];
-  if (f) f.arrayBuffer().then((buf) => loader.parse(buf, "", onLoaded));
-};
+demarrer();
 
 // Mode joueur : position des pieds, hauteur des yeux et rayon du corps en mètres.
 const R = 0.25 * ECHELLE,
@@ -745,7 +785,7 @@ camera.updateProjectionMatrix();
 let distancePas = 0;
 const settingsHost = document.getElementById("settings-host");
 const dialogue = document.getElementById("game-dialog");
-const interfaceOuverte = () => !settingsHost.hidden || dialogue.open;
+const interfaceOuverte = () => transition || !settingsHost.hidden || dialogue.open;
 const optionsActives = new Set([
   "lang", "fov", "view", "graphicsPreset", "textureSize", "renderScale", "bloom", "brightness",
   "viewDistance", "lowEnd", "master", "sfx", "sensitivity", "invertY",
@@ -784,7 +824,6 @@ function ouvrirParametres() {
 }
 function fermerParametres() {
   settingsHost.hidden = true;
-  if (walking) sons.demarrer();
 }
 document.getElementById("menu-button").addEventListener("click", ouvrirParametres);
 function ouvrirDialogue(type) {
@@ -813,7 +852,6 @@ function ouvrirDialogue(type) {
   dialogue.showModal();
 }
 document.getElementById("game-dialog-close").addEventListener("click", () => dialogue.close());
-dialogue.addEventListener("close", () => { if (walking) sons.demarrer(); });
 const actionsManette = {};
 const actionsTactiles = {};
 const touche = (action) => !!actionsManette[action] || !!actionsTactiles[action] || (reglages["kb_" + action] || []).some((code) => keys[code]);
@@ -911,17 +949,20 @@ function terminerSalle() {
   dialogue.showModal();
   continuer.focus();
 }
-function enregistrerPartie() {
-  if (!utilisateurSauvegarde || !walking || !grounded || !suiviDecontamination) return;
-  const portes = [];
+function memoriserPortes() {
   scene.traverse((o) => {
     if (typesPortesSauvegardees.has(o.userData.interactive))
-      portes.push({ nom: o.name, ouverte: !!(o.userData.saveOpen ?? o.userData.open) });
+      portesMemorisees.set(o.name, !!(o.userData.saveOpen ?? o.userData.open));
   });
+}
+function enregistrerPartie() {
+  if (!utilisateurSauvegarde || !walking || !grounded || transition || !monde) return;
+  memoriserPortes();
+  const portes = [...portesMemorisees].map(([nom, ouverte]) => ({ nom, ouverte }));
   try {
     creerSauvegardes(localStorage).enregistrer(utilisateurSauvegarde, {
-      version: 1, echelle: ECHELLE_DECOR, position: pos.toArray(), yaw, pitch,
-      ...suiviDecontamination.etat(), portes, salleFinie, temps: tempsJeu
+      version: 1, zone, echelle: ECHELLE_DECOR, position: pos.toArray(), yaw, pitch,
+      ...etatQuete(), portes, salleFinie, temps: tempsJeu
     });
     erreurSauvegardeSignalee = false;
   } catch (error) {
@@ -932,9 +973,11 @@ function enregistrerPartie() {
     }
   }
 }
-function restaurerPartie(etat) {
-  for (const porte of etat.portes) {
-    const o = scene.getObjectByName(porte.nom);
+// Remet les portes de la zone chargée dans leur état mémorisé.
+function appliquerPortes() {
+  for (const [nom, ouverte] of portesMemorisees) {
+    const porte = { nom, ouverte };
+    const o = scene.getObjectByName(nom);
     if (!o || !typesPortesSauvegardees.has(o.userData.interactive)) continue;
     const u = o.userData;
     u.open = porte.ouverte;
@@ -958,16 +1001,27 @@ function restaurerPartie(etat) {
       o.rotation.y = base + (porte.ouverte ? (u.interactive === "door" ? u.swing : -u.swing) : 0);
     }
   }
+}
+function restaurerPartie(etat) {
+  quete = { dansZone: etat.dansZone, terminee: etat.terminee };
+  salleFinie = etat.salleFinie === true;
+  tempsJeu = Number.isFinite(etat.temps) ? etat.temps : NaN;
+  for (const { nom, ouverte } of etat.portes) portesMemorisees.set(nom, ouverte);
+  appliquerPortes();
+  if (etat.terminee) afficherQueteTerminee();
+  const vers = zoneDeSauvegarde(etat, portePassage?.c.z / ECHELLE_DECOR);
+  if (vers === zone) placerSauvegarde(etat);
+  else changerZone(vers, () => placerSauvegarde(etat));
+}
+function placerSauvegarde(etat) {
+  startWalk(ZONES[zone].depart);
   // Les sauvegardes antérieures à l'agrandissement sont à l'échelle 1.
   pos.fromArray(etat.position).multiplyScalar(ECHELLE_DECOR / (etat.echelle || 1));
   yaw = etat.yaw;
   pitch = etat.pitch;
   vy = 0;
   grounded = true;
-  suiviDecontamination.restaurer(etat);
-  salleFinie = etat.salleFinie === true;
-  tempsJeu = Number.isFinite(etat.temps) ? etat.temps : NaN;
-  if (etat.terminee) afficherQueteTerminee();
+  suiviDecontamination?.restaurer(etat);
   for (const porte of doors) {
     porte.update(pos, 0);
     if (porte.target === 1) porte.update(pos, 0.55);
@@ -977,7 +1031,9 @@ function restaurerPartie(etat) {
 }
 addEventListener("pagehide", enregistrerPartie);
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) enregistrerPartie();
+  if (!document.hidden) return;
+  sons.suspendre();
+  enregistrerPartie();
 });
 const _s = new THREE.Sphere();
 function updateNear(P, force, dt = 1 / 60) {
@@ -1017,7 +1073,7 @@ function startWalk(spawnName) {
     }
   }
   if (!ok) {
-    const s = spawns[spawnName || "Spawn_Lobby"];
+    const s = spawns[spawnName || ZONES[zone].depart];
     if (s) {
       s.getWorldPosition(pos);
       const q = s.getWorldQuaternion(new THREE.Quaternion());
@@ -1094,7 +1150,7 @@ addEventListener("blur", () => {
   for (const key in keys) keys[key] = false;
 });
 addEventListener("mousemove", (e) => {
-  if (!walking) return;
+  if (!walking || transition) return;
   let mx = 0,
     my = 0;
   if (locked) {
@@ -1197,7 +1253,9 @@ function walkStep(dt) {
   }
   const distanceParcourue = Math.hypot(pos.x - avant.x, pos.z - avant.z);
   marchePhase += (distanceParcourue / ECHELLE) * 4.2;
-  endurance.avancer(dt, peutCourir && distanceParcourue > 0.0001, demandeSprint);
+  const court = peutCourir && distanceParcourue > 0.0001;
+  endurance.avancer(dt, court, demandeSprint);
+  sons.courir(court);
   if (grounded) {
     distancePas += distanceParcourue;
     if (distancePas >= 1.7 * ECHELLE) {
@@ -1243,7 +1301,7 @@ function walkStep(dt) {
       grounded = true;
     }
     if (pos.y < -80 * ECHELLE_DECOR) {
-      startWalk("Spawn_Lobby");
+      startWalk(ZONES[zone].depart);
     }
   }
   const eye = crouch ? YEUX_ACCROUPI : YEUX;
@@ -1266,10 +1324,23 @@ function walkStep(dt) {
     avatarJoueur.visible = libre > 0.75 * ECHELLE;
   }
 }
+const zonesPrechargees = new Set();
+function prechargerZone(nom) {
+  if (zonesPrechargees.has(nom)) return;
+  zonesPrechargees.add(nom);
+  const lien = document.createElement("link");
+  lien.rel = "prefetch";
+  lien.as = "fetch";
+  lien.crossOrigin = "anonymous";
+  lien.href = ZONES[nom].glb;
+  document.head.append(lien);
+}
 function vault(door) {
   const u = door.userData;
   if (u.busy) return;
   u.saveOpen = !u.open;
+  // Le coffre mène au bunker : le télécharger dès maintenant raccourcit l'attente.
+  if (u.saveOpen) prechargerZone(ZONES[zone].vers);
   sons.jouer("door");
   u.busy = true;
   const wheel = door.getObjectByName(u.wheel);
@@ -1557,7 +1628,7 @@ renderer.setAnimationLoop(() => {
   const ecoule = clock.getDelta(),
     dt = Math.min(ecoule, 0.05),
     t = clock.elapsedTime;
-  if (document.hidden) return;
+  if (document.hidden || transition) return;
   if (interfaceOuverte()) {
     // Le monde est figé pendant les menus : une seule image suffit, puis une
     // nouvelle seulement si un réglage ou la taille de la fenêtre change.
@@ -1602,16 +1673,16 @@ renderer.setAnimationLoop(() => {
   if (walking) _P.copy(pos);
   else _P.copy(camera.position).setY(camera.position.y - YEUX);
   doors.forEach((d) => d.update(_P, dt));
+  if (walking && dansPassage()) return franchirPassage();
   if (
     walking &&
-    NIV.c &&
-    !NIV.gone &&
+    SORTIE.c &&
     !salleFinie &&
     sortieOuverte() &&
-    Math.hypot(pos.x - NIV.c.x, pos.z - NIV.c.z) < 1.4 * ECHELLE_DECOR &&
-    Math.abs(pos.y + 1.4 * ECHELLE - NIV.c.y) < 1.6 * ECHELLE_DECOR
+    Math.hypot(pos.x - SORTIE.c.x, pos.z - SORTIE.c.z) < 1.4 * ECHELLE_DECOR &&
+    Math.abs(pos.y + 1.4 * ECHELLE - SORTIE.c.y) < 1.6 * ECHELLE_DECOR
   )
-    NIVEAU_SUIVANT ? allerNiveauSuivant() : terminerSalle();
+    terminerSalle();
   if ((poolT -= dt) <= 0) {
     poolT = 0.25;
     updatePool();

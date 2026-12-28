@@ -4,60 +4,38 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const source = fs.readFileSync(path.join(__dirname, '..', 'docs', 'projet', 'Sas-07', '01-zone-accueil', 'integration.js'), 'utf8');
-const code = source.slice(source.indexOf('  api.walk ='), source.indexOf('  api.feet ='));
+const { ECHELLE, world } = require('./outils/monde-accueil.cjs');
 const controls = fs.readFileSync(path.join(__dirname, '..', 'docs', 'projet', 'Sas-07', 'js', 'commandes', '10-controles.js'), 'utf8');
-const configuration = fs.readFileSync(path.join(__dirname, '..', 'docs', 'projet', 'Sas-07', 'js', 'fonctionnement', '01-configuration.js'), 'utf8');
-const walk = vm.runInNewContext(configuration.slice(configuration.indexOf('const CONTROLS ='), configuration.indexOf('/* ───────── SON')) + '\nCONTROLS.walk');
 
-function world(ceiling = Infinity) {
-  class Vector {
-    constructor(x = 0, y = 0, z = 0) { this.set(x, y, z); }
-    set(x, y, z) { this.x = x; this.y = y; this.z = z; return this; }
-    lengthSq() { return this.x ** 2 + this.y ** 2 + this.z ** 2; }
-    length() { return Math.sqrt(this.lengthSq()); }
-    copy(v) { return this.set(v.x, v.y, v.z); }
-    divideScalar(v) { return this.set(this.x / v, this.y / v, this.z / v); }
-    add(v) { this.x += v.x; this.y += v.y; this.z += v.z; return this; }
+function sauterEtMesurer(w) {
+  w.sauter();
+  let max = 0;
+  for (let i = 0; i < 240; i++) {
+    w.walkStep(1 / 120);
+    max = Math.max(max, w.pos.y);
   }
-  const context = {
-    api: {}, feet: new Vector(), movement: new Vector(), direction: new Vector(), origin: new Vector(),
-    CONTROLS: { walk }, State: { crouch: false },
-    nearTimer: 1, velocityY: 0, grounded: true,
-    refreshNear() {}, reset() { throw new Error('unexpected reset'); },
-    floorAt: (x, y, z, distance) => y >= 0 && y <= distance ? 0 : null,
-    hit: (origin, direction, distance) => direction.y > 0 && ceiling >= origin.y && ceiling - origin.y <= distance
-      ? { distance: ceiling - origin.y } : null
-  };
-  vm.createContext(context);
-  vm.runInContext(code, context);
-  return context;
+  return max;
 }
 
-test('un petit saut retombe au sol et ne permet pas de double saut', () => {
+test('un saut retombe au sol, ne permet pas de double saut, puis peut être refait', () => {
   const w = world();
-  assert.equal(w.api.jump(), true);
-  assert.equal(w.api.jump(), false);
-  let max = 0;
-  for (let i = 0; i < 120; i++) {
-    w.api.walk(0, 0, 1 / 120);
-    max = Math.max(max, w.feet.y);
-  }
-  assert.ok(max > 0.37 && max < 0.41, `hauteur : ${max}`);
-  assert.equal(w.feet.y, 0);
-  assert.equal(w.api.jump(), true);
+  w.sauter();
+  w.walkStep(1 / 120);
+  const vitesse = w.vy;
+  w.sauter();
+  assert.equal(w.vy, vitesse);
+  for (let i = 0; i < 240; i++) w.walkStep(1 / 120);
+  assert.equal(w.pos.y, 0);
+  assert.equal(w.grounded, true);
+  assert.ok(sauterEtMesurer(w) > 0.85 * ECHELLE);
 });
 
 test('un plafond bas limite le saut sans traversée', () => {
-  const w = world(1.84);
-  w.api.jump();
-  let max = 0;
-  for (let i = 0; i < 120; i++) {
-    w.api.walk(0, 0, 1 / 120);
-    max = Math.max(max, w.feet.y);
-  }
-  assert.ok(max > 0.05 && max <= 0.091, `hauteur : ${max}`);
-  assert.equal(w.feet.y, 0);
+  // Les yeux sont à 1,6 m et la marge sous le plafond est de 0,05 m, à l'échelle du modèle.
+  const w = world([], 1.84 * ECHELLE);
+  const max = sauterEtMesurer(w);
+  assert.ok(max > 0.05 * ECHELLE && max <= (1.84 - 1.6 - 0.05) * ECHELLE + 1e-6, `hauteur : ${max}`);
+  assert.equal(w.pos.y, 0);
 });
 
 test('la touche réaffectée ne saute ni en pause, ni accroupi, ni en répétition', () => {

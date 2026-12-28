@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Sas-07 · LAST REFUGE</title>
-    <script src="../../menu-et-accueil/js/commun/langue.js?v=20261228a"></script>
+    <script src="../../menu-et-accueil/js/commun/langue.js?v=20261228c"></script>
     <script src="../../menu-et-accueil/js/commun/reglages.js?v=20261225a"></script>
     <script src="../../menu-et-accueil/js/commun/manette-menus.js"></script>
     <link
@@ -12,7 +12,9 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../../menu-et-accueil/css/commun/reglages.css">
-    <link rel="stylesheet" href="./css/index.css?v=20261227f">
+    <link rel="stylesheet" href="./css/index.css?v=20261228c">
+    <link rel="stylesheet" href="./css/chargement.css?v=20261228c">
+    <link rel="prefetch" as="image" href="../../../assets/images/menu/cctv/cam04-tunnel-porte-blindee.webp">
     <script type="importmap">
       {
         "imports": {
@@ -24,17 +26,18 @@
     </script>
   </head>
   <body>
-    <div id="load">
-      <div>
-        <b>Z-17</b>
-        <p id="lmsg">Chargement du monde…</p>
-        <label id="pick"
-          >Choisir z17_monde.glb<input
-            type="file"
-            accept=".glb"
-            hidden
-            id="file"
-        /></label>
+    <div id="load" data-zone="accueil">
+      <div class="load__image" aria-hidden="true"></div>
+      <div class="load__voile" aria-hidden="true"></div>
+      <div class="load__jauge" aria-hidden="true"><i></i><span data-load="profondeur">−0 m</span></div>
+      <div class="load__contenu">
+        <p class="load__repere" data-load="repere">Zone 01 · Surface</p>
+        <h1 class="load__titre" data-load="titre">Gate 4</h1>
+        <p class="load__texte" data-load="texte">Dehors, c’est la fin du monde. Derrière ce porte-coffre, il reste un refuge.</p>
+        <div class="load__ligne"><span data-load="etape" role="status">Chargement du monde…</span><span data-load="pourcent">0 %</span></div>
+        <progress class="load__barre" data-load="barre" max="100" value="0" aria-label="Progression du chargement"></progress>
+        <p class="load__conseil"><b>Conseil</b> <span data-load="conseil"></span></p>
+        <button class="load__reessayer" data-load="reessayer" type="button" hidden>Réessayer</button>
       </div>
     </div>
     <div id="cross"></div>
@@ -82,6 +85,6 @@
         <span class="quest-line" id="quest-optional">Explorer les alentours.</span>
       </div>
     </section>
-    <script type="module" src="./js/index.js?v=20261227f"></script>
+    <script type="module" src="./js/index.js?v=20261228c"></script>
   </body>
 </html>

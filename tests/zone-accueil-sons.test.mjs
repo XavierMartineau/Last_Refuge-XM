@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { creerSons } from '../docs/projet/Sas-07/01-zone-accueil/js/sons.mjs';
 
-test('les effets respectent les volumes et l’ambiance se met en pause', () => {
+test('les effets respectent les volumes et le souffle ne s’entend que pendant la course', () => {
   const previousAudio = globalThis.Audio;
   const previousLocation = globalThis.location;
   const instances = [];
@@ -16,7 +16,10 @@ test('les effets respectent les volumes et l’ambiance se met en pause', () => 
   try {
     const reglages = { master: 50, sfx: 40 };
     const sons = creerSons(() => reglages);
-    sons.demarrer();
+    sons.courir(false);
+    assert.equal(instances.length, 0);
+    sons.courir(true);
+    assert.equal(instances[0].paused, false);
     sons.jouer('step');
     assert.equal(instances[0].volume, 0.2);
     assert.equal(instances[1].volume, 0.2);
@@ -25,6 +28,10 @@ test('les effets respectent les volumes et l’ambiance se met en pause', () => 
     reglages.sfx = 0;
     sons.actualiser();
     assert.equal(instances[0].volume, 0);
+    sons.courir(false);
+    assert.equal(instances[0].paused, true);
+    sons.courir(true);
+    assert.equal(instances[0].paused, false);
     sons.suspendre();
     assert.equal(instances[0].paused, true);
   } finally {
