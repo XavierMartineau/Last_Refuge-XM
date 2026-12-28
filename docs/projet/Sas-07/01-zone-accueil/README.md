@@ -19,7 +19,7 @@ connexion Internet est nécessaire. Pour développer en local uniquement, lancez
   chargés par le jeu. Pour les refaire, lancez `separer-zones.mjs` (dans
   `outils/optimisation-glb/`), puis mettez à jour `octets` dans `js/zones.mjs`.
 - `modeles/z17_monde.glb` : monde réuni, source des deux modèles. Il a été importé, puis optimisé avec `outils/optimisation-glb/`.
-  L'original reste dans `a_integrer_avec_ia/dans_le_projet/Depart/z17_monde_depart.zip`.
+  L'archive d'origine, `z17_monde_depart.zip`, a été retirée ; elle reste dans l'historique Git (commit `2669149`).
 - `../commun/textures.mjs` : textures dynamiques, partagées par toutes les scènes.
 - `three-mesh-bvh` (jsDelivr, déclaré dans l'importmap de `index.html`) :
   accélère les rayons de collision et de visée. Les BVH et les shaders sont
