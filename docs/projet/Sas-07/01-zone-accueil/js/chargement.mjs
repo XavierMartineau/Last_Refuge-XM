@@ -20,6 +20,16 @@ const PRESENTATIONS = {
       "La sortie est au bout du grand couloir, près du portique scanner.",
     ],
   },
+  hall: {
+    repere: "Zone 02 · Complexe Z-17",
+    titre: "Hall principal",
+    texte: "Quatre-vingt-dix mètres sous la roche. Les cellules sont vides, et le courant est coupé presque partout.",
+    conseils: [
+      "Au départ, seuls les cellules et le local électrique sont ouverts.",
+      "Chaque boîtier électrique débarre une nouvelle partie du complexe.",
+      "Les codes sont écrits quelque part : lisez les notes.",
+    ],
+  },
 };
 // Profondeur de la salle mère sous la surface, dans le modèle.
 const PROFONDEUR = 45;
@@ -36,7 +46,8 @@ export function creerEcranChargement(racine = document.getElementById("load")) {
     $("pourcent").textContent = `${valeur} %`;
     barre.value = valeur;
     racine.style.setProperty("--avance", valeur / 100);
-    $("profondeur").textContent = `−${Math.round((valeur / 100) * PROFONDEUR)} m`;
+    const depart = racine.dataset.zone === "hall" ? PROFONDEUR : 0;
+    $("profondeur").textContent = `−${Math.round(depart + (valeur / 100) * PROFONDEUR)} m`;
   }
   return {
     etape,

@@ -11,7 +11,7 @@
   color: #d9d4c9;
 }
 #load[hidden] { display: none; }
-#load[data-zone="bunker"] { --accent: #c9ad75; }
+#load[data-zone="bunker"], #load[data-zone="hall"] { --accent: #c9ad75; }
 .load__image {
   position: absolute;
   inset: 0;
@@ -23,6 +23,11 @@
 #load[data-zone="bunker"] .load__image {
   background-image: url("../../../../assets/images/menu/cctv/cam04-tunnel-porte-blindee.webp");
   animation-name: load-descente;
+}
+#load[data-zone="hall"] .load__image {
+  background-image: url("../images/chargement-hall.webp");
+  animation-name: load-descente;
+  filter: none;
 }
 @keyframes load-approche { from { transform: scale(1); } to { transform: scale(1.08); } }
 @keyframes load-descente { from { transform: scale(1.02); } to { transform: scale(1.22); } }
@@ -96,7 +101,7 @@
 #load.is-erreur [data-load="etape"] { color: #e79a90; }
 /* Jauge de profondeur, seulement pour la descente vers le bunker. */
 .load__jauge { display: none; }
-#load[data-zone="bunker"] .load__jauge {
+#load:is([data-zone="bunker"], [data-zone="hall"]) .load__jauge {
   position: absolute;
   top: clamp(24px, 8vh, 80px);
   right: clamp(28px, 6vw, 90px);
@@ -123,7 +128,7 @@
 }
 @media (max-width: 700px) {
   .load__texte { font-size: 14px; }
-  #load[data-zone="bunker"] .load__jauge { height: 26vh; }
+  #load:is([data-zone="bunker"], [data-zone="hall"]) .load__jauge { height: 26vh; }
 }
 @media (prefers-reduced-motion: reduce) {
   .load__image { animation: none; }

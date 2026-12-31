@@ -5,8 +5,10 @@ import { creerSons } from "./sons.mjs?v=20261228b";
 import { creerSauvegardes } from "./sauvegarde.mjs";
 import { buildCharacter, sanitize } from "../../../../assets/creation-personnage/personnage-base.js";
 import { creerTextures, tailleReglee } from "../../commun/textures.mjs?v=20261228c";
-import { creerEcranChargement } from "./chargement.mjs?v=20261228c";
-import { ZONES, PORTE_PASSAGE, zoneDeSauvegarde } from "./zones.mjs?v=20261228c";
+import { creerEcranChargement } from "./chargement.mjs?v=20261231a";
+import { ZONES as ZONES_SAS, HALL, PORTE_PASSAGE, zoneDeSauvegarde } from "./zones.mjs?v=20261231a";
+import { creerAscenseur } from "./ascenseur.mjs?v=20261231a";
+import { creerHall } from "./hall.mjs?v=20261231a";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -110,6 +112,7 @@ scene.fog = new THREE.FogExp2(0x1a2230, 0.012 / ECHELLE_DECOR);
 const ENV = {
   out: { bg: 0x0c1018, fog: 0x1a2230, d: 0.012, hemi: 0.38, exp: 1.15 },
   under: { bg: 0x07090b, fog: 0x0b1016, d: 0.02, hemi: 0.32, exp: 1.0 },
+  hall: { bg: 0x0a0908, fog: 0x0a0908, d: 0.009, hemi: 0.35, exp: 1.15 },
 };
 let envMode = "";
 const pm = new THREE.PMREMGenerator(renderer);
@@ -142,12 +145,19 @@ const bloomPass = new UnrealBloomPass(
 composer.addPass(bloomPass);
 composer.addPass(new OutputPass());
 
-// Zones jouables : l'accueil puis le bunker, reliés par PORTE_PASSAGE (voir zones.mjs).
+// Zones jouables : l'accueil puis le bunker, reliés par PORTE_PASSAGE, puis le Hall
+// Z-17, où descend l'ascenseur de la porte « Niveau suivant » (voir zones.mjs).
+const ZONES = { ...ZONES_SAS, hall: HALL };
+const PORTE_ASCENSEUR = "Porte_Auto_Sortie_Complexe";
+let ascenseur = null, hall = null, etatHall = null, inventaire = [];
+const echelleZone = () => ECHELLE_DECOR * (ZONES[zone].echelle ?? 1);
 let zone = "accueil";
 let monde = null;
 let portePassage = null;
 // Vrai pendant l'écran de chargement entre deux zones : le jeu est figé.
 let transition = false;
+// Délai anti-rebond après un changement de zone pour éviter de rebasculer aussitôt.
+let cooldownPassage = 0;
 // Quête et portes, gardées en mémoire quand leur zone n'est pas chargée.
 let quete = { dansZone: false, terminee: false };
 const portesMemorisees = new Map();
@@ -447,7 +457,8 @@ const pool = { point: [], spot: [] };
 function installerMonde(gltf) {
   const root = (monde = gltf.scene);
   // Agrandir le monde avant de figer les matrices des objets statiques.
-  root.scale.setScalar(ECHELLE_DECOR);
+  const echelle = echelleZone();
+  root.scale.setScalar(echelle);
   scene.add(root);
   root.traverse((o) => {
     let p = o,
@@ -472,8 +483,8 @@ function installerMonde(gltf) {
       o.decay = 2;
       if (o.isPointLight || o.isSpotLight) {
         // Éclairement en 1/d² : à distance multipliée par ECHELLE_DECOR, même rendu.
-        o.intensity *= ECHELLE_DECOR * ECHELLE_DECOR;
-        if (o.distance) o.distance *= ECHELLE_DECOR;
+        o.intensity *= echelle * echelle;
+        if (o.distance) o.distance *= echelle;
       }
       fx.lights[o.name] = o;
       if (o.isPointLight) pool.point.push(o);
@@ -483,7 +494,7 @@ function installerMonde(gltf) {
         lob.suns.push(o);
       }
     }
-    if (o.isMesh && o.material.name === "Ciel_Orage") {
+    if (o.isMesh && /^Ciel_/.test(o.material.name)) {
       o.material.fog = false;
       o.material.depthWrite = false;
       o.renderOrder = -10;
@@ -497,6 +508,11 @@ function installerMonde(gltf) {
         o.traverse((c) => {
           if (c.isMesh) colliders.push(c);
         });
+    }
+    // Le hall anime ses propres objets (voir hall.mjs).
+    if (zone === "hall") {
+      if (u.spawn) spawns[o.name] = o;
+      return;
     }
     if (u.interactive === "beacon") lob.beacons.push(o);
     if (u.animated === "gear") lob.gears.push(o);
@@ -552,7 +568,7 @@ function installerMonde(gltf) {
   }
   // Collisions : maillages visibles opaques et volumes invisibles dédiés au bunker.
   const SKIP =
-    /^(Glass|Ciel_Orage|Brume|Holo|Vitre|Givre|Scan_Faisceau|Trace|Huile|Flaque|Mot_|Sign|Danger|Light|LED|Etincelle|UV_|Lampe|Feu|Panneau|Screen|Cell_Numbers|Blood|Floor_Decal|Floor_Dash|Stencil|Zone09|Banner)/;
+    /^(Glass|Ciel_|Brume|Vapeur|Flaque|Croix_Rouge_Decal|Porte_Txt|Affiche|Rideau|Cable_|Holo|Vitre|Givre|Scan_Faisceau|Trace|Huile|Flaque|Mot_|Sign|Danger|Light|LED|Etincelle|UV_|Lampe|Feu|Panneau|Screen|Cell_Numbers|Blood|Floor_Decal|Floor_Dash|Stencil|Zone09|Banner)/;
   root.traverse((o) => {
     if (!o.isMesh || SKIP.test(o.material.name)) return;
     let p = o,
@@ -573,7 +589,10 @@ function installerMonde(gltf) {
   actualiserVoyantsSortie();
   if (SORTIE.trig) SORTIE.c = SORTIE.trig.getWorldPosition(new THREE.Vector3());
   portePassage = doors.find((d) => d.g.name === PORTE_PASSAGE) || null;
-  if (!portePassage) console.error("Porte de passage introuvable :", PORTE_PASSAGE);
+  if (!portePassage && ZONES[zone].vers) {
+    console.error("Porte de passage introuvable :", PORTE_PASSAGE);
+    console.info("Portes détectées :", doors.map((d) => d.g.name));
+  }
   doors.forEach((d) =>
     d.leaves.forEach((l) =>
       l.traverse((c) => {
@@ -581,6 +600,128 @@ function installerMonde(gltf) {
       }),
     ),
   );
+  if (zone === "hall") installerHall(root);
+  if (zone === "bunker") degagerPuits(root);
+  console.info(
+    `[GLB contenu] zone="${zone}" | racine="${root.name || "(sans nom)"}" | spawns=${JSON.stringify(Object.keys(spawns))} | portes=${JSON.stringify(doors.map((d) => d.g.name))} | colliders=${colliders.length}`,
+  );
+}
+// ------------------------------------------------------------------ ascenseur et Hall Z-17
+// Seuil de l'ascenseur (au sol) et côté où il s'ouvre, dans la zone chargée.
+function seuilAscenseur() {
+  if (zone === "hall") return { position: new THREE.Vector3(0, 0, -5 * echelleZone()), normale: new THREE.Vector3(0, 0, 1) };
+  const d = doors.find((porte) => porte.g.name === PORTE_ASCENSEUR);
+  if (!d) return null;
+  return { position: d.c.clone().setY(d.c.y - d.h / 2), normale: d.n.clone(), porte: d };
+}
+// Le modèle du bunker ferme le couloir juste derrière la porte « Niveau suivant » :
+// on retire ce mur de fond (décor et collision) là où passe le puits de l'ascenseur.
+function degagerPuits(root) {
+  const s = seuilAscenseur();
+  if (!s) return;
+  const E = ECHELLE_DECOR, v = new THREE.Vector3(), c = new THREE.Vector3();
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    o.geometry.computeBoundingBox();
+    const zoneMur = new THREE.Box3().setFromCenterAndSize(c.copy(s.position).addScaledVector(s.normale, -2 * E), v.set(8 * E, 14 * E, 8 * E));
+    if (!zoneMur.intersectsBox(new THREE.Box3().copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld))) return;
+    const p = o.geometry.attributes.position, i0 = o.geometry.index;
+    const total = i0 ? i0.count : p.count, garde = [];
+    for (let i = 0; i < total; i += 3) {
+      const abc = [0, 1, 2].map((k) => (i0 ? i0.getX(i + k) : i + k));
+      c.set(0, 0, 0);
+      for (const k of abc) c.add(v.fromBufferAttribute(p, k));
+      c.divideScalar(3).applyMatrix4(o.matrixWorld).sub(s.position);
+      const fond = -c.dot(s.normale) / E, cote = Math.abs(c.x * s.normale.z - c.z * s.normale.x) / E, haut = c.y / E;
+      if (fond > 1.05 && fond < 4 && cote < 3.2 && haut > -1.2 && haut < 5) continue;
+      garde.push(...abc);
+    }
+    if (garde.length === total) return;
+    o.geometry = o.geometry.clone();
+    o.geometry.setIndex(garde);
+  });
+}
+function installerHall(root) {
+  // La cage de l'ascenseur remplace l'ancien accès du modèle.
+  const acces = root.getObjectByName("Acces_Niveau_Precedent");
+  if (acces) {
+    acces.visible = false;
+    for (let i = colliders.length - 1; i >= 0; i--) {
+      let p = colliders[i];
+      while (p && p !== acces) p = p.parent;
+      if (p) colliders.splice(i, 1);
+    }
+  }
+  hall = creerHall({
+    racine: root, scene, camera, renderer,
+    message: (titre, texte) => { if (!transition && (texte || "").length < 90) toast(titre, texte); },
+    surNote: ({ title, text }) => lireNote(title, text),
+    surInventaire: (objets) => { inventaire = objets; },
+  });
+  if (etatHall) {
+    hall.im.setState(etatHall);
+    inventaire = etatHall.inventory || [];
+    hall.im.update(10); // portes déjà ouvertes : sans rejouer leur animation
+    hall.im.update(10);
+  }
+}
+function lireNote(titre, texte) {
+  if (interfaceOuverte()) return;
+  for (const key in keys) keys[key] = false;
+  if (document.pointerLockElement) document.exitPointerLock();
+  sons.suspendre();
+  document.getElementById("game-dialog-title").textContent = titre || "Note";
+  const p = document.createElement("p");
+  p.style.whiteSpace = "pre-line";
+  p.textContent = texte || "";
+  document.getElementById("game-dialog-content").replaceChildren(p);
+  dialogue.showModal();
+}
+function majQueteHall() {
+  if (zone !== "hall" || salleFinie) return;
+  document.getElementById("quest-main").textContent = "Rétablir le courant, boîtier par boîtier, et ouvrir la grande porte.";
+  document.getElementById("quest-optional").textContent = "Fouiller les cellules et lire les notes.";
+}
+// Prépare l'ascenseur de la zone chargée. joueurDedans : on arrive par la cabine.
+async function installerAscenseur(joueurDedans) {
+  ascenseur?.retirer();
+  if (zone === "accueil") return;
+  try {
+    ascenseur ??= await creerAscenseur({
+      scene, echelle: ECHELLE_DECOR, sons, arrive: arriveeAscenseur,
+      volume: () => (reglages.master / 100) * (reglages.sfx / 100),
+    });
+  } catch (error) {
+    return console.error("Ascenseur indisponible :", error);
+  }
+  const s = seuilAscenseur();
+  if (!s) return console.error("Porte de l'ascenseur introuvable :", PORTE_ASCENSEUR);
+  ascenseur.installer(zone, s.position, s.normale, joueurDedans, joueurDedans);
+  // Une partie reprise dans la cabine doit pouvoir en sortir.
+  if (!joueurDedans && walking && ascenseur.dansCage(pos)) {
+    ascenseur.installer(zone, s.position, s.normale, true);
+    yaw = ascenseur.placer(pos);
+  }
+  ascenseur.porte = s.porte;
+  if (!pool.point.includes(ascenseur.lampe)) pool.point.push(ascenseur.lampe);
+  for (const m of ascenseur.solides()) {
+    if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+    if (!m.geometry.boundsTree) m.geometry.computeBoundsTree();
+    colliders.push(m);
+  }
+}
+// À mi-parcours, portes fermées : charger l'autre zone, puis la cabine finit son trajet.
+function arriveeAscenseur(lieu) {
+  const vers = lieu === "hall" ? "bunker" : "hall";
+  changerZone(vers, () => {
+    vy = 0;
+    grounded = true;
+    pitch = 0;
+    if (ascenseur) yaw = ascenseur.placer(pos);
+    else startWalk(vers === "hall" ? HALL.depart : "Spawn_Retour_Complexe");
+    suiviDecontamination?.reinitialiserPassage();
+    updateNear(pos, true);
+  }, true);
 }
 // Prépare tout ce qui provoquerait une saccade à la première image pendant que
 // l'écran de chargement est affiché : BVH des collisions, profil graphique (qui
@@ -606,6 +747,11 @@ function dechargerMonde() {
   if (!monde) return;
   memoriserPortes();
   quete = etatQuete();
+  if (hall) {
+    etatHall = hall.im.getState();
+    hall.liberer();
+    hall = null;
+  }
   suiviDecontamination = undefined;
   scene.remove(monde);
   const texturesMonde = new Set();
@@ -637,8 +783,11 @@ const ecran = creerEcranChargement();
 async function telecharger(nom) {
   ecran.ouvrir(nom);
   const { glb, octets } = ZONES[nom];
+  const urlGlb = new URL(glb, location.href).href;
+  console.info(`[GLB] zone="${nom}" -> ${urlGlb}`);
   // La taille connue sert de total : le serveur peut compresser le fichier.
   const gltf = await loader.loadAsync(glb, (e) => ecran.etape("Chargement du monde…", Math.min(85, (e.loaded / octets) * 85)));
+  console.info(`[GLB chargé] zone="${nom}" | fichier="${glb}" | scène="${gltf.scene?.name || "(sans nom)"}" | enfants=${gltf.scene?.children?.length ?? 0}`);
   ecran.etape("Construction du décor…", 86);
   // Laisser l'écran s'afficher avant le travail qui bloque la page.
   await new Promise((suite) => setTimeout(suite, 60));
@@ -657,7 +806,7 @@ async function demarrer() {
   afficherAccueil();
 }
 // Charge une autre zone derrière l'écran de chargement, puis y place le joueur.
-async function changerZone(vers, placer) {
+async function changerZone(vers, placer, parAscenseur = false) {
   if (transition) return;
   transition = true;
   for (const key in keys) keys[key] = false;
@@ -672,34 +821,58 @@ async function changerZone(vers, placer) {
     // La zone actuelle est encore en place : on peut réessayer sans rien perdre.
     return ecran.echec(() => {
       transition = false;
-      changerZone(vers, placer);
+      changerZone(vers, placer, parAscenseur);
     });
   }
   dechargerMonde();
   zone = vers;
   installerMonde(gltf);
   appliquerPortes();
+  if (parAscenseur) await installerAscenseur(true);
   placer();
+  if (!parAscenseur) await installerAscenseur(false);
   walkStep(0);
+  if (zone === "hall") majQueteHall();
+  else if (etatQuete().terminee) afficherQueteTerminee();
   await preparerRendu();
   transition = false;
   enregistrerPartie();
   ecran.fermer();
 }
+function teleporterVersZone(cible, spawnNom = null) {
+  if (transition || !ZONES[cible]) return;
+  const spawn =
+    spawnNom ||
+    (cible === zone
+      ? ZONES[cible].depart
+      : ZONES[zone].vers === cible
+        ? ZONES[zone].arrivee
+        : ZONES[cible].depart);
+  changerZone(cible, () => {
+    startWalk(spawn);
+    cooldownPassage = 1.2;
+    if (cible === "bunker" && !etatQuete().terminee) {
+      toast("Bunker Z-17", "Traversez la décontamination pour déverrouiller la sortie");
+    }
+  });
+}
 function franchirPassage() {
   const { vers, arrivee } = ZONES[zone];
-  changerZone(vers, () => {
-    startWalk(arrivee);
-    if (vers === "bunker" && !etatQuete().terminee)
-      toast("Bunker Z-17", "Traversez la décontamination pour déverrouiller la sortie");
-  });
+  teleporterVersZone(vers, arrivee);
 }
 // Le joueur est dans l'embrasure de la porte de passage, battants ouverts.
 function dansPassage() {
   const d = portePassage;
-  if (!d || d.k < 0.9 || Math.abs(pos.y - (d.c.y - d.h / 2)) > 2.2 * ECHELLE_DECOR) return false;
+  if (!d || cooldownPassage > 0) return false;
+  if (Math.abs(pos.y - (d.c.y - d.h / 2)) > 2.8 * ECHELLE_DECOR) return false;
   const dx = pos.x - d.c.x, dz = pos.z - d.c.z;
-  return Math.abs(dx * d.n.x + dz * d.n.z) < 0.6 * ECHELLE_DECOR && Math.abs(dx * d.n.z - dz * d.n.x) < d.w / 2;
+  if (Math.abs(dx * d.n.z - dz * d.n.x) > d.w * 0.65) return false;
+  // Distance signée vers l'autre zone : le bunker est vers -Z, l'accueil vers +Z.
+  const versAutreZone = (dx * d.n.x + dz * d.n.z) * (Math.sign(d.n.z) || 1) * (zone === "accueil" ? -1 : 1);
+  // Battants ouverts dans l'embrasure, ou porte déjà dépassée : à basse fréquence
+  // d'images, un sprint peut traverser l'embrasure entre deux images.
+  return (d.k >= 0.65 && Math.abs(versAutreZone) < 1.1 * ECHELLE_DECOR) ||
+    (versAutreZone > 0 && versAutreZone < 6 * ECHELLE_DECOR);
 }
 function afficherAccueil() {
   ecran.fermer();
@@ -785,7 +958,7 @@ camera.updateProjectionMatrix();
 let distancePas = 0;
 const settingsHost = document.getElementById("settings-host");
 const dialogue = document.getElementById("game-dialog");
-const interfaceOuverte = () => transition || !settingsHost.hidden || dialogue.open;
+const interfaceOuverte = () => transition || !!hall?.occupe || !settingsHost.hidden || dialogue.open;
 const optionsActives = new Set([
   "lang", "fov", "view", "graphicsPreset", "textureSize", "renderScale", "bloom", "brightness",
   "viewDistance", "lowEnd", "master", "sfx", "sensitivity", "invertY",
@@ -836,9 +1009,16 @@ function ouvrirDialogue(type) {
   contenu.replaceChildren();
   if (type === "inventory") {
     titre.textContent = "Inventaire";
-    const vide = document.createElement("p");
-    vide.textContent = "Inventaire vide.";
-    contenu.append(vide);
+    if (!inventaire.length) {
+      const vide = document.createElement("p");
+      vide.textContent = "Inventaire vide.";
+      contenu.append(vide);
+    }
+    for (const objet of inventaire) {
+      const ligne = document.createElement("p");
+      ligne.textContent = objet.replace(/_/g, " ");
+      contenu.append(ligne);
+    }
   } else {
     titre.textContent = "Carnet de mission";
     for (const id of ["quest-complete", "quest-main", "quest-optional"]) {
@@ -956,13 +1136,14 @@ function memoriserPortes() {
   });
 }
 function enregistrerPartie() {
-  if (!utilisateurSauvegarde || !walking || !grounded || transition || !monde) return;
+  if (!utilisateurSauvegarde || !walking || !grounded || transition || !monde || ascenseur?.enRoute) return;
   memoriserPortes();
   const portes = [...portesMemorisees].map(([nom, ouverte]) => ({ nom, ouverte }));
   try {
     creerSauvegardes(localStorage).enregistrer(utilisateurSauvegarde, {
       version: 1, zone, echelle: ECHELLE_DECOR, position: pos.toArray(), yaw, pitch,
-      ...etatQuete(), portes, salleFinie, temps: tempsJeu
+      ...etatQuete(), portes, salleFinie, temps: tempsJeu,
+      hall: hall ? hall.im.getState() : etatHall
     });
     erreurSauvegardeSignalee = false;
   } catch (error) {
@@ -1005,6 +1186,7 @@ function appliquerPortes() {
 function restaurerPartie(etat) {
   quete = { dansZone: etat.dansZone, terminee: etat.terminee };
   salleFinie = etat.salleFinie === true;
+  etatHall = etat.hall || null;
   tempsJeu = Number.isFinite(etat.temps) ? etat.temps : NaN;
   for (const { nom, ouverte } of etat.portes) portesMemorisees.set(nom, ouverte);
   appliquerPortes();
@@ -1036,12 +1218,20 @@ document.addEventListener("visibilitychange", () => {
   enregistrerPartie();
 });
 const _s = new THREE.Sphere();
+const portesEnMouvement = new Set();
 function updateNear(P, force, dt = 1 / 60) {
   // Limiter les tests de collision aux maillages proches plutôt qu'à tout le monde.
   // Le délai suit le temps réel, pas le nombre d'images (identique à 30 ou 144 Hz).
   if (!force && (nearT -= dt) > 0) return;
   nearT = 0.15;
   near = colliders.filter((m) => {
+    // Un porte-coffre en mouvement balaie le sol : sans cela, il pousse le joueur
+    // et le coince entre la porte et le mur.
+    for (const porte of portesEnMouvement) {
+      let p = m;
+      while (p && p !== porte) p = p.parent;
+      if (p) return false;
+    }
     _s.copy(m.geometry.boundingSphere).applyMatrix4(m.matrixWorld);
     return _s.center.distanceTo(P) < _s.radius + 7 * ECHELLE_DECOR;
   });
@@ -1335,24 +1525,42 @@ function prechargerZone(nom) {
   lien.href = ZONES[nom].glb;
   document.head.append(lien);
 }
+// La porte redevient solide seulement quand le joueur n'est plus dans son volume.
+function finirMouvement(door) {
+  door.userData.busy = false;
+  door.updateWorldMatrix(true, true);
+  const boite = new THREE.Box3().setFromObject(door).expandByScalar(R);
+  const liberer = () => {
+    if (!portesEnMouvement.has(door)) return;
+    if (boite.containsPoint(_o.set(pos.x, pos.y + ECHELLE, pos.z))) return setTimeout(liberer, 200);
+    portesEnMouvement.delete(door);
+    updateNear(pos, true);
+  };
+  liberer();
+}
 function vault(door) {
   const u = door.userData;
   if (u.busy) return;
   u.saveOpen = !u.open;
   // Le coffre mène au bunker : le télécharger dès maintenant raccourcit l'attente.
-  if (u.saveOpen) prechargerZone(ZONES[zone].vers);
+  if (u.saveOpen && ZONES[zone].vers) prechargerZone(ZONES[zone].vers);
   sons.jouer("door");
   u.busy = true;
+  const debutMouvement = () => {
+    portesEnMouvement.add(door);
+    updateNear(pos, true);
+  };
   const wheel = door.getObjectByName(u.wheel);
   if (u.open) {
     lob.spinning.push(...lob.gears);
+    debutMouvement();
     tween(door.rotation, "y", 0, 2.6, () => {
       lob.bolts.forEach((b) =>
         tween(b, "position", b.userData.p0.clone(), 0.8),
       );
       lob.spinning.length = 0;
       u.open = false;
-      u.busy = false;
+      finirMouvement(door);
       toast(door.name.replace(/_/g, " "), "Verrouillé");
     });
     toast(door.name.replace(/_/g, " "), "Fermeture");
@@ -1365,13 +1573,15 @@ function vault(door) {
     while (p && p !== door) p = p.parent;
     return !!p;
   });
-  const go = () =>
+  const go = () => {
+    debutMouvement();
     tween(door.rotation, "y", u.swing || -1.6, 3.2, () => {
       u.open = true;
-      u.busy = false;
+      finirMouvement(door);
       lob.spinning.length = 0;
       toast(door.name.replace(/_/g, " "), "Ouvert");
     });
+  };
   const retract = () => {
     if (!myBolts.length) return go();
     toast(door.name.replace(/_/g, " "), "Rétraction des verrous…");
@@ -1407,6 +1617,7 @@ const ouvrables = new Set(["vault_wheel", "vault_door", "keypad", "vault_mechani
 function objetVise() {
   // Le même rayon sert à l'indication et au clic : un mur bloque l'interaction.
   if (!walking) return null;
+  if (hall) return hall.vise(new THREE.Vector3(pos.x, pos.y + (crouch ? YEUX_ACCROUPI : YEUX), pos.z), PORTEE_INTERACTION * 1.2);
   mouse.set(0, 0);
   ray.setFromCamera(mouse, camera);
   const yeux = new THREE.Vector3(pos.x, pos.y + (crouch ? YEUX_ACCROUPI : YEUX), pos.z);
@@ -1420,14 +1631,42 @@ function objetVise() {
     return true;
   });
   if (!hit || Math.hypot(hit.point.x - yeux.x, hit.point.z - yeux.z) > PORTEE_INTERACTION ||
-      Math.abs(hit.point.y - yeux.y) > HAUTEUR_INTERACTION) return null;
+      Math.abs(hit.point.y - yeux.y) > HAUTEUR_INTERACTION) return objetProche(yeux);
   const versObjet = hit.point.clone().sub(yeux);
   const distanceObjet = versObjet.length();
   const obstruction = hitWall(yeux, versObjet.normalize(), Math.max(0, distanceObjet - 0.01 * ECHELLE));
-  if (obstruction) return null;
+  if (obstruction) return objetProche(yeux);
   let o = hit.object;
   while (o && !o.userData.interactive && !o.userData.animated) o = o.parent;
-  return o;
+  return o || objetProche(yeux);
+}
+// Aide à la visée : la barrière ne mesure que quelques pixels à l'écran. Quand le
+// rayon ne touche rien d'utile, on retient l'objet ouvrable le plus en face du
+// joueur, à portée et sans mur devant.
+const DEMI_ANGLE_AIDE = Math.cos(THREE.MathUtils.degToRad(35));
+const _boite = new THREE.Box3(), _proche = new THREE.Vector3(), _vers = new THREE.Vector3();
+function objetProche(yeux) {
+  let choix = null, meilleur = DEMI_ANGLE_AIDE;
+  const vus = new Set();
+  for (const m of near) {
+    let o = m;
+    while (o && !ouvrables.has(o.userData.interactive)) o = o.parent;
+    if (!o || vus.has(o)) continue;
+    vus.add(o);
+    _boite.setFromObject(o).clampPoint(yeux, _proche);
+    const dx = _proche.x - yeux.x, dz = _proche.z - yeux.z, d = Math.hypot(dx, dz);
+    if (d < 1e-3 || d > PORTEE_INTERACTION || Math.abs(_proche.y - yeux.y) > HAUTEUR_INTERACTION) continue;
+    const face = (-Math.sin(yaw) * dx - Math.cos(yaw) * dz) / d;
+    if (face <= meilleur) continue;
+    const longueur = _vers.copy(_proche).sub(yeux).length();
+    const mur = hitWall(yeux, _vers.divideScalar(longueur), Math.max(0, longueur - 0.05 * ECHELLE));
+    let p = mur?.object;
+    while (p && p !== o) p = p.parent;
+    if (mur && !p) continue;
+    meilleur = face;
+    choix = o;
+  }
+  return choix;
 }
 let down;
 renderer.domElement.addEventListener(
@@ -1445,6 +1684,10 @@ renderer.domElement.addEventListener("pointerup", (e) => {
 function interagir() {
   const o = objetVise();
   if (!o) return;
+  if (hall) {
+    sons.jouer("door");
+    return hall.utiliser(o);
+  }
   const u = o.userData;
   if (u.interactive === "auto_door")
     return toast(
@@ -1658,11 +1901,12 @@ renderer.setAnimationLoop(() => {
     if ((interactionTimer -= dt) <= 0) {
       interactionTimer = 0.15;
       const cible = objetVise();
-      interaction.hidden = !cible || !ouvrables.has(cible.userData.interactive);
+      interaction.hidden = !cible || (!hall && !ouvrables.has(cible.userData.interactive));
     }
     // Seul le déplacement du joueur peut faire progresser la quête.
     if (suiviDecontamination && suiviDecontamination.avancer(pos)) {
       afficherQueteTerminee();
+      prechargerZone("hall");
       toast("Quête terminée", "Décontamination franchie. Trouvez la sortie au fond du bunker.");
     }
     if ((tempsSauvegarde -= dt) <= 0) {
@@ -1673,9 +1917,25 @@ renderer.setAnimationLoop(() => {
   if (walking) _P.copy(pos);
   else _P.copy(camera.position).setY(camera.position.y - YEUX);
   doors.forEach((d) => d.update(_P, dt));
+  hall?.update(dt);
+  if (ascenseur && walking) {
+    ascenseur.update(dt, pos, !!ascenseur.porte && ascenseur.porte.k > 0.35);
+    if (transition) return;
+    camera.position.y += ascenseur.secousse;
+  }
+  cooldownPassage = Math.max(0, cooldownPassage - dt);
   if (walking && dansPassage()) return franchirPassage();
   if (
     walking &&
+    hall &&
+    !salleFinie &&
+    hall.sortie(pos)
+  )
+    terminerSalle();
+  // Sans ascenseur (modèle absent), la porte « Niveau suivant » termine la salle comme avant.
+  if (
+    walking &&
+    !ascenseur &&
     SORTIE.c &&
     !salleFinie &&
     sortieOuverte() &&
@@ -1688,7 +1948,7 @@ renderer.setAnimationLoop(() => {
     updatePool();
     const c = camera.position,
       under = (c.z < -15.5 * ECHELLE_DECOR && c.y < 9 * ECHELLE_DECOR) || c.y < -1 * ECHELLE_DECOR,
-      m = under ? "under" : "out";
+      m = zone === "hall" ? "hall" : under ? "under" : "out";
     if (m !== envMode) {
       envMode = m;
       const E = ENV[m];
@@ -1697,10 +1957,10 @@ renderer.setAnimationLoop(() => {
       scene.fog.density = E.d / ECHELLE_DECOR;
       hemi.intensity = E.hemi;
       renderer.toneMappingExposure = E.exp * reglages.brightness / 100;
-      lob.sky.forEach((o) => (o.visible = !under));
+      lob.sky.forEach((o) => (o.visible = m !== "under"));
       // Masquer une lumière change le nombre de lumières et recompile les
       // 115 matériaux (saccade à l'entrée du bunker) : on l'éteint plutôt.
-      lob.suns.forEach((l) => (l.intensity = under ? 0 : l.userData.intensite0));
+      lob.suns.forEach((l) => (l.intensity = m === "under" ? 0 : l.userData.intensite0));
     }
   }
   lob.beacons.forEach((b) => (b.rotation.y = t * 4));
